@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Quick start · Oh My Shell</title>
+<meta name="description" content="Install Oh My Shell, start it once, and look at the commands it adds.">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="fonts/source-serif-4-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/jetbrains-mono-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/site.css">
+<script src="assets/theme.js"></script>
+</head>
+<body class="doc">
+<a class="skip" href="#main">Skip to the content</a>
+<header class="top">
+<button type="button" class="btn icon" id="nav-toggle" aria-controls="sidebar" aria-expanded="false" aria-label="Open the menu" hidden>☰</button>
+<a class="brand" href="index.html"><span class="mark">❯</span><span class="name">Oh My Shell</span><span class="ver">1.1.2</span></a>
+<div class="top-actions">
+<button type="button" class="btn" id="search-open" aria-label="Search the documentation" hidden>Search <kbd>/</kbd></button>
+<button type="button" class="btn" id="theme-toggle" aria-label="Change the theme" hidden>Theme</button>
+<a class="btn" href="https://github.com/imshaid/oh-my-shell/releases">Releases</a>
+<a class="btn" href="https://github.com/imshaid/oh-my-shell">GitHub</a>
+</div>
+</header>
+<div class="progress" id="progress"></div>
+<div class="frame">
+<nav id="sidebar" class="side" aria-label="Documentation">
+<div class="side-group"><p class="side-title">Get started</p><ul>
+<li><a href="quick-start.html" aria-current="page">Quick start</a></li>
+</ul></div>
+</nav>
+<main id="main" class="content">
+<article>
+<p class="eyebrow">Get started</p>
+<h1>Quick start</h1>
+<p class="lede">Install Oh My Shell, start it once, and look at the commands it adds.</p>
+<p>Oh My Shell is an interactive Linux shell written in Rust. This page is the shortest way to
+see it run: one command to install, one to start it.</p>
+
+<h2 id="install">Install<a class="anchor" href="#install" aria-label="Link to this section">#</a></h2>
+<p>The installer downloads the release for your machine, checks it, and puts it in
+<code>~/.local/bin</code>.</p>
+<pre class="code"><code>curl -fsSL https://github.com/imshaid/oh-my-shell/releases/latest/download/install.sh | sh</code></pre>
+<p>Then check what was installed. The version of this site is <strong>1.1.2</strong>.</p>
+
+<h2 id="the-commands-it-adds">The commands it adds<a class="anchor" href="#the-commands-it-adds" aria-label="Link to this section">#</a></h2>
+<p>The installer makes two names for one program. <code>oh-my-shell</code> is the shell.
+<code>omsh</code> runs the shell's own commands from any other shell, for example
+<code>omsh help</code>.</p>
+<figure class="term" data-cols="100" data-rows="15" data-cmds="oh-my-shell --version
+omsh help">
+<div class="tbar"><span class="tdots"></span><span class="ttitle">Oh My Shell: version and commands</span><span class="tsize">100 × 15</span></div>
+<pre class="tbody" tabindex="0" aria-label="Terminal: Oh My Shell: version and commands"><span class="r t"><span class="p">❯ </span><span class="y"><span class="f2">oh-my-shell</span> <span class="f6">--version</span></span></span>
+<span class="r">oh-my-shell 1.1.2</span>
+<span class="r"></span>
+<span class="r"><span class="fa">───────────────────────────────────────────────────────────────────────────────────────────────────</span></span>
+<span class="r"><span class="f4">~</span>                                                                                             <span class="f2">✓ 1 ms</span></span>
+<span class="r t"><span class="p">❯ </span><span class="y"><span class="f2">omsh</span> help</span></span>
+<span class="r">usage: omsh &lt;command&gt;</span>
+<span class="r">  ai       set up and check the AI layer (omsh ai for the list)</span>
+<span class="r">  tour     a one-minute walk through what the shell does</span>
+<span class="r">  status   show the version, the build age, the AI, the update check and the terminal</span>
+<span class="r">  update   download and install the latest release (omsh update --check only looks)</span>
+<span class="r">  uninstall  remove the program, and your files if you say so (from another shell)</span>
+<span class="r"></span>
+<span class="r"><span class="fa">───────────────────────────────────────────────────────────────────────────────────────────────────</span></span>
+<span class="r"><span class="f4">~</span>                                                                                            <span class="f2">✓ &lt;1 ms</span></span></pre>
+<figcaption>Run in a fresh Debian 12 container with the network off, in the shell&#39;s own prompt. The line under the output is the status chip: the time the last command took.</figcaption>
+</figure>
+<p>Every capture on this site is a real terminal, recorded from the released program. Use the
+buttons on a window to pause it, change its speed, replay it, or copy the commands that were typed.</p>
+</article>
+<nav class="pager" aria-label="Previous and next page">
+<span></span>
+</nav>
+</main>
+<aside class="rail" aria-label="On this page"><p class="rail-title">On this page</p><ul>
+<li class="l2"><a href="#install">Install</a></li>
+<li class="l2"><a href="#the-commands-it-adds">The commands it adds</a></li>
+</ul></aside>
+</div>
+<footer class="foot">
+<div class="prefs" id="prefs"></div>
+<p class="promise">No tracking, no cookies, nothing loaded from another host. If you change them, the theme, the animations and the replay speed are remembered in this browser only (<code>localStorage</code>, the keys <code>omsh-theme</code>, <code>omsh-motion</code> and <code>omsh-speed</code>); nothing is sent anywhere. Without JavaScript every page and every terminal is shown in full.</p>
+<p class="promise">Typefaces: Source Serif 4 and JetBrains Mono, served from this site under the SIL Open Font License (<a href="fonts/LICENSE-Source-Serif-4.txt">Source Serif 4</a>, <a href="fonts/LICENSE-JetBrains-Mono.txt">JetBrains Mono</a>). Oh My Shell is MIT-licensed; <a class="ext" href="https://github.com/imshaid/oh-my-shell">the source is on GitHub</a>.</p>
+</footer>
+<script src="assets/site.js" defer></script>
+</body>
+</html>

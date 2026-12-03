@@ -86,6 +86,9 @@ Notes on the tests:
   loopback; none needs a real model.
 - When you change the commands, builtins or settings, update [docs/commands.md](docs/commands.md): tests fail if a builtin, an
   `omsh` command or a `config.toml` key is missing there, or if a relative link in the Markdown files points nowhere.
+- The website (`docs/*.html`, `docs/assets/`, `docs/fonts/`) is generated: edit the sources in `site/` and run
+  `cargo run -p omsh-site`, then commit `docs/` with them. `cargo run -p omsh-site -- --check` says whether `docs/` is
+  stale, and a test fails when it is. The generator is a development tool and is never part of a release.
 
 ## Reporting a problem
 

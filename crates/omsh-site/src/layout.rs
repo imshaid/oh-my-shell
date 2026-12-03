@@ -1,0 +1,291 @@
+//! The page shell: head, header, side navigation, the "on this page" list, previous and next
+//! links, and the footer with the privacy promise.
+//!
+//! Nothing here is scripted. The page works without JavaScript; `assets/site.js` adds the search,
+//! the theme button, the terminal player and the copy buttons on top, and the controls it needs
+//! are written `hidden` until it runs.
+
+use crate::html::escape;
+use crate::page::{Facts, Page};
+
+/// The groups of the side navigation, in order. A page names its group in its header.
+pub const GROUPS: [&str; 6] = [
+    "Get started",
+    "Using the shell",
+    "Safety",
+    "AI",
+    "Reference",
+    "Help",
+];
+
+/// The fonts that are loaded early, because the first paint needs them.
+const PRELOAD: [&str; 2] = [
+    "fonts/source-serif-4-latin-400-normal.woff2",
+    "fonts/jetbrains-mono-latin-400-normal.woff2",
+];
+
+/// The three things the footer says about this site, in one place so the cover and the pages
+/// cannot drift apart.
+fn promise(facts: &Facts) -> String {
+    format!(
+        "<p class=\"promise\">No tracking, no cookies, nothing loaded from another host. \
+If you change them, the theme, the animations and the replay speed are remembered in this \
+browser only (<code>localStorage</code>, the keys <code>omsh-theme</code>, <code>omsh-motion</code> \
+and <code>omsh-speed</code>); nothing is sent anywhere. Without JavaScript every page and every \
+terminal is shown in full.</p>\n\
+<p class=\"promise\">Typefaces: Source Serif 4 and JetBrains Mono, served from this site under the \
+SIL Open Font License (<a href=\"fonts/LICENSE-Source-Serif-4.txt\">Source Serif 4</a>, \
+<a href=\"fonts/LICENSE-JetBrains-Mono.txt\">JetBrains Mono</a>). \
+Oh My Shell is MIT-licensed; <a class=\"ext\" href=\"{repo}\">the source is on GitHub</a>.</p>\n",
+        repo = facts.repo
+    )
+}
+
+fn head(title: &str, description: &str, class: &str) -> String {
+    let mut out =
+        String::from("<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n");
+    out.push_str("<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n");
+    out.push_str(&format!("<title>{}</title>\n", escape(title)));
+    out.push_str(&format!(
+        "<meta name=\"description\" content=\"{}\">\n",
+        escape(description)
+    ));
+    out.push_str("<meta name=\"color-scheme\" content=\"light dark\">\n");
+    out.push_str("<link rel=\"icon\" href=\"assets/favicon.svg\" type=\"image/svg+xml\">\n");
+    for font in PRELOAD {
+        out.push_str(&format!(
+            "<link rel=\"preload\" href=\"{font}\" as=\"font\" type=\"font/woff2\" crossorigin>\n"
+        ));
+    }
+    out.push_str("<link rel=\"stylesheet\" href=\"assets/site.css\">\n");
+    // Blocking on purpose and tiny: it sets the theme before the first paint (no flash).
+    out.push_str("<script src=\"assets/theme.js\"></script>\n");
+    out.push_str(&format!("</head>\n<body class=\"{class}\">\n"));
+    out
+}
+
+fn top_bar(facts: &Facts, current: &str) -> String {
+    format!(
+        "<header class=\"top\">\n\
+<button type=\"button\" class=\"btn icon\" id=\"nav-toggle\" aria-controls=\"sidebar\" aria-expanded=\"false\" aria-label=\"Open the menu\" hidden>\u{2630}</button>\n\
+<a class=\"brand\" href=\"index.html\"><span class=\"mark\">\u{276f}</span><span class=\"name\">Oh My Shell</span><span class=\"ver\">{version}</span></a>\n\
+<div class=\"top-actions\">\n\
+<button type=\"button\" class=\"btn\" id=\"search-open\" aria-label=\"Search the documentation\" hidden>Search <kbd>/</kbd></button>\n\
+<button type=\"button\" class=\"btn\" id=\"theme-toggle\" aria-label=\"Change the theme\" hidden>Theme</button>\n\
+<a class=\"btn\" href=\"{repo}/releases\">Releases</a>\n\
+<a class=\"btn\" href=\"{repo}\">GitHub</a>\n\
+</div>\n\
+</header>\n\
+<div class=\"progress\" id=\"progress\"></div>\n{current}",
+        version = escape(&facts.version),
+        repo = facts.repo,
+        current = if current.is_empty() {
+            String::new()
+        } else {
+            format!("<!-- {current} -->\n")
+        }
+    )
+}
+
+/// The side navigation: groups in their order, pages in theirs.
+fn side(pages: &[&Page], current: &str) -> String {
+    let mut out =
+        String::from("<nav id=\"sidebar\" class=\"side\" aria-label=\"Documentation\">\n");
+    for group in GROUPS {
+        let members: Vec<&&Page> = pages.iter().filter(|page| page.group == group).collect();
+        if members.is_empty() {
+            continue;
+        }
+        out.push_str(&format!(
+            "<div class=\"side-group\"><p class=\"side-title\">{}</p><ul>\n",
+            escape(group)
+        ));
+        for page in members {
+            let here = if page.slug == current {
+                " aria-current=\"page\""
+            } else {
+                ""
+            };
+            out.push_str(&format!(
+                "<li><a href=\"{}.html\"{here}>{}</a></li>\n",
+                page.slug,
+                escape(&page.title)
+            ));
+        }
+        out.push_str("</ul></div>\n");
+    }
+    out.push_str("</nav>\n");
+    out
+}
+
+fn rail(page: &Page) -> String {
+    if page.headings.is_empty() {
+        return "<aside class=\"rail\" aria-label=\"On this page\"></aside>\n".to_owned();
+    }
+    let mut out = String::from(
+        "<aside class=\"rail\" aria-label=\"On this page\"><p class=\"rail-title\">On this page</p><ul>\n",
+    );
+    for heading in &page.headings {
+        out.push_str(&format!(
+            "<li class=\"l{}\"><a href=\"#{}\">{}</a></li>\n",
+            heading.level,
+            heading.id,
+            escape(&heading.text)
+        ));
+    }
+    out.push_str("</ul></aside>\n");
+    out
+}
+
+fn prev_next(prev: Option<&Page>, next: Option<&Page>) -> String {
+    let mut out = String::from("<nav class=\"pager\" aria-label=\"Previous and next page\">\n");
+    match prev {
+        Some(page) => out.push_str(&format!(
+            "<a class=\"prev\" rel=\"prev\" href=\"{}.html\"><span>Previous</span>{}</a>\n",
+            page.slug,
+            escape(&page.title)
+        )),
+        None => out.push_str("<span></span>\n"),
+    }
+    if let Some(page) = next {
+        out.push_str(&format!(
+            "<a class=\"next\" rel=\"next\" href=\"{}.html\"><span>Next</span>{}</a>\n",
+            page.slug,
+            escape(&page.title)
+        ));
+    }
+    out.push_str("</nav>\n");
+    out
+}
+
+fn foot(facts: &Facts) -> String {
+    format!(
+        "<footer class=\"foot\">\n<div class=\"prefs\" id=\"prefs\"></div>\n{}</footer>\n<script src=\"assets/site.js\" defer></script>\n</body>\n</html>\n",
+        promise(facts)
+    )
+}
+
+/// `pages` in the order of the navigation: by group, then by number.
+#[must_use]
+pub fn in_order(pages: &[Page]) -> Vec<&Page> {
+    let mut sorted: Vec<&Page> = pages.iter().collect();
+    sorted.sort_by_key(|page| {
+        (
+            GROUPS
+                .iter()
+                .position(|g| *g == page.group)
+                .unwrap_or(usize::MAX),
+            page.order,
+            page.slug.clone(),
+        )
+    });
+    sorted
+}
+
+/// One documentation page.
+#[must_use]
+pub fn doc_page(facts: &Facts, ordered: &[&Page], index: usize) -> String {
+    let page = ordered[index];
+    let prev = index.checked_sub(1).map(|i| ordered[i]);
+    let next = ordered.get(index + 1).copied();
+    let mut out = head(
+        &format!("{} \u{b7} Oh My Shell", page.title),
+        &page.description,
+        "doc",
+    );
+    out.push_str("<a class=\"skip\" href=\"#main\">Skip to the content</a>\n");
+    out.push_str(&top_bar(facts, ""));
+    out.push_str("<div class=\"frame\">\n");
+    out.push_str(&side(ordered, &page.slug));
+    out.push_str("<main id=\"main\" class=\"content\">\n<article>\n");
+    out.push_str(&format!(
+        "<p class=\"eyebrow\">{}</p>\n<h1>{}</h1>\n<p class=\"lede\">{}</p>\n",
+        escape(&page.group),
+        escape(&page.title),
+        escape(&page.description)
+    ));
+    out.push_str(&page.html);
+    out.push_str("</article>\n");
+    out.push_str(&prev_next(prev, next));
+    out.push_str("</main>\n");
+    out.push_str(&rail(page));
+    out.push_str("</div>\n");
+    out.push_str(&foot(facts));
+    out
+}
+
+/// The cover. `source` is `site/cover.html`; `{{start}}` is the first page of the docs.
+#[must_use]
+pub fn cover(facts: &Facts, source: &str, start: &str) -> String {
+    let mut out = head(
+        "Oh My Shell",
+        "A Linux shell written in Rust. It asks before the dangerous ones.",
+        "cover",
+    );
+    let body = source
+        .replace("{{version}}", &escape(&facts.version))
+        .replace("{{repo}}", &facts.repo)
+        .replace("{{install}}", &escape(&facts.install))
+        .replace("{{start}}", start);
+    out.push_str(&body);
+    out.push_str(&format!(
+        "<footer class=\"foot cover-foot\">\n{}</footer>\n<script src=\"assets/site.js\" defer></script>\n</body>\n</html>\n",
+        promise(facts)
+    ));
+    out
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    fn page(slug: &str, group: &str, order: u32) -> Page {
+        Page {
+            slug: slug.to_owned(),
+            title: slug.to_owned(),
+            description: "d".to_owned(),
+            group: group.to_owned(),
+            order,
+            html: "<p>x</p>".to_owned(),
+            headings: Vec::new(),
+            captures: Vec::new(),
+        }
+    }
+
+    fn facts() -> Facts {
+        Facts {
+            version: "1.2.3".to_owned(),
+            repo: "https://example.invalid/r".to_owned(),
+            install: "x".to_owned(),
+        }
+    }
+
+    #[test]
+    fn pages_are_ordered_by_group_then_number() {
+        let pages = vec![
+            page("c", "Safety", 1),
+            page("b", "Get started", 20),
+            page("a", "Get started", 10),
+        ];
+        let order: Vec<&str> = in_order(&pages).iter().map(|p| p.slug.as_str()).collect();
+        assert_eq!(order, ["a", "b", "c"]);
+    }
+
+    #[test]
+    fn previous_and_next_follow_the_navigation() {
+        let pages = vec![
+            page("a", "Get started", 1),
+            page("b", "Get started", 2),
+            page("c", "Safety", 1),
+        ];
+        let ordered = in_order(&pages);
+        let middle = doc_page(&facts(), &ordered, 1);
+        assert!(middle.contains("rel=\"prev\" href=\"a.html\""));
+        assert!(middle.contains("rel=\"next\" href=\"c.html\""));
+        let first = doc_page(&facts(), &ordered, 0);
+        assert!(!first.contains("rel=\"prev\""));
+        let last = doc_page(&facts(), &ordered, 2);
+        assert!(!last.contains("rel=\"next\""));
+        assert!(middle.contains("aria-current=\"page\">b</a>"));
+    }
+}

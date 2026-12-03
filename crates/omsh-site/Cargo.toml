@@ -1,0 +1,24 @@
+[package]
+name = "omsh-site"
+description = "Builds the documentation site in docs/ (GitHub Pages). Development only: never part of a release."
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+repository.workspace = true
+# Never published and never built by a release command (`tests/not_shipped.rs` checks both).
+publish = false
+
+[[bin]]
+name = "omsh-site"
+path = "src/main.rs"
+
+[dependencies]
+
+[dev-dependencies]
+# `tests/not_shipped.rs` reads `cargo metadata`.
+serde_json.workspace = true
+# The privacy scan of the captures uses the shell's own rules for secrets.
+omsh-secrets.workspace = true
+
+[lints]
+workspace = true

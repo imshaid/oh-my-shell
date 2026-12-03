@@ -243,13 +243,16 @@ terminal.
   questions, the info line and the details of a call, the setup lists, the first-run questions, `omsh status`, the jobs
   table and the panels of a running plan. The look of the prompt (the rule, the status chip, the hint bar, the OSC 133
   marks) is [`shell_look.rs`](../crates/omsh-ui/src/shell_look.rs).
-- **The website.** [`docs/index.html`](index.html) is one page with its style inline. It has no terminal capture and no
-  second file of code: the IBM Plex fonts are six files in `docs/fonts/` served from the same site (SIL Open Font License,
-  text in [`fonts/LICENSE.txt`](fonts/LICENSE.txt)), and nothing is loaded from another host. It has one small inline script,
-  which only powers the Copy button for the install command and the light that follows the pointer over it; the page works
-  without it, and the Copy button is hidden until the script has run. The footer of the page says all this, and
-  `crates/omsh-tests/tests/docs.rs` checks it: the addresses, the script, the fonts, the links, the install command (it must
-  equal the one in the README) and the sentences the page takes from the docs.
+- **The website.** The pages `docs/*.html`, `docs/assets/` and `docs/fonts/` are made by the generator crate
+  [`omsh-site`](../crates/omsh-site/src/lib.rs) from the sources in [`site/`](../site) (page fragments, terminal captures,
+  the cover, one style sheet, two scripts and the fonts). `cargo run -p omsh-site` writes them and a test fails when
+  `docs/` is not what the sources make. The crate is for development only: it is not published, nothing depends on it, and
+  no release command builds it. The typefaces are Source Serif 4 and JetBrains Mono, subset and served from the same site
+  under the SIL Open Font License (texts in [`fonts/`](fonts/LICENSE-Source-Serif-4.txt)). Nothing is loaded from another
+  host and there are no cookies; the scripts keep three preferences in the browser's `localStorage` (theme, animations,
+  replay speed), only when a visitor changes them, and every page works without them. The tests in
+  `crates/omsh-site/tests/` check the addresses, the scripts, the fonts, the links, the install command (it must equal the
+  one in the README) and that the site is up to date.
 - **Full-screen views.** The history explorer, the palette and the settings view share one loop
   ([`view/run.rs`](../crates/omsh-ui/src/view/run.rs)) built on `ratatui` on the alternate screen, with its own fuzzy matcher
   ([`fuzzy.rs`](../crates/omsh-ui/src/fuzzy.rs)).
