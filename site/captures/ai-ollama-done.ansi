@@ -1,0 +1,17 @@
+%title omsh ai setup: Ollama
+%cols 100
+.|[34m~/demo[39m (main*)
+t2|❯ [32momsh[39m ai setup
+.|Set up the AI layer. Press Ctrl+C at any question to stop; nothing is saved then.
+.|
+.|Ollama address [http://localhost:11434]:
+.|
+.|Checking with Ollama (local) (model qwen2.5-coder:7b)...
+.|The settings are in /home/user/.config/oh-my-shell/config.toml.
+.|
+.|AI is set up: Ollama (local), model qwen2.5-coder:7b.
+.|Check it again at any time with: omsh ai test
+.|
+.|[2m───────────────────────────────────────────────────────────────────────────────────────────────────
+.|[0m[34m[49m~/demo[39m (main*)                                                                               [32m✓ 2.3 s
+.|[39m❯

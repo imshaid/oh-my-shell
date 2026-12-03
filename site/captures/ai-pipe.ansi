@@ -1,0 +1,11 @@
+%title cmd | ? question
+%cols 100
+.|[34m~/demo[39m (main*)                                                                                [35mask AI
+t2|[39m❯ [32mcat[39m [4mdata.csv[0m[39m[49m [35m|[39m ? who has the highest score
+.|oh-my-shell: sending 45 characters of output
+.|Ada has the highest score with 91.
+.|  0.4 s[2m · [0m[39m[49min 356[2m · [0m[39m[49mout 11
+.|
+.|[2m───────────────────────────────────────────────────────────────────────────────────────────────────
+.|[0m[34m[49m~/demo[39m (main*)                                                                              [32m✓ 354 ms
+.|[39m❯

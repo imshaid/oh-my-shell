@@ -1,0 +1,21 @@
+%title ?? explains a command
+%cols 100
+.|[34m~/demo[39m (main*)                                                                                [35mask AI
+t2|[39m❯ ?? tar -xzf backup.tgz -C /tmp
+.|`tar -xzf backup.tgz -C /tmp` - extracts files from a `.tgz` archive.
+.|
+.|- `tar` - The command for creating and extracting archives.
+.|- `-x` - Extracts files from an archive.
+.|- `-z` - Filters the archive through gzip to decompress it.
+.|- `-f` - Specifies the archive file to process.
+.|- `backup.tgz` - The name of the archive file to extract.
+.|- `-C /tmp` - Extracts the files into the `/tmp` directory instead of the current directory.
+.|
+.|This command extracts the contents of `backup.tgz`, which is a compressed archive file, into the `/t
+.|mp` directory. It decompresses the file using gzip. There's no risk to the disk or network with this
+.| command unless the archive contains malicious files or scripts.
+.|  3.3 s[2m · [0m[39m[49min 266[2m · [0m[39m[49mout 171
+.|
+.|[2m───────────────────────────────────────────────────────────────────────────────────────────────────
+.|[0m[34m[49m~/demo[39m (main*)                                                                               [32m✓ 3.2 s
+.|[39m❯

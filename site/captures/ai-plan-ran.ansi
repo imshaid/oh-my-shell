@@ -1,0 +1,18 @@
+%title ? request: the plan panel
+%cols 100
+.|[34m~/demo[39m (main*)                                                                                [35mask AI
+t2|[39m❯ ? show the three biggest files in the build folder
+.|
+.|[34m[1/1][39m List files by size
+.|  $ ls -lhS build | head -n 4
+.|total 1.4M
+.|-rw-r--r-- 1 user user 313K Dec  3 16:36 obj8.o
+.|-rw-r--r-- 1 user user 274K Dec  3 16:36 obj7.o
+.|-rw-r--r-- 1 user user 235K Dec  3 16:36 obj6.o
+.|  [32m✓
+.|
+.|✓[39m [32mplan done (1 step)
+.|
+.|[2m[39m───────────────────────────────────────────────────────────────────────────────────────────────────
+.|[0m[34m[49m~/demo[39m (main*)                                                                               [32m✓ 2.5 s
+.|[39m❯

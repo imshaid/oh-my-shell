@@ -1,0 +1,14 @@
+%title omsh ai setup: Ollama
+%cols 100
+.|[34m~/demo[39m (main*)
+t2|❯ [32momsh[39m ai setup
+.|Set up the AI layer. Press Ctrl+C at any question to stop; nothing is saved then.
+.|
+.|Ollama address [http://localhost:11434]:
+.|[35m╭─[39m Choose a model [35m─────────────────────────────────────────────────────────────────────────────────
+.|│[39m Type to filter. Esc lets you type a name that is not in the list.
+.|[35m│[39m filter [2m▏
+.|[0m[35m[49m│[39m [36m❯ [7m[39mqwen2.5-coder:7b
+.|[0m[35m[49m│[39m   qwen3:8b
+.|[35m│[39m 2 models
+.|[35m╰─[39m [36m↑↓[39m move[2m · [0m[36m[49mEnter[39m choose[2m · [0m[36m[49mEsc[39m cancel [35m────────────────────────────────────────────────────────────

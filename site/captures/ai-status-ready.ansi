@@ -1,0 +1,19 @@
+%title omsh ai status and test
+%cols 100
+.|[34m~/demo[39m (main*)
+t2|❯ [32momsh[39m ai status
+.|AI: ready
+.|provider: Ollama (local) (ollama)
+.|model: qwen2.5-coder:7b
+.|address: localhost:11434 (default)
+.|key: not needed
+.|
+.|[2m───────────────────────────────────────────────────────────────────────────────────────────────────
+.|[0m[34m[49m~/demo[39m (main*)                                                                               [32m✓ <1 ms
+t2|[39m❯ [32momsh[39m ai test
+.|Asking Ollama (local) (qwen2.5-coder:7b)...
+.|ok: Ollama (local) answered in 0.1 s with model qwen2.5-coder:7b (it said: "OK")
+.|
+.|[2m───────────────────────────────────────────────────────────────────────────────────────────────────
+.|[0m[34m[49m~/demo[39m (main*)                                                                               [32m✓ 53 ms
+.|[39m❯

@@ -1,0 +1,10 @@
+%title The safety question comes first
+%cols 100
+.|[34m~/demo[39m (main*)                                                                                [35mask AI
+t2|[39m❯ ? delete the build folder
+.|[31m╭─[39m Run it? [31m────────────────────────────────────────────────────────────────────────────────────────
+.|│[39m this plan has a [31mdangerous[39m step
+.|[31m│[39m Every step was shown above; nothing has run yet.
+.|[31m│
+.|[31m│[39m [Run an[4my[0m[39m[49mway]  [7m Ca[4mn[0;7m[39m[49mcel
+.|[0m[31m[49m╰─[39m [36m←→↑↓[39m move[2m · [0m[36m[49mEnter[39m choose[2m · [0m[36m[49mEsc[39m cancel [31m──────────────────────────────────────────────────────────

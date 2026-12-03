@@ -1,0 +1,14 @@
+%title ? history
+%cols 100
+.|[34m~/demo[39m (main*)                                                                                [35mask AI
+t2|[39m❯ ? history the commands that failed today
+.|oh-my-shell: ? history: sending your request and today's date; no command from your history is sent
+.|  0.9 s, 335 tokens in, 42 out
+.|oh-my-shell: ? history: commands that failed, from 2026-12-03 to 2026-12-03, both included, newest 2
+.|0
+.|4  2026-12-03 16:40  cat missing.txt
+.|oh-my-shell: ? history: 1 command shown
+.|
+.|[2m───────────────────────────────────────────────────────────────────────────────────────────────────
+.|[0m[34m[49m~/demo[39m (main*)                                                                              [32m✓ 926 ms
+.|[39m❯

@@ -103,3 +103,12 @@ seed_history() {
 fresh() { tmux kill-session -t "$S" 2>/dev/null || true; boot "$@"; }
 # clear_screen  : Ctrl+L, so a scene shows only what it is about
 clear_screen() { key C-l; settle 0.5; }
+
+# ollama_config  : config.toml that points at the Ollama server on this computer (the AI scenes
+# that talk to a model run with `# net: host`; answers differ from run to run)
+ollama_config() {
+  mkdir -p "$HOME/.config/oh-my-shell"
+  printf '[ai]\nprovider = "ollama"\nmodel = "qwen2.5-coder:7b"\n' > "$HOME/.config/oh-my-shell/config.toml"
+}
+# ask_ai LINE  : types an AI line and waits for the plan panel
+ask_plan() { line "$1"; wait_for "Run all" 90; settle 1; }

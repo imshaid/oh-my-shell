@@ -1,0 +1,28 @@
+%title A plan with a dangerous step
+%cols 100
+.|[34m~/demo[39m (main*)                                                                                [35mask AI
+t2|[39m❯ ? delete the build folder
+.|[35m╭─[39m Plan from Ollama (local) (qwen2.5-coder:7b) [35m────────────────────────────────────────────────────
+.|│[39m [32mctx ≈ 699 / 4,096  17%[39m  [32m█[2m[39m░░░░░░░░░
+.|[0m[35m[49m│
+.|[35m│[39m Delete the build folder.
+.|[35m│
+.|[35m│[39m 1. Confirm build folder exists  [32msafe
+.|[35m│[39m    $ test -d build && echo 'Build folder exists' || echo 'Build folder does not exist'
+.|[35m│[39m    Check if the build folder exists to avoid errors.
+.|[35m│
+.|[35m│[39m 2. Delete the build folder  [31mdanger
+.|[35m│[39m    $ rm -rf build
+.|[35m│[39m    Remove the build folder and all its contents.
+.|[35m│[39m    - Deletes files without asking, and folders with everything in them.
+.|[35m│[39m      on: [36mbuild
+.|[35m│[39m      touches 9 files and 1 folder (1.4 MiB of file data)
+.|[35m│[39m      none outside the current folder; none owned by someone else
+.|[35m│[39m      for example: build, build/obj1.o, build/obj2.o, build/obj3.o, build/obj4.o
+.|[35m│[39m      (counted now, before the steps above have run)
+.|[35m│[39m    [32mrm goes to the trash; undo can bring it back
+.|[35m│
+.|[35m│[39m 2.7 s[2m · [0m[39m[49min 557[2m · [0m[39m[49mout 142
+.|[35m│
+.|[35m│[39m [7m Run all [0m[39m[49m  [[4mS[0m[39m[49mtep by step]  [[4mE[0m[39m[49mdit]  [[4mC[0m[39m[49mhat]  [Ca[4mn[0m[39m[49mcel]
+.|[35m╰─[39m [36mEnter[39m run[2m · [0m[36m[49m←→[39m move[2m · [0m[36m[49mv[39m context[2m · [0m[36m[49mi[39m details[2m · [0m[36m[49mTab[39m more[2m · [0m[36m[49mEsc[39m cancel [35m────────────────────────────

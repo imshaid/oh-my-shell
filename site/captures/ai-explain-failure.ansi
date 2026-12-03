@@ -1,0 +1,38 @@
+%title Alt+? explains a failure
+%cols 100
+.|[34m~/demo[39m (main*)
+t2|❯ [32mcat[39m missing.txt
+.|cat: missing.txt: No such file or directory
+.|
+.|[2m───────────────────────────────────────────────────────────────────────────────────────────────────
+.|[0m[34m[49m~/demo[39m (main*)                                                                     Alt+? explain [31m✘ 1
+.|❯
+.|[39moh-my-shell: explaining `cat missing.txt` (exit 1); its error text is not sent. To include it: <comm
+.|and> 2>&1 | ? why did this fail
+.|Exit status 1 usually means an error occurred, but the exact cause isn't always clear without more i
+.|nformation.
+.|
+.|1. The file missing.txt does not exist.
+.|   - Check if the file exists: `ls -l missing.txt`
+.|   - If the file is supposed to be in a different directory, navigate to the correct directory and t
+.|ry again.
+.|
+.|2. There is a typo in the filename.
+.|   - Double-check the filename for any misspellings or missing characters.
+.|
+.|3. Permissions issue.
+.|   - Verify you have read permissions for the file: `ls -l missing.txt`
+.|   - If you don't have permission, request access or change the file permissions: `chmod +r missing.
+.|txt`
+.|
+.|4. The file is in a directory that is not in your current working directory.
+.|   - Use the full path to the file: `cat /path/to/missing.txt`
+.|
+.|5. A symbolic link points to a non-existent file.
+.|   - Check if the file is a symbolic link: `ls -l missing.txt`
+.|   - If it is, follow the link: `cat "$(readlink -f missing.txt)"`
+.|
+.|Look at the output of these commands to determine the root cause of the error.
+.|  4.7 s[2m · [0m[39m[49min 285[2m · [0m[39m[49mout 246
+.|[34m~/demo[39m (main*)                                                                                   [31m✘ 1
+.|❯

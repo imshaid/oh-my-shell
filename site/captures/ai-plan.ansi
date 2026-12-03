@@ -1,0 +1,17 @@
+%title ? request: the plan panel
+%cols 100
+.|[34m~/demo[39m (main*)                                                                                [35mask AI
+t2|[39m❯ ? show the three biggest files in the build folder
+.|[35m╭─[39m Plan from Ollama (local) (qwen2.5-coder:7b) [35m────────────────────────────────────────────────────
+.|│[39m [32mctx ≈ 641 / 4,096  15%[39m  [32m█[2m[39m░░░░░░░░░
+.|[0m[35m[49m│
+.|[35m│[39m Show the three biggest files in the build folder.
+.|[35m│
+.|[35m│[39m 1. List files by size  [32msafe
+.|[35m│[39m    $ ls -lhS build | head -n 4
+.|[35m│[39m    List files in the build directory by size, largest first, and show the top three.
+.|[35m│
+.|[35m│[39m 1.5 s[2m · [0m[39m[49min 562[2m · [0m[39m[49mout 79
+.|[35m│
+.|[35m│[39m [7m Run all [0m[39m[49m  [[4mE[0m[39m[49mdit]  [[4mC[0m[39m[49mhat]  [Ca[4mn[0m[39m[49mcel]
+.|[35m╰─[39m [36mEnter[39m run[2m · [0m[36m[49m←→[39m move[2m · [0m[36m[49mv[39m context[2m · [0m[36m[49mi[39m details[2m · [0m[36m[49mTab[39m more[2m · [0m[36m[49mEsc[39m cancel [35m────────────────────────────

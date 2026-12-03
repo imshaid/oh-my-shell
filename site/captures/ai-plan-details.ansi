@@ -1,0 +1,20 @@
+%title i: the details of the call
+%cols 100
+.|[34m~/demo[39m (main*)                                                                                [35mask AI
+t2|[39m❯ ? show the three biggest files in the build folder
+.|[35m╭─[39m AI call details [35m────────────────────────────────────────────────────╮
+.|│[39m Provider  Ollama (local)                                             [35m│
+.|│[39m Model     qwen2.5-coder:7b                                           [35m│
+.|│[39m Effort    –                                                          [35m│
+.|│[39m Context   [32mctx ≈ 653 / 4,096  15%[39m  [32m█[2m[39m░░░░░░░░░[0m[39m[49m                         [35m│
+.|│[39m Input     562                                                        [35m│
+.|│[39m Thinking  –                                                          [35m│
+.|│[39m Output    91                                                         [35m│
+.|│[39m Cached    561                                                        [35m│
+.|│[39m Total     653                                                        [35m│
+.|│[39m Time      1.8 s                                                      [35m│
+.|│[39m Speed     52.9 tok/s (derived)                                       [35m│
+.|│[39m                                                                      [35m│
+.|│[39m context limit: context_length of the loaded model (Ollama /api/ps)   [35m│
+.|│[39m ctx is approximate: it is the last call's total                      [35m│
+.|╰─[39m [36mEsc[39m close [35m──────────────────────────────────────────────────────────╯
