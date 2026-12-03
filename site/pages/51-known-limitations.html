@@ -1,0 +1,27 @@
+title: Known limitations
+description: What the shell does not do, what was read in the code and not run, and what was never tested.
+group: Help
+---
+<p>Only the <code>trap</code> case in the last entry was run by hand; every other item here was read in the source and was not run.</p>
+<p>These are the limits the project knows about and has not fixed. They are listed so that nothing here is a surprise.</p>
+<ul>
+<li>Keys that arrive in the same read as Ctrl+C or Ctrl+D are dropped (a script on a pty, <code>tmux send-keys</code> with several keys, a paste that is not bracketed). Typing by hand is not affected. The second of two lines that arrive together is also dropped.</li>
+<li>A secret that the masking rules do not know is stored in the history and can be sent as a recent command; <code>history delete ID</code> removes it. A key glued to a word (<code>fix-ghp_...</code>) is not recognized.</li>
+<li>A dangerous line you cancelled at the question is still noted as a recent command for the AI.</li>
+<li>The shell cannot use a proxy for <code>omsh update</code> and the AI providers.</li>
+<li>HTTPS trusts the system certificate store; without <code>ca-certificates</code> the message is "TLS certificate or handshake was not accepted".</li>
+<li><code>undo</code> with no number takes the newest action of any shell, not only this one.</li>
+<li>The trash copy across file systems keeps content, mode and the modification time of files (for folders it tries), and the owner when it can (as root); it does not keep access times, the times of symbolic links, hard links, extended attributes or ACLs.</li>
+<li>The release files were run on x86_64 hardware here. The aarch64 files were built and smoke-tested (install script, <code>.deb</code> install, run and removal) on GitHub's native aarch64 runner, and never run on aarch64 hardware of our own.</li>
+<li><code>omsh uninstall</code> follows a symbolic link at the config folder (for example a dotfiles repository) and empties what it points to; and if the data or state folder is the same as, or inside, the config folder, removing the program can also remove data you said no to. Check <code>omsh uninstall</code>'s questions against your folder layout first.</li>
+<li>The check of <code>--base-url</code> and <code>OMSH_RELEASE_SERVER</code> in <code>install.sh</code> looks at the start of the text: an address with a user name in front of the host (a name and port written before an at sign) passes it. These switches are for tests; do not use addresses you do not trust.</li>
+<li><code>install.sh</code> names its temporary file after the process id, so on a machine with other users a planted link in a shared <code>--bin-dir</code> could be followed. The default folder is your own.</li>
+<li><code>~/.cargo</code> or <code>CARGO_HOME</code> reached through a symbolic link is not recognized as a cargo install, so <code>omsh update</code> may replace that copy.</li>
+<li>Found while reviewing the process code, not fixed (the <code>trap</code> case was reproduced by hand; the others were read in the code and not run): in an interactive shell a background builtin such as <code>read &amp;</code> is not cut off from the terminal and can take the keys you type; <code>trap '' SIGNAL</code> set in a subshell is not passed on to the programs it starts; a hang-up that arrives while a foreground program runs is acted on only after that program ends; and if the thread that waits for a stopped program cannot be created, a zombie process can remain.</li>
+<li><code>history.size</code> is applied when a shell starts.</li>
+<li><code>undo 3</code> and <code>cmd | ? question</code> still ask in plain text, not in a panel, and there is no <code>omsh changelog</code> command, so the line that says a new version exists does not say what is new.</li>
+<li>While a plan step runs, the step owns the terminal and the shell waits for it, so there is no live progress (no spinner or running clock). The panels appear where the shell has the keyboard: the plan, the question after Ctrl+Z, and the overview at the end.</li>
+<li><strong>Not tested:</strong> the plan panel and the pause panel with a real AI key (only the fake provider and the fake server were used), and the panels inside tmux and over ssh. The one exception is the Run it? panel, which was run once in tmux while the 1.1.0 release was prepared.</li>
+<li>The shell runs on Linux only.</li>
+</ul>
+<p>Settings that apply only at the next start, and other details of each feature, are on the page of that feature. <a href="troubleshooting-and-faq.html">Troubleshooting and FAQ</a> has answers to common problems.</p>

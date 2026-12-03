@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Troubleshooting and FAQ · Oh My Shell</title>
+<meta name="description" content="Answers to the problems people meet first: a broken config, no colors, a plain editor, AI not set up, TLS errors and more.">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="fonts/omsh-serif-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/jetbrains-mono-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/site.css">
+<script src="assets/theme.js"></script>
+</head>
+<body class="doc">
+<a class="skip" href="#main">Skip to the content</a>
+<header class="top">
+<button type="button" class="btn icon" id="nav-toggle" aria-controls="sidebar" aria-expanded="false" aria-label="Open the menu" hidden>☰</button>
+<a class="brand" href="index.html"><span class="mark">❯</span><span class="name">Oh My Shell</span><span class="ver">1.1.2</span></a>
+<div class="top-actions">
+<button type="button" class="btn" id="search-open" aria-label="Search the documentation" hidden>Search <kbd>/</kbd></button>
+<button type="button" class="btn" id="theme-toggle" aria-label="Change the theme" hidden>Theme</button>
+<a class="btn" href="https://github.com/imshaid/oh-my-shell/releases">Releases</a>
+<a class="btn" href="https://github.com/imshaid/oh-my-shell">GitHub</a>
+</div>
+</header>
+<div class="progress" id="progress"></div>
+<div class="frame">
+<nav id="sidebar" class="side" aria-label="Documentation">
+<div class="side-group"><p class="side-title">Get started</p><ul>
+<li><a href="quick-start.html">Quick start</a></li>
+<li><a href="install.html">Install</a></li>
+<li><a href="start-modes.html">Start modes</a></li>
+<li><a href="update-and-uninstall.html">Update and uninstall</a></li>
+</ul></div>
+<div class="side-group"><p class="side-title">Using the shell</p><ul>
+<li><a href="language.html">The language</a></li>
+<li><a href="job-control.html">Job control</a></li>
+<li><a href="editor-and-prompt.html">Editor and prompt</a></li>
+<li><a href="history.html">History</a></li>
+<li><a href="views.html">Palette, settings and jobs</a></li>
+<li><a href="notifications.html">Notifications</a></li>
+</ul></div>
+<div class="side-group"><p class="side-title">Safety</p><ul>
+<li><a href="risk-levels.html">Risk levels and the &quot;Run it?&quot; panel</a></li>
+<li><a href="blast-radius.html">Blast radius</a></li>
+<li><a href="trash-and-undo.html">Trash and undo</a></li>
+<li><a href="secrets-and-privacy.html">Secrets and privacy</a></li>
+</ul></div>
+<div class="side-group"><p class="side-title">AI</p><ul>
+<li><a href="overview.html">AI overview</a></li>
+<li><a href="what-is-sent.html">What is sent</a></li>
+<li><a href="setup.html">Set up a provider</a></li>
+<li><a href="asking.html">Asking the AI</a></li>
+<li><a href="plans.html">Plans</a></li>
+<li><a href="turn-off.html">Turn AI off</a></li>
+</ul></div>
+<div class="side-group"><p class="side-title">Reference</p><ul>
+<li><a href="configuration.html">Configuration</a></li>
+<li><a href="builtins.html">Builtins</a></li>
+<li><a href="omsh-commands.html">omsh commands</a></li>
+<li><a href="keys.html">Keys</a></li>
+<li><a href="environment-and-options.html">Environment and options</a></li>
+</ul></div>
+<div class="side-group"><p class="side-title">Help</p><ul>
+<li><a href="troubleshooting-and-faq.html" aria-current="page">Troubleshooting and FAQ</a></li>
+<li><a href="known-limitations.html">Known limitations</a></li>
+<li><a href="whats-new.html">What&#39;s new</a></li>
+</ul></div>
+</nav>
+<main id="main" class="content">
+<article>
+<p class="eyebrow">Help</p>
+<h1>Troubleshooting and FAQ</h1>
+<p class="lede">Answers to the problems people meet first: a broken config, no colors, a plain editor, AI not set up, TLS errors and more.</p>
+<p>Each answer is short. If yours is not here, check <a href="known-limitations.html">Known limitations</a>, then <code>omsh status</code> for a one-page view of the installation.</p>
+<h2 id="questions">Questions<a class="anchor" href="#questions" aria-label="Link to this section">#</a></h2>
+<h3 id="my-init-omsh-or-config-toml-is-broken-and-the-shell-misbehaves">My <code>init.omsh</code> or <code>config.toml</code> is broken and the shell misbehaves.<a class="anchor" href="#my-init-omsh-or-config-toml-is-broken-and-the-shell-misbehaves" aria-label="Link to this section">#</a></h3>
+<p>Start with <code>oh-my-shell --no-config</code>: it reads neither file and writes nothing. A mistake in <code>config.toml</code> is only reported, and the default is used.</p>
+<h3 id="there-are-no-colors">There are no colors.<a class="anchor" href="#there-are-no-colors" aria-label="Link to this section">#</a></h3>
+<p>Colors are off when <code>NO_COLOR</code> is set to something that is not empty, when <code>TERM</code> is <code>dumb</code>, and when the output is not a terminal.</p>
+<h3 id="the-editor-looks-plain-with-no-hints-or-completion">The editor looks plain, with no hints or completion.<a class="anchor" href="#the-editor-looks-plain-with-no-hints-or-completion" aria-label="Link to this section">#</a></h3>
+<p>With <code>TERM=dumb</code>, an unset <code>TERM</code> or inside Emacs (<code>INSIDE_EMACS</code>), the shell uses a plain line reader. The same happens if the terminal does not answer the cursor-position question within half a second; the shell then says so once.</p>
+<h3 id="the-history-cannot-be-read-right-now">"The history cannot be read right now."<a class="anchor" href="#the-history-cannot-be-read-right-now" aria-label="Link to this section">#</a></h3>
+<p>The history file is still opening, a moment after the start; try again. It waits for the file, so this should be rare.</p>
+<h3 id="history-j-undo-or-omsh-are-not-found-or-not-available"><code>history</code>, <code>j</code>, <code>undo</code> or <code>omsh</code> are "not found" or "not available".<a class="anchor" href="#history-j-undo-or-omsh-are-not-found-or-not-available" aria-label="Link to this section">#</a></h3>
+<p>You are in <code>-c</code>, a script or piped input; those run in <code>/bin/sh</code>, which has no such commands and prints its own message. They exist in the interactive shell.</p>
+<h3 id="the-ai-says-ai-is-not-set-up">The AI says "AI is not set up".<a class="anchor" href="#the-ai-says-ai-is-not-set-up" aria-label="Link to this section">#</a></h3>
+<p>Run <code>omsh ai setup</code>. For a local model, install Ollama and choose it there.</p>
+<h3 id="the-model-gave-no-answer-after-a-long-wait">"The model gave no answer" after a long wait.<a class="anchor" href="#the-model-gave-no-answer-after-a-long-wait" aria-label="Link to this section">#</a></h3>
+<p>Some models spend their whole output budget thinking (seen with a small local model). Try another model.</p>
+<h3 id="omsh-ai-setup-waits-for-a-long-time"><code>omsh ai setup</code> waits for a long time.<a class="anchor" href="#omsh-ai-setup-waits-for-a-long-time" aria-label="Link to this section">#</a></h3>
+<p>A locked system keyring can wait for your desktop's unlock prompt; Ctrl+C cannot interrupt that call. Unlock the keyring, or end the program from another terminal.</p>
+<h3 id="cannot-reach-the-release-server-tls-errors">"cannot reach the release server" / TLS errors.<a class="anchor" href="#cannot-reach-the-release-server-tls-errors" aria-label="Link to this section">#</a></h3>
+<p>The machine has no <code>ca-certificates</code>, no network, or needs a proxy, which is not supported.</p>
+<h3 id="too-many-requests-from-omsh-update-on-version-0-1-0">"too many requests" from <code>omsh update</code> on version 0.1.0.<a class="anchor" href="#too-many-requests-from-omsh-update-on-version-0-1-0" aria-label="Link to this section">#</a></h3>
+<p>0.1.0 asked the GitHub API, which allows 60 requests an hour per address. 0.1.1 and later do not. Install 0.1.1 or later with <code>install.sh</code> or the <code>.deb</code>.</p>
+<h3 id="why-is-a-notification-missing">Why is a notification missing?<a class="anchor" href="#why-is-a-notification-missing" aria-label="Link to this section">#</a></h3>
+<p>It needs <code>notify-send</code> and a desktop session; commands shorter than <code>notify.min_seconds</code>, ended with Ctrl+C, stopped, or in the skip list never notify.</p>
+<h3 id="is-it-safe-to-make-it-my-login-shell">Is it safe to make it my login shell?<a class="anchor" href="#is-it-safe-to-make-it-my-login-shell" aria-label="Link to this section">#</a></h3>
+<p><code>ssh host cmd</code>, <code>scp</code>, cron and scripts are run by <code>/bin/sh</code>, so they do not depend on Oh My Shell. The project is young; use it from a terminal profile first, and keep another shell installed. <code>chsh</code> is yours to run; the installers never do.</p>
+<h3 id="does-it-send-my-commands-anywhere">Does it send my commands anywhere?<a class="anchor" href="#does-it-send-my-commands-anywhere" aria-label="Link to this section">#</a></h3>
+<p>No, unless you use an AI trigger; then only what is under <a href="what-is-sent.html">What is sent</a>. No telemetry of any kind.</p>
+<h3 id="does-the-safety-check-protect-me-from-everything">Does the safety check protect me from everything?<a class="anchor" href="#does-the-safety-check-protect-me-from-everything" aria-label="Link to this section">#</a></h3>
+<p>No. It is a list of rules (see <a href="risk-levels.html">what is not analyzed</a>), meant to catch common mistakes. It asks; it does not replace care.</p>
+</article>
+<nav class="pager" aria-label="Previous and next page">
+<a class="prev" rel="prev" href="environment-and-options.html"><span>Previous</span>Environment and options</a>
+<a class="next" rel="next" href="known-limitations.html"><span>Next</span>Known limitations</a>
+</nav>
+</main>
+<aside class="rail" aria-label="On this page"><p class="rail-title">On this page</p><ul>
+<li class="l2"><a href="#questions">Questions</a></li>
+<li class="l3"><a href="#my-init-omsh-or-config-toml-is-broken-and-the-shell-misbehaves">My init.omsh or config.toml is broken and the shell misbehaves.</a></li>
+<li class="l3"><a href="#there-are-no-colors">There are no colors.</a></li>
+<li class="l3"><a href="#the-editor-looks-plain-with-no-hints-or-completion">The editor looks plain, with no hints or completion.</a></li>
+<li class="l3"><a href="#the-history-cannot-be-read-right-now">&quot;The history cannot be read right now.&quot;</a></li>
+<li class="l3"><a href="#history-j-undo-or-omsh-are-not-found-or-not-available">history, j, undo or omsh are &quot;not found&quot; or &quot;not available&quot;.</a></li>
+<li class="l3"><a href="#the-ai-says-ai-is-not-set-up">The AI says &quot;AI is not set up&quot;.</a></li>
+<li class="l3"><a href="#the-model-gave-no-answer-after-a-long-wait">&quot;The model gave no answer&quot; after a long wait.</a></li>
+<li class="l3"><a href="#omsh-ai-setup-waits-for-a-long-time">omsh ai setup waits for a long time.</a></li>
+<li class="l3"><a href="#cannot-reach-the-release-server-tls-errors">&quot;cannot reach the release server&quot; / TLS errors.</a></li>
+<li class="l3"><a href="#too-many-requests-from-omsh-update-on-version-0-1-0">&quot;too many requests&quot; from omsh update on version 0.1.0.</a></li>
+<li class="l3"><a href="#why-is-a-notification-missing">Why is a notification missing?</a></li>
+<li class="l3"><a href="#is-it-safe-to-make-it-my-login-shell">Is it safe to make it my login shell?</a></li>
+<li class="l3"><a href="#does-it-send-my-commands-anywhere">Does it send my commands anywhere?</a></li>
+<li class="l3"><a href="#does-the-safety-check-protect-me-from-everything">Does the safety check protect me from everything?</a></li>
+</ul></aside>
+</div>
+<footer class="foot">
+<div class="prefs" id="prefs"></div>
+<p class="promise">No tracking, no cookies, nothing loaded from another host. If you change them, the theme, the animations and the replay speed are remembered in this browser only (<code>localStorage</code>, the keys <code>omsh-theme</code>, <code>omsh-motion</code> and <code>omsh-speed</code>); nothing is sent anywhere. Without JavaScript every page and every terminal is shown in full.</p>
+<p class="promise">Typefaces: Omsh Serif (a subset of Source Serif 4 by Adobe, renamed as its license asks) and JetBrains Mono, served from this site under the SIL Open Font License (<a href="fonts/LICENSE-Omsh-Serif.txt">Omsh Serif</a>, <a href="fonts/LICENSE-JetBrains-Mono.txt">JetBrains Mono</a>). Oh My Shell is MIT-licensed; <a class="ext" href="https://github.com/imshaid/oh-my-shell">the source is on GitHub</a>.</p>
+</footer>
+<script src="assets/site.js" defer></script>
+</body>
+</html>

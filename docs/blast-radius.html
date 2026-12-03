@@ -55,6 +55,18 @@
 <li><a href="plans.html">Plans</a></li>
 <li><a href="turn-off.html">Turn AI off</a></li>
 </ul></div>
+<div class="side-group"><p class="side-title">Reference</p><ul>
+<li><a href="configuration.html">Configuration</a></li>
+<li><a href="builtins.html">Builtins</a></li>
+<li><a href="omsh-commands.html">omsh commands</a></li>
+<li><a href="keys.html">Keys</a></li>
+<li><a href="environment-and-options.html">Environment and options</a></li>
+</ul></div>
+<div class="side-group"><p class="side-title">Help</p><ul>
+<li><a href="troubleshooting-and-faq.html">Troubleshooting and FAQ</a></li>
+<li><a href="known-limitations.html">Known limitations</a></li>
+<li><a href="whats-new.html">What&#39;s new</a></li>
+</ul></div>
 </nav>
 <main id="main" class="content">
 <article>
@@ -107,7 +119,7 @@
 <span class="r">Type <span class="f4">&quot;yes&quot;</span> or &quot;/&quot; to run it:</span></pre>
 <figcaption>The walk of rm -rf / stops at the limit and says there is more. The counts of the container this was recorded in are left out; yours would differ.</figcaption>
 </figure>
-<p>The walk runs on a helper thread. If the file system stalls (a dead network mount, for example), the panel still appears at the deadline with the counts so far. The two limits are settings in the <code>[safety]</code> section of <code>config.toml</code>:</p>
+<p>The walk runs on a helper thread. If the file system stalls (a dead network mount, for example), the panel still appears at the deadline with the counts so far. The two limits are settings in the <code>[safety]</code> section of <code>config.toml</code> (see <a href="configuration.html#safety">Configuration</a>):</p>
 <pre class="code"><code>[safety]
 blast_radius_max_entries = 50000
 blast_radius_max_ms = 300</code></pre>

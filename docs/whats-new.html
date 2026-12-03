@@ -1,0 +1,176 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>What&#39;s new · Oh My Shell</title>
+<meta name="description" content="Every release of Oh My Shell, newest first, from the changelog in the repository.">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="fonts/omsh-serif-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/jetbrains-mono-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/site.css">
+<script src="assets/theme.js"></script>
+</head>
+<body class="doc">
+<a class="skip" href="#main">Skip to the content</a>
+<header class="top">
+<button type="button" class="btn icon" id="nav-toggle" aria-controls="sidebar" aria-expanded="false" aria-label="Open the menu" hidden>☰</button>
+<a class="brand" href="index.html"><span class="mark">❯</span><span class="name">Oh My Shell</span><span class="ver">1.1.2</span></a>
+<div class="top-actions">
+<button type="button" class="btn" id="search-open" aria-label="Search the documentation" hidden>Search <kbd>/</kbd></button>
+<button type="button" class="btn" id="theme-toggle" aria-label="Change the theme" hidden>Theme</button>
+<a class="btn" href="https://github.com/imshaid/oh-my-shell/releases">Releases</a>
+<a class="btn" href="https://github.com/imshaid/oh-my-shell">GitHub</a>
+</div>
+</header>
+<div class="progress" id="progress"></div>
+<div class="frame">
+<nav id="sidebar" class="side" aria-label="Documentation">
+<div class="side-group"><p class="side-title">Get started</p><ul>
+<li><a href="quick-start.html">Quick start</a></li>
+<li><a href="install.html">Install</a></li>
+<li><a href="start-modes.html">Start modes</a></li>
+<li><a href="update-and-uninstall.html">Update and uninstall</a></li>
+</ul></div>
+<div class="side-group"><p class="side-title">Using the shell</p><ul>
+<li><a href="language.html">The language</a></li>
+<li><a href="job-control.html">Job control</a></li>
+<li><a href="editor-and-prompt.html">Editor and prompt</a></li>
+<li><a href="history.html">History</a></li>
+<li><a href="views.html">Palette, settings and jobs</a></li>
+<li><a href="notifications.html">Notifications</a></li>
+</ul></div>
+<div class="side-group"><p class="side-title">Safety</p><ul>
+<li><a href="risk-levels.html">Risk levels and the &quot;Run it?&quot; panel</a></li>
+<li><a href="blast-radius.html">Blast radius</a></li>
+<li><a href="trash-and-undo.html">Trash and undo</a></li>
+<li><a href="secrets-and-privacy.html">Secrets and privacy</a></li>
+</ul></div>
+<div class="side-group"><p class="side-title">AI</p><ul>
+<li><a href="overview.html">AI overview</a></li>
+<li><a href="what-is-sent.html">What is sent</a></li>
+<li><a href="setup.html">Set up a provider</a></li>
+<li><a href="asking.html">Asking the AI</a></li>
+<li><a href="plans.html">Plans</a></li>
+<li><a href="turn-off.html">Turn AI off</a></li>
+</ul></div>
+<div class="side-group"><p class="side-title">Reference</p><ul>
+<li><a href="configuration.html">Configuration</a></li>
+<li><a href="builtins.html">Builtins</a></li>
+<li><a href="omsh-commands.html">omsh commands</a></li>
+<li><a href="keys.html">Keys</a></li>
+<li><a href="environment-and-options.html">Environment and options</a></li>
+</ul></div>
+<div class="side-group"><p class="side-title">Help</p><ul>
+<li><a href="troubleshooting-and-faq.html">Troubleshooting and FAQ</a></li>
+<li><a href="known-limitations.html">Known limitations</a></li>
+<li><a href="whats-new.html" aria-current="page">What&#39;s new</a></li>
+</ul></div>
+</nav>
+<main id="main" class="content">
+<article>
+<p class="eyebrow">Help</p>
+<h1>What&#39;s new</h1>
+<p class="lede">Every release of Oh My Shell, newest first, from the changelog in the repository.</p>
+<p>This page is made from <code>CHANGELOG.md</code> in the repository when the site is built, so it always lists the same releases. The newest version is first.</p>
+<h2 id="version-1-1-2-2026-11-23">Version 1.1.2 (2026-11-23)<a class="anchor" href="#version-1-1-2-2026-11-23" aria-label="Link to this section">#</a></h2>
+<p><strong>The AI plan</strong></p>
+<ul>
+<li><strong>A path that does not exist is noted before anything runs.</strong> For a short list of commands that open something that must already exist (<code>cd</code>, <code>ls</code>, <code>cat</code>, <code>less</code>, <code>head</code>, <code>tail</code>, <code>code</code>, <code>xdg-open</code>), the plan panel puts <code>no such path: ../night-before-codebase; did you mean ../night-before?</code> under the step. The suggestions are the real names in the folder where the path first goes wrong, ranked: the same name apart from capitals and <code>-</code>, <code>_</code>, <code>.</code> and blanks, then names a few edits away, then a name that is the other one plus a tail (<code>night-before-codebase</code> and <code>night-before</code>). It is only a note: the command is not rewritten, the level does not change and Run still works. Nothing is sent anywhere; only the folder in question is read, and only when the plan is shown. Never looked at: <code>mkdir</code>, <code>touch</code>, <code>cp</code>, <code>mv</code>, redirections and editors, where a missing path is normal. Left alone: paths built at run time (<code>$dir/x</code>, <code>$(...)</code>), patterns, <code>~user</code>, URLs, a command with an option that may take a value, a bare <code>cd</code> name when <code>CDPATH</code> is set, and <code>..</code> from a folder that is a link. A path is not noted when its missing name is written in an earlier step or earlier in the same step (<code>mkdir build &amp;&amp; cd build</code>, <code>git clone .../repo &amp;&amp; cd repo</code>). Not noted either when the file system answers with anything but &quot;no such file&quot; (no permission, not a folder). A path that a program the plan never names would create can still get a note; the step runs as before.</li>
+</ul>
+<h2 id="version-1-1-1-2026-11-23">Version 1.1.1 (2026-11-23)<a class="anchor" href="#version-1-1-1-2026-11-23" aria-label="Link to this section">#</a></h2>
+<p>Plans from the AI are checked more before they run. No new settings, and still no network use on the normal command path.</p>
+<p><strong>The AI plan</strong></p>
+<ul>
+<li><strong>A step whose background job fails is a failure.</strong> A step such as <code>cmd &amp;&gt;/dev/null &amp;</code> returns 0 as soon as the job starts, so the plan used to say &quot;plan done&quot; and the job&#39;s <code>Exit 127</code> only showed up later, in the notice before the next prompt. Now, after a step that returned 0, the plan watches the jobs that step started for up to 300 ms. A job that ends with a nonzero status or a signal makes the step fail: the plan prints <code>background job [1]: Exit 127</code> (or the signal name, such as <code>Terminated</code>) and then <code>step 2 did not succeed (status 127)</code>, and the steps after it do not run. A job that is still running after the wait is left alone (it may be a server), and a step that started no job does not wait.</li>
+<li><strong>Commands that are not found are noted before anything runs.</strong> The plan panel puts <code>not found: name</code> under a step whose command is not a keyword, builtin, function or program in <code>PATH</code>, with the same &quot;did you mean&quot; names as a typed mistake. It is only a note: the level does not change and Run still works, because an earlier step may install the program. Aliases do not count, as plan steps run without them.</li>
+<li><strong>A missing command is fixed from the desktop entries.</strong> When exactly one installed program fits the name, the command word is replaced before the panel is shown (<code>google-chrome</code> becomes <code>/usr/bin/google-chrome-stable</code>) and the panel says <code>fixed: old -&gt; new (App Name)</code> in place of <code>not found:</code>. You still see the corrected plan and confirm it. Arguments, <code>&amp;</code> and parentheses are kept. The <code>.desktop</code> files are read locally, only when a command is missing, and nothing is sent anywhere. The freedesktop rules are followed: <code>$XDG_DATA_HOME</code> and <code>$XDG_DATA_DIRS</code>, the <code>[Desktop Entry]</code> group only, and <code>Hidden</code> or a missing <code>TryExec</code> leaves an entry out. An entry whose ID or <code>Name</code> says the name comes before one that only runs a program of that name (a web-app shortcut that runs the browser); two different programs in the best group stay a plain <code>not found:</code>, and a fix found only through a program name shows no application name. Entries that run <code>flatpak</code>, <code>env</code> or a shell are not used. With no entry folders (a server, a container, WSL) nothing happens. The same fix is applied when you edit a step.</li>
+</ul>
+<p><strong>The shell</strong></p>
+<ul>
+<li><strong>The hint bar and the update notices on a narrow window.</strong> They are broken between their parts (at the <code> · </code>) to fit the window, no longer in the middle of a word by the terminal (it was seen at 48 columns). A part that is wider than the window by itself is still wrapped by the terminal.</li>
+</ul>
+<p><strong>Known limits</strong></p>
+<ul>
+<li>A background job started inside a subshell, <code>( cmd &amp; )</code>, is not checked: the job belongs to the subshell, not to the shell, so the plan cannot see it fail.</li>
+<li>A background job that fails after the 300 ms watch is not seen by the plan; its <code>Exit</code> notice still appears before the next prompt.</li>
+<li>Path arguments that do not exist are not checked, and neither are commands written as a path.</li>
+</ul>
+<h2 id="version-1-1-0-2026-11-18">Version 1.1.0 (2026-11-18)<a class="anchor" href="#version-1-1-0-2026-11-18" aria-label="Link to this section">#</a></h2>
+<p>A new look for the interactive parts. Nothing about how the language runs commands changed, and there is still no network use on the normal command path.</p>
+<p><strong>What you see while you use the shell</strong></p>
+<ul>
+<li><strong>The prompt.</strong> <code>ui.style = &quot;spaced&quot;</code> is the new default: a blank line and a thin rule between commands, the folder in blue, and at the right of the header how the last command ended (<code>✓ 4 ms</code> or <code>✘ 127</code>). While the line you type is a request to the AI, an <code>ask AI</code> tag shows. <code>ui.style = &quot;plain&quot;</code> is the two-line prompt of 1.0.</li>
+<li><strong>While you type.</strong> A command that exists is green and one that does not is red; options, quotes, paths and operators have their own colors. Only the 16 ANSI colors are used, so your terminal theme decides how they look.</li>
+<li><strong>The hint bar.</strong> One line above the first prompt names the keys worth knowing. It is shown for the first five sessions and then never (<code>ui.greeting</code>).</li>
+<li><strong>Terminal marks.</strong> On a terminal the shell writes the OSC 133 marks, so that terminals that understand them (kitty, WezTerm, iTerm2) can jump between prompts.</li>
+<li><strong></strong><code>Ctrl+P</code> and <code>Ctrl+R</code>.<strong> The palette, the history explorer and the settings view show names and numbers at full weight (see &quot;Fixed&quot; below), and the settings view says &quot;view only&quot; for a setting it cannot change.</strong></li>
+</ul>
+<p><strong>Panels that ask a question</strong></p>
+<ul>
+<li><strong>Run it?</strong> A dangerous line opens a panel under the prompt with the reasons, what the command would touch and the buttons <strong>Move to trash</strong>, <strong>Run anyway</strong> and <strong>Cancel</strong>. Cancel is chosen when it opens. <code>t</code>, <code>y</code> and <code>n</code> choose at once. A critical line has no buttons: you still have to type <code>yes</code> or the target.</li>
+<li><strong></strong><code>undo</code> picker.<strong> </strong><code>undo</code> with no number lists what can be undone. Enter opens a <strong>Restore</strong> / <strong>Cancel</strong> question; it never restores at once.</li>
+<li><strong>Explain hint.</strong> After a failure, and only when an AI provider is set up, the prompt shows <code>Alt+? explain</code>.</li>
+<li><strong>The AI plan.</strong> A panel with a risk word for each step and the buttons <strong>Run all</strong>, <strong>Step by step</strong>, <strong>Edit</strong>, <strong>Chat</strong> and <strong>Cancel</strong>. Run all is chosen when it opens, so Enter runs the plan as before.</li>
+<li><strong>Pausing a plan.</strong> Ctrl+Z on a running step asks <strong>Continue</strong>, <strong>Skip</strong>, <strong>Stop plan</strong> or <strong>To background</strong> (Stop plan is chosen). A plan of two or more steps ends with an overview of every step.</li>
+<li><strong>Jobs.</strong> <code>jobs -i</code>, or &quot;Jobs&quot; in <code>Ctrl+P</code>, shows the jobs as a table: Foreground, Background, Stop or Kill (Kill asks first). Plain <code>jobs</code> is unchanged.</li>
+<li><strong>Without a terminal.</strong> Where nobody can press arrow keys (a pipe, <code>TERM=dumb</code>, CI, <code>-c</code>) every question is the plain text it was in 1.0, with the same answers.</li>
+</ul>
+<p><strong>The AI</strong></p>
+<ul>
+<li><strong>What a call cost.</strong> Under each answer a line shows the time and the tokens the server reported (<code>time · in · out</code>, configurable with <code>ai.inline.fields</code>). A number the provider does not report is shown as <code>–</code>, never as 0. <code>omsh ai details</code>, or <code>i</code> in the plan panel, shows a table for the last call with the context window when the provider says what it is.</li>
+<li><strong>Setup.</strong> The provider and model lists can be filtered by typing. For Gemini the list shows only the models that can chat; Tab shows all of them.</li>
+<li><strong>Not set up.</strong> <code>? question</code> with no provider set up opens a small panel (<strong>Set up AI now</strong> / <strong>Not now</strong>) instead of an error line.</li>
+</ul>
+<p><strong>Install, first start and updates</strong></p>
+<ul>
+<li><strong>The installer</strong> (<code>scripts/install.sh</code>) shows a spinner for each step, the real download progress, and the time the new program took to start, measured. It prints the exact <code>PATH</code> line for your shell when <code>~/.local/bin</code> is not in <code>PATH</code>; it still edits no startup file.</li>
+<li><strong>First start</strong>, once and only on a terminal: a welcome, &quot;Stay up to date?&quot; (the default answer is <strong>No</strong>), and, when <code>eza</code> is installed, &quot;Use eza for ls?&quot; (<code>ui.ls = &quot;eza&quot;</code>; the default answer is <strong>Not now</strong>).</li>
+<li><strong>Update news.</strong> With <code>[update] check = true</code>, the next start shows one line when a newer release exists, at most once in 24 hours. With the check off, a release build older than 60 days says so once. Neither uses the network to show the line. <code>OMSH_NO_UPDATE_CHECK=1</code> turns both off.</li>
+<li><strong></strong><code>omsh status</code><strong> shows the version, the build age, whether AI is set up, whether the daily check is on, the motion mode and what the terminal can do.</strong></li>
+</ul>
+<p><strong>New settings</strong></p>
+<p><code>ui.style</code>, <code>ui.greeting</code>, <code>ui.motion</code>, <code>ui.ls</code>, <code>ai.inline.fields</code>, <code>ai.inline.thinking_warn</code>. <code>ui.motion</code> and <code>OMSH_MOTION</code> choose how much moves (<code>full</code>, <code>reduced</code>, <code>off</code>); nothing moves on a pipe, in <code>-c</code> or in CI.</p>
+<p><strong>Fixed</strong></p>
+<ul>
+<li><strong>Faint text.</strong> Some terminal themes draw &quot;bright black&quot; almost like the background, and faint text on top of it could not be read. Text that carries information (descriptions in the palette, counters like <code>55 of 55</code>, footer words, timers, the line under an AI answer, labels in panels) is now drawn in your terminal&#39;s own text color at full weight. Faint is left for decoration only: rules, separators and the empty part of a bar. Where dimness alone used to tell two groups apart, a position or a <code>·</code> does it now, and an action that does not fit a job is written in parentheses. The suggestion after the cursor is faint and nothing else (it was faint bright black before). In <code>ui.style = &quot;plain&quot;</code> the virtual environment, status, duration, time and git text are plain text next to the bold folder, no longer faint. The comment colors are unchanged.</li>
+<li>A report said a stopped job that ends through the jobs panel&#39;s Kill, or when the shell exits, is shown as <code>Done</code>. It could not be reproduced: the table says <code>Exit 9</code> or <code>Terminated</code>, as it should. Three tests now pin that. If you see it, the exact steps would help.</li>
+</ul>
+<p><strong>Not done, known limits</strong></p>
+<ul>
+<li><code>undo 3</code> and <code>cmd | ? question</code> still ask in plain text, and there is no <code>omsh changelog</code> command, so the update line does not say what is new.</li>
+<li><strong>No live progress while a plan step runs.</strong> The step owns the terminal and the shell waits for it, so there is no spinner and no running clock; the panels appear where the shell has the keyboard.</li>
+<li>Not tested: the plan panel and the pause panel with a real AI key (only the fake provider and the fake server were used), and the panels inside tmux or over ssh, apart from the Run it? panel in tmux for the website.</li>
+<li><code>ui.style = &quot;blocks&quot;</code> of the design notes was not built.</li>
+<li>aarch64: the files are built and smoke-tested on a CI runner only, as for 1.0.</li>
+</ul>
+<h2 id="version-1-0-0-2026-11-17">Version 1.0.0 (2026-11-17)<a class="anchor" href="#version-1-0-0-2026-11-17" aria-label="Link to this section">#</a></h2>
+<p>The first stable release: the POSIX-compatible shell language, job control, the line editor with highlighting, hints and completion, the SQLite history, the safety analyzer with trash and <code>undo</code>, the optional AI layer, <code>omsh update</code> and <code>omsh uninstall</code>, the installer, <code>.deb</code> packages and the documentation.</p>
+<h2 id="version-0-1-1-2026-11-13">Version 0.1.1 (2026-11-13)<a class="anchor" href="#version-0-1-1-2026-11-13" aria-label="Link to this section">#</a></h2>
+<p><code>scripts/install.sh</code> used the glibc number as the release (a helper function overwrote a variable), so 0.1.0 could not install without <code>--base-url</code>. Fixed, with a test; the latest release is now found from the redirect of <code>releases/latest</code> and not from the API.</p>
+<h2 id="version-0-1-0-2026-11-13">Version 0.1.0 (2026-11-13)<a class="anchor" href="#version-0-1-0-2026-11-13" aria-label="Link to this section">#</a></h2>
+<p>The first release. Superseded by 0.1.1 because of the installer problem above; the release and the tag are kept.</p>
+
+</article>
+<nav class="pager" aria-label="Previous and next page">
+<a class="prev" rel="prev" href="known-limitations.html"><span>Previous</span>Known limitations</a>
+</nav>
+</main>
+<aside class="rail" aria-label="On this page"><p class="rail-title">On this page</p><ul>
+<li class="l2"><a href="#version-1-1-2-2026-11-23">Version 1.1.2 (2026-11-23)</a></li>
+<li class="l2"><a href="#version-1-1-1-2026-11-23">Version 1.1.1 (2026-11-23)</a></li>
+<li class="l2"><a href="#version-1-1-0-2026-11-18">Version 1.1.0 (2026-11-18)</a></li>
+<li class="l2"><a href="#version-1-0-0-2026-11-17">Version 1.0.0 (2026-11-17)</a></li>
+<li class="l2"><a href="#version-0-1-1-2026-11-13">Version 0.1.1 (2026-11-13)</a></li>
+<li class="l2"><a href="#version-0-1-0-2026-11-13">Version 0.1.0 (2026-11-13)</a></li>
+</ul></aside>
+</div>
+<footer class="foot">
+<div class="prefs" id="prefs"></div>
+<p class="promise">No tracking, no cookies, nothing loaded from another host. If you change them, the theme, the animations and the replay speed are remembered in this browser only (<code>localStorage</code>, the keys <code>omsh-theme</code>, <code>omsh-motion</code> and <code>omsh-speed</code>); nothing is sent anywhere. Without JavaScript every page and every terminal is shown in full.</p>
+<p class="promise">Typefaces: Omsh Serif (a subset of Source Serif 4 by Adobe, renamed as its license asks) and JetBrains Mono, served from this site under the SIL Open Font License (<a href="fonts/LICENSE-Omsh-Serif.txt">Omsh Serif</a>, <a href="fonts/LICENSE-JetBrains-Mono.txt">JetBrains Mono</a>). Oh My Shell is MIT-licensed; <a class="ext" href="https://github.com/imshaid/oh-my-shell">the source is on GitHub</a>.</p>
+</footer>
+<script src="assets/site.js" defer></script>
+</body>
+</html>

@@ -13,6 +13,8 @@ name = "omsh-site"
 path = "src/main.rs"
 
 [dependencies]
+# The settings table of the Configuration page is made from the shell's own list of settings.
+omsh-config.workspace = true
 
 [dev-dependencies]
 # `tests/not_shipped.rs` reads `cargo metadata`.
@@ -21,7 +23,8 @@ serde_json.workspace = true
 omsh-secrets.workspace = true
 # `tests/facts.rs` compares the safety and AI pages with the rule table and the settings.
 omsh-safety.workspace = true
-omsh-config.workspace = true
+# `tests/facts.rs` compares the Builtins page with the shell's list of builtins.
+omsh-exec.workspace = true
 
 [lints]
 workspace = true

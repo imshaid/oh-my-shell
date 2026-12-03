@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Environment and options · Oh My Shell</title>
+<meta name="description" content="The environment variables the shell reads and sets, the options of the program, and where to find the options of install.sh.">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="fonts/omsh-serif-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/jetbrains-mono-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/site.css">
+<script src="assets/theme.js"></script>
+</head>
+<body class="doc">
+<a class="skip" href="#main">Skip to the content</a>
+<header class="top">
+<button type="button" class="btn icon" id="nav-toggle" aria-controls="sidebar" aria-expanded="false" aria-label="Open the menu" hidden>☰</button>
+<a class="brand" href="index.html"><span class="mark">❯</span><span class="name">Oh My Shell</span><span class="ver">1.1.2</span></a>
+<div class="top-actions">
+<button type="button" class="btn" id="search-open" aria-label="Search the documentation" hidden>Search <kbd>/</kbd></button>
+<button type="button" class="btn" id="theme-toggle" aria-label="Change the theme" hidden>Theme</button>
+<a class="btn" href="https://github.com/imshaid/oh-my-shell/releases">Releases</a>
+<a class="btn" href="https://github.com/imshaid/oh-my-shell">GitHub</a>
+</div>
+</header>
+<div class="progress" id="progress"></div>
+<div class="frame">
+<nav id="sidebar" class="side" aria-label="Documentation">
+<div class="side-group"><p class="side-title">Get started</p><ul>
+<li><a href="quick-start.html">Quick start</a></li>
+<li><a href="install.html">Install</a></li>
+<li><a href="start-modes.html">Start modes</a></li>
+<li><a href="update-and-uninstall.html">Update and uninstall</a></li>
+</ul></div>
+<div class="side-group"><p class="side-title">Using the shell</p><ul>
+<li><a href="language.html">The language</a></li>
+<li><a href="job-control.html">Job control</a></li>
+<li><a href="editor-and-prompt.html">Editor and prompt</a></li>
+<li><a href="history.html">History</a></li>
+<li><a href="views.html">Palette, settings and jobs</a></li>
+<li><a href="notifications.html">Notifications</a></li>
+</ul></div>
+<div class="side-group"><p class="side-title">Safety</p><ul>
+<li><a href="risk-levels.html">Risk levels and the &quot;Run it?&quot; panel</a></li>
+<li><a href="blast-radius.html">Blast radius</a></li>
+<li><a href="trash-and-undo.html">Trash and undo</a></li>
+<li><a href="secrets-and-privacy.html">Secrets and privacy</a></li>
+</ul></div>
+<div class="side-group"><p class="side-title">AI</p><ul>
+<li><a href="overview.html">AI overview</a></li>
+<li><a href="what-is-sent.html">What is sent</a></li>
+<li><a href="setup.html">Set up a provider</a></li>
+<li><a href="asking.html">Asking the AI</a></li>
+<li><a href="plans.html">Plans</a></li>
+<li><a href="turn-off.html">Turn AI off</a></li>
+</ul></div>
+<div class="side-group"><p class="side-title">Reference</p><ul>
+<li><a href="configuration.html">Configuration</a></li>
+<li><a href="builtins.html">Builtins</a></li>
+<li><a href="omsh-commands.html">omsh commands</a></li>
+<li><a href="keys.html">Keys</a></li>
+<li><a href="environment-and-options.html" aria-current="page">Environment and options</a></li>
+</ul></div>
+<div class="side-group"><p class="side-title">Help</p><ul>
+<li><a href="troubleshooting-and-faq.html">Troubleshooting and FAQ</a></li>
+<li><a href="known-limitations.html">Known limitations</a></li>
+<li><a href="whats-new.html">What&#39;s new</a></li>
+</ul></div>
+</nav>
+<main id="main" class="content">
+<article>
+<p class="eyebrow">Reference</p>
+<h1>Environment and options</h1>
+<p class="lede">The environment variables the shell reads and sets, the options of the program, and where to find the options of install.sh.</p>
+<h2 id="environment-variables-the-shell-reads">Environment variables the shell reads<a class="anchor" href="#environment-variables-the-shell-reads" aria-label="Link to this section">#</a></h2>
+<div class="tablewrap"><table>
+<thead><tr><th>Variable</th><th>What it does</th></tr></thead>
+<tbody>
+<tr><td><code>OMSH_MOTION</code></td><td><code>on</code> (or <code>full</code>), <code>reduced</code> or <code>off</code>: how much of the interface moves. It wins over <code>ui.motion</code>.</td></tr>
+<tr><td><code>OMSH_NO_UPDATE_CHECK</code></td><td>Anything but empty or <code>0</code> turns the daily update check, and the line that announces its news, off.</td></tr>
+<tr><td><code>OMSH_FIRST_RUN</code></td><td><code>plain</code> makes the first start show three lines of text instead of the welcome and its questions, on a terminal too.</td></tr>
+<tr><td><code>NO_COLOR</code></td><td>Anything but empty removes the colors; bold, dim, reverse and underline stay.</td></tr>
+</tbody></table></div>
+<h2 id="variables-the-shell-sets">Variables the shell sets<a class="anchor" href="#variables-the-shell-sets" aria-label="Link to this section">#</a></h2>
+<p>The interactive shell sets and exports two variables for the programs it starts: <code>OMSH_VERSION</code> (the version of the shell) and <code>SHLVL</code> (one more than the value it was started with; a missing or bad value counts as 0).</p>
+
+<h2 id="program-options-oh-my-shell">Program options (<code>oh-my-shell</code>)<a class="anchor" href="#program-options-oh-my-shell" aria-label="Link to this section">#</a></h2>
+<div class="tablewrap"><table>
+<thead><tr><th>Option</th><th>What it does</th><th>Example</th></tr></thead>
+<tbody>
+<tr><td>(none, on a terminal)</td><td>Starts the interactive shell.</td><td><code>oh-my-shell</code></td></tr>
+<tr><td><code>-c COMMAND [NAME [ARG...]]</code></td><td>Runs the command in <code>/bin/sh</code> at once: no config, no history, no AI.</td><td><code>oh-my-shell -c 'echo $0' name</code></td></tr>
+<tr><td><code>SCRIPT [ARG...]</code></td><td>Runs the script in <code>/bin/sh</code>.</td><td><code>oh-my-shell build.sh</code></td></tr>
+<tr><td>(none, input from a pipe)</td><td>Runs the input in <code>/bin/sh</code>.</td><td><code>echo 'echo hi' | oh-my-shell</code></td></tr>
+<tr><td><code>-l</code>, <code>--login</code></td><td>Acts as a login shell: imports the environment that <code>/bin/sh -l</code> builds from <code>/etc/profile</code> and <code>~/.profile</code>. A program name that starts with <code>-</code> does the same.</td><td><code>oh-my-shell -l</code></td></tr>
+<tr><td><code>-i</code></td><td>Forces the interactive shell.</td><td><code>oh-my-shell -i</code></td></tr>
+<tr><td><code>--no-ai</code></td><td>Turns the AI layer off for this session, whatever <code>ai.enabled</code> says.</td><td><code>oh-my-shell --no-ai</code></td></tr>
+<tr><td><code>--no-config</code></td><td>Reads neither <code>config.toml</code> nor <code>init.omsh</code>, and no longer saves anything by itself (no config, history or check-stamp file). It does not stop commands you give on purpose: <code>omsh --no-config update</code> still replaces the program and <code>--no-config uninstall</code> still removes after you agree. The way back in when a startup file is broken.</td><td><code>oh-my-shell --no-config</code></td></tr>
+<tr><td><code>-V</code>, <code>--version</code></td><td>Prints the version and exits.</td><td><code>oh-my-shell --version</code></td></tr>
+<tr><td><code>-h</code>, <code>--help</code></td><td>Prints the help.</td><td><code>oh-my-shell --help</code></td></tr>
+</tbody></table></div>
+<p>The modes are explained, with the login-shell setup, on <a href="start-modes.html">Starting the shell</a>.</p>
+
+<h2 id="install-sh-options">install.sh options<a class="anchor" href="#install-sh-options" aria-label="Link to this section">#</a></h2>
+<p>The options of the installer (<code>--version</code>, <code>--system</code>, <code>--bin-dir</code>, <code>--add-to-shells</code> and the two that exist for tests) are listed with examples on the <a href="install.html">Install</a> page. <code>NO_COLOR</code> removes the colors of the installer's display and <code>OMSH_MOTION=off</code> removes its spinner.</p>
+</article>
+<nav class="pager" aria-label="Previous and next page">
+<a class="prev" rel="prev" href="keys.html"><span>Previous</span>Keys</a>
+<a class="next" rel="next" href="troubleshooting-and-faq.html"><span>Next</span>Troubleshooting and FAQ</a>
+</nav>
+</main>
+<aside class="rail" aria-label="On this page"><p class="rail-title">On this page</p><ul>
+<li class="l2"><a href="#environment-variables-the-shell-reads">Environment variables the shell reads</a></li>
+<li class="l2"><a href="#variables-the-shell-sets">Variables the shell sets</a></li>
+<li class="l2"><a href="#program-options-oh-my-shell">Program options (oh-my-shell)</a></li>
+<li class="l2"><a href="#install-sh-options">install.sh options</a></li>
+</ul></aside>
+</div>
+<footer class="foot">
+<div class="prefs" id="prefs"></div>
+<p class="promise">No tracking, no cookies, nothing loaded from another host. If you change them, the theme, the animations and the replay speed are remembered in this browser only (<code>localStorage</code>, the keys <code>omsh-theme</code>, <code>omsh-motion</code> and <code>omsh-speed</code>); nothing is sent anywhere. Without JavaScript every page and every terminal is shown in full.</p>
+<p class="promise">Typefaces: Omsh Serif (a subset of Source Serif 4 by Adobe, renamed as its license asks) and JetBrains Mono, served from this site under the SIL Open Font License (<a href="fonts/LICENSE-Omsh-Serif.txt">Omsh Serif</a>, <a href="fonts/LICENSE-JetBrains-Mono.txt">JetBrains Mono</a>). Oh My Shell is MIT-licensed; <a class="ext" href="https://github.com/imshaid/oh-my-shell">the source is on GitHub</a>.</p>
+</footer>
+<script src="assets/site.js" defer></script>
+</body>
+</html>

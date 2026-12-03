@@ -17,6 +17,7 @@ pub mod check;
 pub mod html;
 pub mod layout;
 pub mod page;
+pub mod reference;
 pub mod search;
 pub mod term;
 

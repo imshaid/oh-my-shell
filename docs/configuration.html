@@ -1,0 +1,214 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Configuration · Oh My Shell</title>
+<meta name="description" content="Where config.toml lives, how mistakes are reported, and every setting with its default, its values and whether the settings view can change it.">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="fonts/omsh-serif-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/jetbrains-mono-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/site.css">
+<script src="assets/theme.js"></script>
+</head>
+<body class="doc">
+<a class="skip" href="#main">Skip to the content</a>
+<header class="top">
+<button type="button" class="btn icon" id="nav-toggle" aria-controls="sidebar" aria-expanded="false" aria-label="Open the menu" hidden>☰</button>
+<a class="brand" href="index.html"><span class="mark">❯</span><span class="name">Oh My Shell</span><span class="ver">1.1.2</span></a>
+<div class="top-actions">
+<button type="button" class="btn" id="search-open" aria-label="Search the documentation" hidden>Search <kbd>/</kbd></button>
+<button type="button" class="btn" id="theme-toggle" aria-label="Change the theme" hidden>Theme</button>
+<a class="btn" href="https://github.com/imshaid/oh-my-shell/releases">Releases</a>
+<a class="btn" href="https://github.com/imshaid/oh-my-shell">GitHub</a>
+</div>
+</header>
+<div class="progress" id="progress"></div>
+<div class="frame">
+<nav id="sidebar" class="side" aria-label="Documentation">
+<div class="side-group"><p class="side-title">Get started</p><ul>
+<li><a href="quick-start.html">Quick start</a></li>
+<li><a href="install.html">Install</a></li>
+<li><a href="start-modes.html">Start modes</a></li>
+<li><a href="update-and-uninstall.html">Update and uninstall</a></li>
+</ul></div>
+<div class="side-group"><p class="side-title">Using the shell</p><ul>
+<li><a href="language.html">The language</a></li>
+<li><a href="job-control.html">Job control</a></li>
+<li><a href="editor-and-prompt.html">Editor and prompt</a></li>
+<li><a href="history.html">History</a></li>
+<li><a href="views.html">Palette, settings and jobs</a></li>
+<li><a href="notifications.html">Notifications</a></li>
+</ul></div>
+<div class="side-group"><p class="side-title">Safety</p><ul>
+<li><a href="risk-levels.html">Risk levels and the &quot;Run it?&quot; panel</a></li>
+<li><a href="blast-radius.html">Blast radius</a></li>
+<li><a href="trash-and-undo.html">Trash and undo</a></li>
+<li><a href="secrets-and-privacy.html">Secrets and privacy</a></li>
+</ul></div>
+<div class="side-group"><p class="side-title">AI</p><ul>
+<li><a href="overview.html">AI overview</a></li>
+<li><a href="what-is-sent.html">What is sent</a></li>
+<li><a href="setup.html">Set up a provider</a></li>
+<li><a href="asking.html">Asking the AI</a></li>
+<li><a href="plans.html">Plans</a></li>
+<li><a href="turn-off.html">Turn AI off</a></li>
+</ul></div>
+<div class="side-group"><p class="side-title">Reference</p><ul>
+<li><a href="configuration.html" aria-current="page">Configuration</a></li>
+<li><a href="builtins.html">Builtins</a></li>
+<li><a href="omsh-commands.html">omsh commands</a></li>
+<li><a href="keys.html">Keys</a></li>
+<li><a href="environment-and-options.html">Environment and options</a></li>
+</ul></div>
+<div class="side-group"><p class="side-title">Help</p><ul>
+<li><a href="troubleshooting-and-faq.html">Troubleshooting and FAQ</a></li>
+<li><a href="known-limitations.html">Known limitations</a></li>
+<li><a href="whats-new.html">What&#39;s new</a></li>
+</ul></div>
+</nav>
+<main id="main" class="content">
+<article>
+<p class="eyebrow">Reference</p>
+<h1>Configuration</h1>
+<p class="lede">Where config.toml lives, how mistakes are reported, and every setting with its default, its values and whether the settings view can change it.</p>
+<p>The first start writes <code>~/.config/oh-my-shell/config.toml</code> (or the folder <code>XDG_CONFIG_HOME</code> names) with every setting listed and commented out. A setting that has a default shows it; one that is unset shows an example value, which is not the default. Change a line, save, and start a new shell.</p>
+<p>A mistake never stops the shell. It is reported as <code>omsh: ...</code> with its line and column, the setting keeps its default, and the rest of the file applies. <code>oh-my-shell --no-config</code> reads no file at all, which is the way in when a startup file is broken.</p>
+<p>The <a href="views.html">settings view</a> (<kbd>Ctrl+P</kbd>, then <em>Settings</em>) changes the switches and fixed choices for you and writes only the key you changed. The last column says which keys it can change; for the others, edit the file (the AI keys are written by <code>omsh ai setup</code>). Either way a change applies at the next start.</p>
+
+<h2 id="every-setting">Every setting<a class="anchor" href="#every-setting" aria-label="Link to this section">#</a></h2>
+<p>This table is made from the shell's own list of settings when the site is built, so it cannot list a key the shell does not have. <code>(not set)</code> means the key has no default and the shell decides by itself; <code>automatic</code> for <code>ui.motion</code> means reduced over ssh and full otherwise.</p>
+<h3 id="ui"><code>[ui]</code><a class="anchor" href="#ui" aria-label="Link to this section">#</a></h3>
+<div class="tablewrap"><table>
+<thead><tr><th>Key</th><th>Default</th><th>Values</th><th>What it does</th><th>Settings view</th></tr></thead>
+<tbody>
+<tr><td><code>theme</code></td><td><code>nord</code></td><td>text</td><td>The colors: &quot;nord&quot; or themes/&lt;name&gt;.toml.</td><td>shows it</td></tr>
+<tr><td><code>motion</code></td><td><code>automatic</code></td><td><code>automatic</code>, <code>full</code>, <code>reduced</code>, <code>off</code></td><td>How much the waiting line moves. Automatic: reduced over ssh.</td><td>changes it</td></tr>
+<tr><td><code>icons</code></td><td><code>auto</code></td><td><code>auto</code>, <code>unicode</code>, <code>ascii</code></td><td>Unicode or ASCII symbols. Auto follows the locale.</td><td>changes it</td></tr>
+<tr><td><code>style</code></td><td><code>spaced</code></td><td><code>spaced</code>, <code>plain</code></td><td>Spaced: a rule between commands and the last status at the right. Plain: two lines.</td><td>changes it</td></tr>
+<tr><td><code>greeting</code></td><td><code>auto</code></td><td><code>auto</code>, <code>always</code>, <code>never</code></td><td>The key reminder above the first prompt. Auto: the first five sessions.</td><td>changes it</td></tr>
+<tr><td><code>ls</code></td><td><code>ls</code></td><td><code>ls</code>, <code>eza</code></td><td>What <code>ls</code> runs. Eza only when it is on PATH; set back to ls to undo.</td><td>changes it</td></tr>
+</tbody></table></div>
+<h3 id="editor"><code>[editor]</code><a class="anchor" href="#editor" aria-label="Link to this section">#</a></h3>
+<div class="tablewrap"><table>
+<thead><tr><th>Key</th><th>Default</th><th>Values</th><th>What it does</th><th>Settings view</th></tr></thead>
+<tbody>
+<tr><td><code>mode</code></td><td><code>emacs</code></td><td><code>emacs</code>, <code>vi</code></td><td>Key bindings of the command line.</td><td>changes it</td></tr>
+<tr><td><code>hints</code></td><td><code>true</code></td><td><code>true</code> or <code>false</code></td><td>Gray suggestions from history as you type.</td><td>changes it</td></tr>
+<tr><td><code>abbreviations</code></td><td><code>(none)</code></td><td>a table of its own</td><td>Words that expand when followed by a space.</td><td>shows it</td></tr>
+</tbody></table></div>
+<h3 id="prompt"><code>[prompt]</code><a class="anchor" href="#prompt" aria-label="Link to this section">#</a></h3>
+<div class="tablewrap"><table>
+<thead><tr><th>Key</th><th>Default</th><th>Values</th><th>What it does</th><th>Settings view</th></tr></thead>
+<tbody>
+<tr><td><code>left</code></td><td><code>cwd, git, venv</code></td><td>a list of words</td><td>Segments on the left of the prompt.</td><td>shows it</td></tr>
+<tr><td><code>right</code></td><td><code>status, duration</code></td><td>a list of words</td><td>Segments on the right of the prompt.</td><td>shows it</td></tr>
+<tr><td><code>transient</code></td><td><code>false</code></td><td><code>true</code> or <code>false</code></td><td>Collapse old prompts to a short one.</td><td>changes it</td></tr>
+</tbody></table></div>
+<h3 id="history"><code>[history]</code><a class="anchor" href="#history" aria-label="Link to this section">#</a></h3>
+<div class="tablewrap"><table>
+<thead><tr><th>Key</th><th>Default</th><th>Values</th><th>What it does</th><th>Settings view</th></tr></thead>
+<tbody>
+<tr><td><code>size</code></td><td><code>100000</code></td><td>a number</td><td>How many commands to keep.</td><td>shows it</td></tr>
+<tr><td><code>ignore</code></td><td><code> *</code></td><td>a list of words</td><td>Patterns of lines that are not stored.</td><td>shows it</td></tr>
+</tbody></table></div>
+<h3 id="safety"><code>[safety]</code><a class="anchor" href="#safety" aria-label="Link to this section">#</a></h3>
+<div class="tablewrap"><table>
+<thead><tr><th>Key</th><th>Default</th><th>Values</th><th>What it does</th><th>Settings view</th></tr></thead>
+<tbody>
+<tr><td><code>confirm</code></td><td><code>dangerous</code></td><td><code>caution</code>, <code>dangerous</code>, <code>critical</code></td><td>The lowest risk level that asks first.</td><td>shows it</td></tr>
+<tr><td><code>trash_retention_days</code></td><td><code>8</code></td><td>a number</td><td>Days the trash keeps deleted files.</td><td>shows it</td></tr>
+<tr><td><code>blast_radius_max_entries</code></td><td><code>50000</code></td><td>a number</td><td>Most files counted for a warning.</td><td>shows it</td></tr>
+<tr><td><code>blast_radius_max_ms</code></td><td><code>300</code></td><td>a number</td><td>Most milliseconds spent counting.</td><td>shows it</td></tr>
+</tbody></table></div>
+<h3 id="ai"><code>[ai]</code><a class="anchor" href="#ai" aria-label="Link to this section">#</a></h3>
+<div class="tablewrap"><table>
+<thead><tr><th>Key</th><th>Default</th><th>Values</th><th>What it does</th><th>Settings view</th></tr></thead>
+<tbody>
+<tr><td><code>enabled</code></td><td><code>true</code></td><td><code>true</code> or <code>false</code></td><td>The <code>?</code> features. Off: nothing is ever sent.</td><td>changes it</td></tr>
+<tr><td><code>provider</code></td><td><code>(not set)</code></td><td>text</td><td>Which service answers.</td><td>shows it</td></tr>
+<tr><td><code>model</code></td><td><code>(not set)</code></td><td>text</td><td>Which model answers.</td><td>shows it</td></tr>
+<tr><td><code>base_url</code></td><td><code>(not set)</code></td><td>text</td><td>Address of a local or compatible server.</td><td>shows it</td></tr>
+<tr><td><code>context_limit</code></td><td><code>(not set)</code></td><td>a number</td><td>Size of the model&#39;s context window in tokens, when you know it.</td><td>shows it</td></tr>
+<tr><td><code>inline.fields</code></td><td><code>time, in, out</code></td><td>a list of words</td><td>What the line under an AI answer shows.</td><td>shows it</td></tr>
+<tr><td><code>inline.thinking_warn</code></td><td><code>4</code></td><td>a number</td><td>Warn when thinking tokens are this many times the answer. 0 is off.</td><td>shows it</td></tr>
+<tr><td><code>context.os</code></td><td><code>true</code></td><td><code>true</code> or <code>false</code></td><td>Send the operating system with a request.</td><td>changes it</td></tr>
+<tr><td><code>context.cwd</code></td><td><code>true</code></td><td><code>true</code> or <code>false</code></td><td>Send the current folder with a request.</td><td>changes it</td></tr>
+<tr><td><code>context.git</code></td><td><code>true</code></td><td><code>true</code> or <code>false</code></td><td>Send the git branch with a request.</td><td>changes it</td></tr>
+<tr><td><code>context.recent_commands</code></td><td><code>true</code></td><td><code>true</code> or <code>false</code></td><td>Send your last commands with a request.</td><td>changes it</td></tr>
+</tbody></table></div>
+<h3 id="notify"><code>[notify]</code><a class="anchor" href="#notify" aria-label="Link to this section">#</a></h3>
+<div class="tablewrap"><table>
+<thead><tr><th>Key</th><th>Default</th><th>Values</th><th>What it does</th><th>Settings view</th></tr></thead>
+<tbody>
+<tr><td><code>enabled</code></td><td><code>true</code></td><td><code>true</code> or <code>false</code></td><td>A desktop notification when a long command ends.</td><td>changes it</td></tr>
+<tr><td><code>min_seconds</code></td><td><code>10</code></td><td>a number</td><td>Seconds a command runs before it notifies.</td><td>shows it</td></tr>
+<tr><td><code>ignore</code></td><td><code>vi, vim, nvim, nano, emacs, micro, hx, less, more, most, man, info, ssh, mosh, top, htop, btop, tmux, screen, watch, sh, bash, zsh, fish, oh-my-shell</code></td><td>a list of words</td><td>Programs that never notify.</td><td>shows it</td></tr>
+</tbody></table></div>
+<h3 id="update"><code>[update]</code><a class="anchor" href="#update" aria-label="Link to this section">#</a></h3>
+<div class="tablewrap"><table>
+<thead><tr><th>Key</th><th>Default</th><th>Values</th><th>What it does</th><th>Settings view</th></tr></thead>
+<tbody>
+<tr><td><code>check</code></td><td><code>false</code></td><td><code>true</code> or <code>false</code></td><td>Look for a new release once a day, in the background.</td><td>changes it</td></tr>
+<tr><td><code>channel</code></td><td><code>stable</code></td><td>text</td><td>Which releases to follow.</td><td>shows it</td></tr>
+</tbody></table></div>
+
+
+<h2 id="notes-on-some-settings">Notes on some settings<a class="anchor" href="#notes-on-some-settings" aria-label="Link to this section">#</a></h2>
+<h3 id="lists-and-patterns">Lists and patterns<a class="anchor" href="#lists-and-patterns" aria-label="Link to this section">#</a></h3>
+<ul>
+<li><code>prompt.left</code> and <code>prompt.right</code> take segments from <code>cwd</code>, <code>git</code>, <code>venv</code>, <code>status</code>, <code>duration</code> and <code>time</code>. Example: <code>left = ["cwd", "git"]</code>.</li>
+<li><code>history.ignore</code> holds patterns for lines that are not stored: <code>*</code> is any text, <code>?</code> one character, and the whole line must match. Example: <code>ignore = [" *", "ls"]</code>.</li>
+<li><code>editor.abbreviations</code> is a table of its own: <code>[editor.abbreviations]</code> and then <code>gst = "git status"</code>.</li>
+<li><code>ai.inline.fields</code> lists what the line under an AI answer shows, in this order, from <code>model</code>, <code>effort</code>, <code>time</code>, <code>in</code>, <code>out</code>, <code>thinking</code>, <code>cached</code>, <code>total</code>, <code>ctx</code> and <code>speed</code>. A number the server did not report is shown as a dash, never as 0.</li>
+<li><code>notify.ignore</code> is the list of programs that never notify. The default list holds editors, pagers, <code>ssh</code>, <code>tmux</code>, shells and similar.</li>
+</ul>
+
+<h3 id="keys-that-change-what-runs">Keys that change what runs<a class="anchor" href="#keys-that-change-what-runs" aria-label="Link to this section">#</a></h3>
+<ul>
+<li><code>ui.ls = "eza"</code> makes the word <code>ls</code> an alias for <code>eza</code>, but only while <code>eza</code> is on <code>PATH</code>; if it is not found, <code>ls</code> stays the system <code>ls</code>. The alias is made before <code>init.omsh</code> runs, so that file can replace it. The shell does not read the aliases of fish or bash, which is why this switch exists. Plan steps from the AI never use aliases.</li>
+<li><code>safety.confirm</code> is the lowest <a href="risk-levels.html">level</a> that asks first. <code>safety.blast_radius_max_entries</code> and <code>safety.blast_radius_max_ms</code> bound the walk that <a href="blast-radius.html">counts what a command would touch</a>; when either limit ends it, the panel says <em>at least</em>.</li>
+<li><code>ai.enabled = false</code> switches the <a href="turn-off.html">AI layer</a> off; it is also off until <code>omsh ai setup</code> has run. <code>ai.context.*</code> choose <a href="what-is-sent.html">what may be sent</a> with a request.</li>
+<li><code>ai.context_limit</code> is the size of the model's context window in tokens, 1 to 100,000,000, when you know it; it wins over what a provider says. Without it the shell asks Gemini, Anthropic and a loaded Ollama model after you have sent a request, and shows <em>limit unknown</em> for OpenAI and compatible servers.</li>
+<li><code>ai.inline.thinking_warn</code> warns when the thinking tokens are at least this many times the answer's tokens; <code>0</code> turns the warning off.</li>
+<li><code>notify.min_seconds</code> is how long a command must run before it notifies, 1 to 86,400.</li>
+<li><code>update.check = true</code> asks GitHub for the latest release about once a day, after the prompt, and shows the news at the next start. See <a href="update-and-uninstall.html">Update and uninstall</a>. <code>update.channel</code> is read and not used: only <code>"stable"</code> is accepted.</li>
+<li><code>history.size</code> is applied when a shell starts: older commands are removed then. The settings view shows it and cannot change it.</li>
+</ul>
+
+<h2 id="the-startup-file">The startup file<a class="anchor" href="#the-startup-file" aria-label="Link to this section">#</a></h2>
+<p><code>init.omsh</code>, in the same folder, runs before the first prompt. Put aliases, exports and functions there:</p>
+<pre class="code"><code>alias ll='ls -l'
+export EDITOR=nano</code></pre>
+<p>Environment variables that change the interface are on the <a href="environment-and-options.html">Environment and options</a> page.</p>
+</article>
+<nav class="pager" aria-label="Previous and next page">
+<a class="prev" rel="prev" href="turn-off.html"><span>Previous</span>Turn AI off</a>
+<a class="next" rel="next" href="builtins.html"><span>Next</span>Builtins</a>
+</nav>
+</main>
+<aside class="rail" aria-label="On this page"><p class="rail-title">On this page</p><ul>
+<li class="l2"><a href="#every-setting">Every setting</a></li>
+<li class="l3"><a href="#ui">[ui]</a></li>
+<li class="l3"><a href="#editor">[editor]</a></li>
+<li class="l3"><a href="#prompt">[prompt]</a></li>
+<li class="l3"><a href="#history">[history]</a></li>
+<li class="l3"><a href="#safety">[safety]</a></li>
+<li class="l3"><a href="#ai">[ai]</a></li>
+<li class="l3"><a href="#notify">[notify]</a></li>
+<li class="l3"><a href="#update">[update]</a></li>
+<li class="l2"><a href="#notes-on-some-settings">Notes on some settings</a></li>
+<li class="l3"><a href="#lists-and-patterns">Lists and patterns</a></li>
+<li class="l3"><a href="#keys-that-change-what-runs">Keys that change what runs</a></li>
+<li class="l2"><a href="#the-startup-file">The startup file</a></li>
+</ul></aside>
+</div>
+<footer class="foot">
+<div class="prefs" id="prefs"></div>
+<p class="promise">No tracking, no cookies, nothing loaded from another host. If you change them, the theme, the animations and the replay speed are remembered in this browser only (<code>localStorage</code>, the keys <code>omsh-theme</code>, <code>omsh-motion</code> and <code>omsh-speed</code>); nothing is sent anywhere. Without JavaScript every page and every terminal is shown in full.</p>
+<p class="promise">Typefaces: Omsh Serif (a subset of Source Serif 4 by Adobe, renamed as its license asks) and JetBrains Mono, served from this site under the SIL Open Font License (<a href="fonts/LICENSE-Omsh-Serif.txt">Omsh Serif</a>, <a href="fonts/LICENSE-JetBrains-Mono.txt">JetBrains Mono</a>). Oh My Shell is MIT-licensed; <a class="ext" href="https://github.com/imshaid/oh-my-shell">the source is on GitHub</a>.</p>
+</footer>
+<script src="assets/site.js" defer></script>
+</body>
+</html>

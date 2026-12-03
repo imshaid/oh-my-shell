@@ -1,0 +1,35 @@
+title: Environment and options
+description: The environment variables the shell reads and sets, the options of the program, and where to find the options of install.sh.
+group: Reference
+---
+<h2>Environment variables the shell reads</h2>
+<div class="tablewrap"><table>
+<thead><tr><th>Variable</th><th>What it does</th></tr></thead>
+<tbody>
+<tr><td><code>OMSH_MOTION</code></td><td><code>on</code> (or <code>full</code>), <code>reduced</code> or <code>off</code>: how much of the interface moves. It wins over <code>ui.motion</code>.</td></tr>
+<tr><td><code>OMSH_NO_UPDATE_CHECK</code></td><td>Anything but empty or <code>0</code> turns the daily update check, and the line that announces its news, off.</td></tr>
+<tr><td><code>OMSH_FIRST_RUN</code></td><td><code>plain</code> makes the first start show three lines of text instead of the welcome and its questions, on a terminal too.</td></tr>
+<tr><td><code>NO_COLOR</code></td><td>Anything but empty removes the colors; bold, dim, reverse and underline stay.</td></tr>
+</tbody></table></div>
+<h2>Variables the shell sets</h2>
+<p>The interactive shell sets and exports two variables for the programs it starts: <code>OMSH_VERSION</code> (the version of the shell) and <code>SHLVL</code> (one more than the value it was started with; a missing or bad value counts as 0).</p>
+
+<h2>Program options (<code>oh-my-shell</code>)</h2>
+<div class="tablewrap"><table>
+<thead><tr><th>Option</th><th>What it does</th><th>Example</th></tr></thead>
+<tbody>
+<tr><td>(none, on a terminal)</td><td>Starts the interactive shell.</td><td><code>oh-my-shell</code></td></tr>
+<tr><td><code>-c COMMAND [NAME [ARG...]]</code></td><td>Runs the command in <code>/bin/sh</code> at once: no config, no history, no AI.</td><td><code>oh-my-shell -c 'echo $0' name</code></td></tr>
+<tr><td><code>SCRIPT [ARG...]</code></td><td>Runs the script in <code>/bin/sh</code>.</td><td><code>oh-my-shell build.sh</code></td></tr>
+<tr><td>(none, input from a pipe)</td><td>Runs the input in <code>/bin/sh</code>.</td><td><code>echo 'echo hi' | oh-my-shell</code></td></tr>
+<tr><td><code>-l</code>, <code>--login</code></td><td>Acts as a login shell: imports the environment that <code>/bin/sh -l</code> builds from <code>/etc/profile</code> and <code>~/.profile</code>. A program name that starts with <code>-</code> does the same.</td><td><code>oh-my-shell -l</code></td></tr>
+<tr><td><code>-i</code></td><td>Forces the interactive shell.</td><td><code>oh-my-shell -i</code></td></tr>
+<tr><td><code>--no-ai</code></td><td>Turns the AI layer off for this session, whatever <code>ai.enabled</code> says.</td><td><code>oh-my-shell --no-ai</code></td></tr>
+<tr><td><code>--no-config</code></td><td>Reads neither <code>config.toml</code> nor <code>init.omsh</code>, and no longer saves anything by itself (no config, history or check-stamp file). It does not stop commands you give on purpose: <code>omsh --no-config update</code> still replaces the program and <code>--no-config uninstall</code> still removes after you agree. The way back in when a startup file is broken.</td><td><code>oh-my-shell --no-config</code></td></tr>
+<tr><td><code>-V</code>, <code>--version</code></td><td>Prints the version and exits.</td><td><code>oh-my-shell --version</code></td></tr>
+<tr><td><code>-h</code>, <code>--help</code></td><td>Prints the help.</td><td><code>oh-my-shell --help</code></td></tr>
+</tbody></table></div>
+<p>The modes are explained, with the login-shell setup, on <a href="start-modes.html">Starting the shell</a>.</p>
+
+<h2>install.sh options</h2>
+<p>The options of the installer (<code>--version</code>, <code>--system</code>, <code>--bin-dir</code>, <code>--add-to-shells</code> and the two that exist for tests) are listed with examples on the <a href="install.html">Install</a> page. <code>NO_COLOR</code> removes the colors of the installer's display and <code>OMSH_MOTION=off</code> removes its spinner.</p>

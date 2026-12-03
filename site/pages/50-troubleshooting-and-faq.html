@@ -1,0 +1,34 @@
+title: Troubleshooting and FAQ
+description: Answers to the problems people meet first: a broken config, no colors, a plain editor, AI not set up, TLS errors and more.
+group: Help
+---
+<p>Each answer is short. If yours is not here, check <a href="known-limitations.html">Known limitations</a>, then <code>omsh status</code> for a one-page view of the installation.</p>
+<h2>Questions</h2>
+<h3>My <code>init.omsh</code> or <code>config.toml</code> is broken and the shell misbehaves.</h3>
+<p>Start with <code>oh-my-shell --no-config</code>: it reads neither file and writes nothing. A mistake in <code>config.toml</code> is only reported, and the default is used.</p>
+<h3>There are no colors.</h3>
+<p>Colors are off when <code>NO_COLOR</code> is set to something that is not empty, when <code>TERM</code> is <code>dumb</code>, and when the output is not a terminal.</p>
+<h3>The editor looks plain, with no hints or completion.</h3>
+<p>With <code>TERM=dumb</code>, an unset <code>TERM</code> or inside Emacs (<code>INSIDE_EMACS</code>), the shell uses a plain line reader. The same happens if the terminal does not answer the cursor-position question within half a second; the shell then says so once.</p>
+<h3>"The history cannot be read right now."</h3>
+<p>The history file is still opening, a moment after the start; try again. It waits for the file, so this should be rare.</p>
+<h3><code>history</code>, <code>j</code>, <code>undo</code> or <code>omsh</code> are "not found" or "not available".</h3>
+<p>You are in <code>-c</code>, a script or piped input; those run in <code>/bin/sh</code>, which has no such commands and prints its own message. They exist in the interactive shell.</p>
+<h3>The AI says "AI is not set up".</h3>
+<p>Run <code>omsh ai setup</code>. For a local model, install Ollama and choose it there.</p>
+<h3>"The model gave no answer" after a long wait.</h3>
+<p>Some models spend their whole output budget thinking (seen with a small local model). Try another model.</p>
+<h3><code>omsh ai setup</code> waits for a long time.</h3>
+<p>A locked system keyring can wait for your desktop's unlock prompt; Ctrl+C cannot interrupt that call. Unlock the keyring, or end the program from another terminal.</p>
+<h3>"cannot reach the release server" / TLS errors.</h3>
+<p>The machine has no <code>ca-certificates</code>, no network, or needs a proxy, which is not supported.</p>
+<h3>"too many requests" from <code>omsh update</code> on version 0.1.0.</h3>
+<p>0.1.0 asked the GitHub API, which allows 60 requests an hour per address. 0.1.1 and later do not. Install 0.1.1 or later with <code>install.sh</code> or the <code>.deb</code>.</p>
+<h3>Why is a notification missing?</h3>
+<p>It needs <code>notify-send</code> and a desktop session; commands shorter than <code>notify.min_seconds</code>, ended with Ctrl+C, stopped, or in the skip list never notify.</p>
+<h3>Is it safe to make it my login shell?</h3>
+<p><code>ssh host cmd</code>, <code>scp</code>, cron and scripts are run by <code>/bin/sh</code>, so they do not depend on Oh My Shell. The project is young; use it from a terminal profile first, and keep another shell installed. <code>chsh</code> is yours to run; the installers never do.</p>
+<h3>Does it send my commands anywhere?</h3>
+<p>No, unless you use an AI trigger; then only what is under <a href="what-is-sent.html">What is sent</a>. No telemetry of any kind.</p>
+<h3>Does the safety check protect me from everything?</h3>
+<p>No. It is a list of rules (see <a href="risk-levels.html">what is not analyzed</a>), meant to catch common mistakes. It asks; it does not replace care.</p>

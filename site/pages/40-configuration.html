@@ -1,0 +1,39 @@
+title: Configuration
+description: Where config.toml lives, how mistakes are reported, and every setting with its default, its values and whether the settings view can change it.
+group: Reference
+---
+<p>The first start writes <code>~/.config/oh-my-shell/config.toml</code> (or the folder <code>XDG_CONFIG_HOME</code> names) with every setting listed and commented out. A setting that has a default shows it; one that is unset shows an example value, which is not the default. Change a line, save, and start a new shell.</p>
+<p>A mistake never stops the shell. It is reported as <code>omsh: ...</code> with its line and column, the setting keeps its default, and the rest of the file applies. <code>oh-my-shell --no-config</code> reads no file at all, which is the way in when a startup file is broken.</p>
+<p>The <a href="views.html">settings view</a> (<kbd>Ctrl+P</kbd>, then <em>Settings</em>) changes the switches and fixed choices for you and writes only the key you changed. The last column says which keys it can change; for the others, edit the file (the AI keys are written by <code>omsh ai setup</code>). Either way a change applies at the next start.</p>
+
+<h2>Every setting</h2>
+<p>This table is made from the shell's own list of settings when the site is built, so it cannot list a key the shell does not have. <code>(not set)</code> means the key has no default and the shell decides by itself; <code>automatic</code> for <code>ui.motion</code> means reduced over ssh and full otherwise.</p>
+@gen settings
+
+<h2>Notes on some settings</h2>
+<h3>Lists and patterns</h3>
+<ul>
+<li><code>prompt.left</code> and <code>prompt.right</code> take segments from <code>cwd</code>, <code>git</code>, <code>venv</code>, <code>status</code>, <code>duration</code> and <code>time</code>. Example: <code>left = ["cwd", "git"]</code>.</li>
+<li><code>history.ignore</code> holds patterns for lines that are not stored: <code>*</code> is any text, <code>?</code> one character, and the whole line must match. Example: <code>ignore = [" *", "ls"]</code>.</li>
+<li><code>editor.abbreviations</code> is a table of its own: <code>[editor.abbreviations]</code> and then <code>gst = "git status"</code>.</li>
+<li><code>ai.inline.fields</code> lists what the line under an AI answer shows, in this order, from <code>model</code>, <code>effort</code>, <code>time</code>, <code>in</code>, <code>out</code>, <code>thinking</code>, <code>cached</code>, <code>total</code>, <code>ctx</code> and <code>speed</code>. A number the server did not report is shown as a dash, never as 0.</li>
+<li><code>notify.ignore</code> is the list of programs that never notify. The default list holds editors, pagers, <code>ssh</code>, <code>tmux</code>, shells and similar.</li>
+</ul>
+
+<h3>Keys that change what runs</h3>
+<ul>
+<li><code>ui.ls = "eza"</code> makes the word <code>ls</code> an alias for <code>eza</code>, but only while <code>eza</code> is on <code>PATH</code>; if it is not found, <code>ls</code> stays the system <code>ls</code>. The alias is made before <code>init.omsh</code> runs, so that file can replace it. The shell does not read the aliases of fish or bash, which is why this switch exists. Plan steps from the AI never use aliases.</li>
+<li><code>safety.confirm</code> is the lowest <a href="risk-levels.html">level</a> that asks first. <code>safety.blast_radius_max_entries</code> and <code>safety.blast_radius_max_ms</code> bound the walk that <a href="blast-radius.html">counts what a command would touch</a>; when either limit ends it, the panel says <em>at least</em>.</li>
+<li><code>ai.enabled = false</code> switches the <a href="turn-off.html">AI layer</a> off; it is also off until <code>omsh ai setup</code> has run. <code>ai.context.*</code> choose <a href="what-is-sent.html">what may be sent</a> with a request.</li>
+<li><code>ai.context_limit</code> is the size of the model's context window in tokens, 1 to 100,000,000, when you know it; it wins over what a provider says. Without it the shell asks Gemini, Anthropic and a loaded Ollama model after you have sent a request, and shows <em>limit unknown</em> for OpenAI and compatible servers.</li>
+<li><code>ai.inline.thinking_warn</code> warns when the thinking tokens are at least this many times the answer's tokens; <code>0</code> turns the warning off.</li>
+<li><code>notify.min_seconds</code> is how long a command must run before it notifies, 1 to 86,400.</li>
+<li><code>update.check = true</code> asks GitHub for the latest release about once a day, after the prompt, and shows the news at the next start. See <a href="update-and-uninstall.html">Update and uninstall</a>. <code>update.channel</code> is read and not used: only <code>"stable"</code> is accepted.</li>
+<li><code>history.size</code> is applied when a shell starts: older commands are removed then. The settings view shows it and cannot change it.</li>
+</ul>
+
+<h2>The startup file</h2>
+<p><code>init.omsh</code>, in the same folder, runs before the first prompt. Put aliases, exports and functions there:</p>
+<pre class="code"><code>alias ll='ls -l'
+export EDITOR=nano</code></pre>
+<p>Environment variables that change the interface are on the <a href="environment-and-options.html">Environment and options</a> page.</p>

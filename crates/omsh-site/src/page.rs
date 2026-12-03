@@ -185,6 +185,11 @@ fn expand(
                     .map_err(|error| format!("{file}: @term {name}: {error}"))?,
             );
             used.push(name.to_owned());
+        } else if let Some(name) = line.strip_prefix("@gen ") {
+            out.push_str(
+                &crate::reference::generate(name.trim())
+                    .map_err(|error| format!("{file}: {error}"))?,
+            );
         } else if line.starts_with('@') {
             return Err(format!("{file}: unknown directive {line:?}"));
         } else {

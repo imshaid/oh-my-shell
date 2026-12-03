@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Builtins · Oh My Shell</title>
+<meta name="description" content="Every builtin of the interactive shell with what it does, how to call it and one example.">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="fonts/omsh-serif-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/jetbrains-mono-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/site.css">
+<script src="assets/theme.js"></script>
+</head>
+<body class="doc">
+<a class="skip" href="#main">Skip to the content</a>
+<header class="top">
+<button type="button" class="btn icon" id="nav-toggle" aria-controls="sidebar" aria-expanded="false" aria-label="Open the menu" hidden>☰</button>
+<a class="brand" href="index.html"><span class="mark">❯</span><span class="name">Oh My Shell</span><span class="ver">1.1.2</span></a>
+<div class="top-actions">
+<button type="button" class="btn" id="search-open" aria-label="Search the documentation" hidden>Search <kbd>/</kbd></button>
+<button type="button" class="btn" id="theme-toggle" aria-label="Change the theme" hidden>Theme</button>
+<a class="btn" href="https://github.com/imshaid/oh-my-shell/releases">Releases</a>
+<a class="btn" href="https://github.com/imshaid/oh-my-shell">GitHub</a>
+</div>
+</header>
+<div class="progress" id="progress"></div>
+<div class="frame">
+<nav id="sidebar" class="side" aria-label="Documentation">
+<div class="side-group"><p class="side-title">Get started</p><ul>
+<li><a href="quick-start.html">Quick start</a></li>
+<li><a href="install.html">Install</a></li>
+<li><a href="start-modes.html">Start modes</a></li>
+<li><a href="update-and-uninstall.html">Update and uninstall</a></li>
+</ul></div>
+<div class="side-group"><p class="side-title">Using the shell</p><ul>
+<li><a href="language.html">The language</a></li>
+<li><a href="job-control.html">Job control</a></li>
+<li><a href="editor-and-prompt.html">Editor and prompt</a></li>
+<li><a href="history.html">History</a></li>
+<li><a href="views.html">Palette, settings and jobs</a></li>
+<li><a href="notifications.html">Notifications</a></li>
+</ul></div>
+<div class="side-group"><p class="side-title">Safety</p><ul>
+<li><a href="risk-levels.html">Risk levels and the &quot;Run it?&quot; panel</a></li>
+<li><a href="blast-radius.html">Blast radius</a></li>
+<li><a href="trash-and-undo.html">Trash and undo</a></li>
+<li><a href="secrets-and-privacy.html">Secrets and privacy</a></li>
+</ul></div>
+<div class="side-group"><p class="side-title">AI</p><ul>
+<li><a href="overview.html">AI overview</a></li>
+<li><a href="what-is-sent.html">What is sent</a></li>
+<li><a href="setup.html">Set up a provider</a></li>
+<li><a href="asking.html">Asking the AI</a></li>
+<li><a href="plans.html">Plans</a></li>
+<li><a href="turn-off.html">Turn AI off</a></li>
+</ul></div>
+<div class="side-group"><p class="side-title">Reference</p><ul>
+<li><a href="configuration.html">Configuration</a></li>
+<li><a href="builtins.html" aria-current="page">Builtins</a></li>
+<li><a href="omsh-commands.html">omsh commands</a></li>
+<li><a href="keys.html">Keys</a></li>
+<li><a href="environment-and-options.html">Environment and options</a></li>
+</ul></div>
+<div class="side-group"><p class="side-title">Help</p><ul>
+<li><a href="troubleshooting-and-faq.html">Troubleshooting and FAQ</a></li>
+<li><a href="known-limitations.html">Known limitations</a></li>
+<li><a href="whats-new.html">What&#39;s new</a></li>
+</ul></div>
+</nav>
+<main id="main" class="content">
+<article>
+<p class="eyebrow">Reference</p>
+<h1>Builtins</h1>
+<p class="lede">Every builtin of the interactive shell with what it does, how to call it and one example.</p>
+<p>A builtin runs inside the shell because it changes the shell's own state, or because starting a program for it would be wasteful. Status 0 means success. Rarely used options are not all listed.</p>
+<p>The builtins that read the history, the trash or the AI settings (<code>history</code>, <code>j</code>, <code>undo</code>, <code>omsh</code>) exist only in the interactive shell. <code>oh-my-shell -c '...'</code>, a script and piped input run in <code>/bin/sh</code>, which does not have them (see <a href="start-modes.html">Starting the shell</a>).</p>
+<h2 id="all-builtins">All builtins<a class="anchor" href="#all-builtins" aria-label="Link to this section">#</a></h2>
+<div class="tablewrap"><table>
+<thead><tr><th>Name</th><th>What it does</th></tr></thead>
+<tbody>
+<tr><td><code>:</code></td><td>Do nothing and succeed.<br><em>Usage:</em> <code>: [ignored words]</code><br><em>Example:</em> <code>: &gt; notes.txt</code> makes an empty file.</td></tr>
+<tr><td><code>.</code> and <code>source</code></td><td>Run the commands of a file in this shell, so its <code>cd</code>, <code>export</code> and functions stay.<br><em>Usage:</em> <code>. FILE [ARGUMENT...]</code> or <code>source FILE [ARGUMENT...]</code><br><em>Example:</em> <code>source ~/work/env.sh</code></td></tr>
+<tr><td><code>[</code> and <code>test</code></td><td>Check a condition about files, text or numbers; the status is the answer.<br><em>Usage:</em> <code>test EXPRESSION</code> or <code>[ EXPRESSION ]</code><br><em>Example:</em> <code>[ -d /tmp ] &amp;&amp; echo yes</code></td></tr>
+<tr><td><code>alias</code></td><td>Define an alias, or list them. An alias is replaced at every command position (after <code>|</code>, <code>;</code>, <code>&amp;&amp;</code> and so on), not only the first word of the line.<br><em>Usage:</em> <code>alias [NAME=TEXT...]</code><br><em>Example:</em> <code>alias ll='ls -l'</code></td></tr>
+<tr><td><code>bg</code></td><td>Continue stopped jobs in the background. Several jobs may be named.<br><em>Usage:</em> <code>bg [%JOB...]</code><br><em>Example:</em> press Ctrl+Z in <code>sleep 100</code>, then <code>bg %1</code>.</td></tr>
+<tr><td><code>break</code></td><td>Leave a loop.<br><em>Usage:</em> <code>break [N]</code><br><em>Example:</em> <code>for i in 1 2 3; do [ $i = 2 ] &amp;&amp; break; echo $i; done</code> prints <code>1</code>.</td></tr>
+<tr><td><code>cd</code></td><td>Change the current folder. <code>cd -</code> goes back; <code>CDPATH</code> is used for a relative name.<br><em>Usage:</em> <code>cd [-L | -P] [DIR | -]</code><br><em>Example:</em> <code>cd /tmp</code></td></tr>
+<tr><td><code>command</code></td><td>Run a command skipping functions and aliases, or describe it with <code>-v</code> or <code>-V</code>.<br><em>Usage:</em> <code>command [-p] [-v | -V] NAME [ARGUMENT...]</code><br><em>Example:</em> <code>command -v ls</code></td></tr>
+<tr><td><code>continue</code></td><td>Go on with the next round of a loop.<br><em>Usage:</em> <code>continue [N]</code><br><em>Example:</em> <code>for i in 1 2 3; do [ $i = 2 ] &amp;&amp; continue; echo $i; done</code> prints <code>1</code> and <code>3</code>.</td></tr>
+<tr><td><code>disown</code></td><td>Forget jobs: the shell no longer waits for them or reports them. <code>-a</code> takes all jobs, <code>-r</code> only running ones, <code>-h</code> keeps the job but stops the hang-up signal from reaching it.<br><em>Usage:</em> <code>disown [-a | -r] [-h] [%JOB...]</code><br><em>Example:</em> <code>sleep 100 &amp; disown %1</code> (in a shell with no other job; <code>jobs</code> shows the numbers).</td></tr>
+<tr><td><code>echo</code></td><td>Print the arguments. <code>-n</code> leaves out the final newline; <code>-e</code> reads backslash escapes; <code>-E</code> turns them off again. Letters can be combined (<code>-ne</code>).<br><em>Usage:</em> <code>echo [-neE] [ARGUMENT...]</code><br><em>Example:</em> <code>echo -e 'a\tb'</code></td></tr>
+<tr><td><code>eval</code></td><td>Join the arguments and run the result as a command line.<br><em>Usage:</em> <code>eval [ARGUMENT...]</code><br><em>Example:</em> <code>eval "echo $HOME"</code></td></tr>
+<tr><td><code>exec</code></td><td>Replace the shell by a program. At the top level no new process is made; inside a subshell or a pipeline stage the program runs as a child and that copy of the shell ends with its status. With no program, it applies the redirections to the shell.<br><em>Usage:</em> <code>exec [PROGRAM [ARGUMENT...]]</code><br><em>Example:</em> <code>exec sleep 1</code></td></tr>
+<tr><td><code>exit</code></td><td>Leave the shell with a status (the status of the last command by default).<br><em>Usage:</em> <code>exit [N]</code><br><em>Example:</em> <code>exit 0</code></td></tr>
+<tr><td><code>export</code></td><td>Put variables in the environment of the programs the shell starts. With no operand, or with <code>-p</code>, it lists them.<br><em>Usage:</em> <code>export [-p] [NAME[=VALUE]...]</code><br><em>Example:</em> <code>export EDITOR=nano</code></td></tr>
+<tr><td><code>false</code></td><td>Do nothing and fail (status 1).<br><em>Usage:</em> <code>false</code><br><em>Example:</em> <code>false || echo failed</code></td></tr>
+<tr><td><code>fg</code></td><td>Bring a job to the foreground (and continue it if it was stopped).<br><em>Usage:</em> <code>fg [%JOB]</code><br><em>Example:</em> <code>fg %1</code></td></tr>
+<tr><td><code>hash</code></td><td>Remember or forget where programs are found. <code>-r</code> forgets all.<br><em>Usage:</em> <code>hash [-r] [NAME...]</code><br><em>Example:</em> <code>hash -r</code></td></tr>
+<tr><td><code>history</code></td><td>List, search or delete the stored commands (interactive shell only).<br><em>Usage:</em> <code>history [--here] [--failed] [--since AGE | --since=AGE] [-n COUNT | -nCOUNT | --all] [search TEXT...]</code>, <code>history delete ID...</code> and <code>history -h</code> (or <code>--help</code>)<br><em>Example:</em> <code>history --failed --since 2d</code> (AGE is a number and <code>s</code>, <code>m</code>, <code>h</code>, <code>d</code> or <code>w</code>).</td></tr>
+<tr><td><code>j</code></td><td>Jump to a folder you have been in before; the best match for all the words (interactive shell only).<br><em>Usage:</em> <code>j WORD...</code> or <code>j -</code> (the previous folder)<br><em>Example:</em> <code>j proj src</code></td></tr>
+<tr><td><code>jobs</code></td><td>List background and stopped jobs. <code>-l</code> adds process ids; <code>-p</code> prints only the process group leaders; <code>-r</code> lists only running jobs and <code>-s</code> only stopped ones. Job operands (<code>%1</code>) pick jobs. <code>-i</code> shows the jobs as a panel with buttons (see <a href="keys.html#the-jobs-panel">The jobs panel</a> on the Keys page); it cannot be combined with other options or job operands, and when nobody can press arrow keys (<code>TERM=dumb</code>, no line editor) or standard output is not a terminal it prints the same list as <code>jobs</code>.<br><em>Usage:</em> <code>jobs [-ilprs] [%JOB...]</code><br><em>Example:</em> <code>sleep 100 &amp; jobs</code></td></tr>
+<tr><td><code>kill</code></td><td>Send a signal to a process or a job. <code>-l</code> lists the signal names.<br><em>Usage:</em> <code>kill [-s SIGNAL | -n NUMBER | -SIGNAL] PID | %JOB ...</code> and <code>kill -l [SIGNAL]</code><br><em>Example:</em> <code>kill -TERM %1</code></td></tr>
+<tr><td><code>omsh</code></td><td>The shell's own commands (<code>omsh ai ...</code>, <code>omsh tour</code>, <code>omsh help</code>, <code>omsh status</code>, <code>omsh update</code>, <code>omsh uninstall</code>). Details are on the <a href="omsh-commands.html">omsh commands</a> page.<br><em>Usage:</em> <code>omsh COMMAND</code><br><em>Example:</em> <code>omsh ai status</code></td></tr>
+<tr><td><code>printf</code></td><td>Print formatted text.<br><em>Usage:</em> <code>printf FORMAT [ARGUMENT...]</code><br><em>Example:</em> <code>printf '%s has %d files\n' here 3</code></td></tr>
+<tr><td><code>pwd</code></td><td>Print the current folder.<br><em>Usage:</em> <code>pwd [-L | -P]</code><br><em>Example:</em> <code>pwd</code></td></tr>
+<tr><td><code>read</code></td><td>Read a line from standard input into variables. <code>-r</code> keeps backslashes; <code>-p</code> shows a prompt. With no name the line goes to <code>REPLY</code>.<br><em>Usage:</em> <code>read [-r] [-p PROMPT] [NAME...]</code><br><em>Example:</em> <code>echo 'a b' | { read x y; echo $y; }</code> prints <code>b</code>.</td></tr>
+<tr><td><code>readonly</code></td><td>Make variables read-only. With no operand, or with <code>-p</code>, it lists them.<br><em>Usage:</em> <code>readonly [-p] [NAME[=VALUE]...]</code><br><em>Example:</em> <code>readonly LIMIT=10</code></td></tr>
+<tr><td><code>return</code></td><td>Leave a function or a sourced file with a status.<br><em>Usage:</em> <code>return [N]</code><br><em>Example:</em> <code>f() { return 3; }; f; echo $?</code> prints <code>3</code>.</td></tr>
+<tr><td><code>set</code></td><td>Set shell options and the positional arguments. Options: <code>-e</code> (stop on error), <code>-u</code> (unset is an error), <code>-x</code> (trace), <code>-f</code> (no globbing), <code>-C</code> (no <code>&gt;</code> over a file), <code>-m</code> (job control), and <code>-o name</code> for <code>errexit</code>, <code>nounset</code>, <code>xtrace</code>, <code>noglob</code>, <code>noclobber</code>, <code>monitor</code>, <code>pipefail</code>. <code>set -o</code> lists them, <code>set +o</code> prints commands that set them back, and a <code>+</code> letter (<code>set +e</code>) turns an option off. <code>set</code> with no argument lists the variables.<br><em>Usage:</em> <code>set [-+eufxCm] [-+o NAME] [--] [ARGUMENT...]</code><br><em>Example:</em> <code>set -- a b c; echo $2</code> prints <code>b</code>.</td></tr>
+<tr><td><code>shift</code></td><td>Drop the first positional arguments.<br><em>Usage:</em> <code>shift [N]</code><br><em>Example:</em> <code>set -- a b c; shift; echo $1</code> prints <code>b</code>.</td></tr>
+<tr><td><code>trap</code></td><td>Run a command when a signal arrives or when the shell exits. Only <code>EXIT</code>, <code>HUP</code>, <code>INT</code>, <code>QUIT</code>, <code>USR1</code>, <code>USR2</code>, <code>ALRM</code> and <code>TERM</code> can be trapped (<code>CHLD</code> and others are refused). With no argument it lists the traps; <code>-</code> as the action puts the default back and an empty action ignores the signal.<br><em>Usage:</em> <code>trap [-p] [ACTION SIGNAL...]</code><br><em>Example:</em> <code>trap 'echo bye' EXIT</code></td></tr>
+<tr><td><code>true</code></td><td>Do nothing and succeed.<br><em>Usage:</em> <code>true</code><br><em>Example:</em> <code>true &amp;&amp; echo ok</code></td></tr>
+<tr><td><code>type</code></td><td>Say how a name would be run: alias, function, builtin or program.<br><em>Usage:</em> <code>type NAME...</code><br><em>Example:</em> <code>type cd</code></td></tr>
+<tr><td><code>umask</code></td><td>Show or set the mask for the permissions of new files. <code>-S</code> prints it as letters.<br><em>Usage:</em> <code>umask [-S] [MODE]</code><br><em>Example:</em> <code>umask 077</code></td></tr>
+<tr><td><code>unalias</code></td><td>Remove aliases (<code>-a</code> removes all).<br><em>Usage:</em> <code>unalias [-a] NAME...</code><br><em>Example:</em> <code>unalias ll</code></td></tr>
+<tr><td><code>undo</code></td><td>Put back files that a deletion moved to the trash (interactive shell only). With no number, at a terminal, it opens a picker of the actions that can be undone (<code>↑</code> <code>↓</code> move, type to filter, Enter reviews, then <code>y</code> restores and <code>n</code> or Esc leaves; Cancel is chosen first, so Enter alone restores nothing); without a terminal it takes the newest recorded action and asks <code>Undo it? [y/N]</code>. With a number it asks the same question for that action.<br><em>Usage:</em> <code>undo [--list | NUMBER]</code><br><em>Example:</em> <code>undo --list</code></td></tr>
+<tr><td><code>unset</code></td><td>Remove variables (the default, or with <code>-v</code>) or functions (<code>-f</code>).<br><em>Usage:</em> <code>unset [-f | -v] NAME...</code><br><em>Example:</em> <code>unset EDITOR</code></td></tr>
+<tr><td><code>wait</code></td><td>Wait for background jobs to end. With no operand it waits for all of them and the status is 0; with operands the status is that of the last one named.<br><em>Usage:</em> <code>wait [%JOB | PID]...</code><br><em>Example:</em> <code>sleep 1 &amp; wait</code></td></tr>
+</tbody></table></div>
+</article>
+<nav class="pager" aria-label="Previous and next page">
+<a class="prev" rel="prev" href="configuration.html"><span>Previous</span>Configuration</a>
+<a class="next" rel="next" href="omsh-commands.html"><span>Next</span>omsh commands</a>
+</nav>
+</main>
+<aside class="rail" aria-label="On this page"><p class="rail-title">On this page</p><ul>
+<li class="l2"><a href="#all-builtins">All builtins</a></li>
+</ul></aside>
+</div>
+<footer class="foot">
+<div class="prefs" id="prefs"></div>
+<p class="promise">No tracking, no cookies, nothing loaded from another host. If you change them, the theme, the animations and the replay speed are remembered in this browser only (<code>localStorage</code>, the keys <code>omsh-theme</code>, <code>omsh-motion</code> and <code>omsh-speed</code>); nothing is sent anywhere. Without JavaScript every page and every terminal is shown in full.</p>
+<p class="promise">Typefaces: Omsh Serif (a subset of Source Serif 4 by Adobe, renamed as its license asks) and JetBrains Mono, served from this site under the SIL Open Font License (<a href="fonts/LICENSE-Omsh-Serif.txt">Omsh Serif</a>, <a href="fonts/LICENSE-JetBrains-Mono.txt">JetBrains Mono</a>). Oh My Shell is MIT-licensed; <a class="ext" href="https://github.com/imshaid/oh-my-shell">the source is on GitHub</a>.</p>
+</footer>
+<script src="assets/site.js" defer></script>
+</body>
+</html>

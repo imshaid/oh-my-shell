@@ -280,3 +280,112 @@ fn links_to_other_sites_are_listed_and_open_without_a_referrer() {
         assert!(used.contains(host), "{host} is listed and no page links it");
     }
 }
+
+// -- the Reference and Help pages ------------------------------------------------------------
+
+/// The raw HTML of a finished page.
+fn raw(page: &str) -> String {
+    fs::read_to_string(repo_root().join("docs").join(page)).unwrap()
+}
+
+/// The words in `<code>` inside the first cell of every table row of a page.
+fn first_cell_words(page: &str) -> Vec<String> {
+    let html = raw(page);
+    let mut words = Vec::new();
+    for row in html.split("<tr><td>").skip(1) {
+        let cell = row.split("</td>").next().unwrap();
+        for part in cell.split("<code>").skip(1) {
+            words.push(part.split("</code>").next().unwrap().replace("&amp;", "&"));
+        }
+    }
+    words
+}
+
+/// The names of the `### ` headings of `docs/commands.md` between two `## ` headings, without
+/// the backticks.
+fn headings_between(start: &str, end: &str) -> Vec<String> {
+    let text = source("docs/commands.md");
+    let from = text.find(start).unwrap();
+    let to = from + text[from..].find(end).unwrap();
+    text[from..to]
+        .lines()
+        .filter_map(|line| line.strip_prefix("### "))
+        .map(|name| name.replace('`', ""))
+        .collect()
+}
+
+#[test]
+fn the_builtins_page_lists_every_builtin_of_the_shell_and_only_those() {
+    let words = first_cell_words("builtins.html");
+    for name in omsh_exec::builtin_names() {
+        assert!(
+            words.iter().any(|word| word == name),
+            "the Builtins page has no row for {name}"
+        );
+    }
+    for word in &words {
+        assert!(
+            omsh_exec::builtin_names().contains(&word.as_str()),
+            "the Builtins page lists {word}, which the shell does not have as a builtin"
+        );
+    }
+}
+
+#[test]
+fn the_omsh_commands_page_lists_the_commands_of_the_audited_reference() {
+    let wanted = headings_between("## omsh commands", "## Environment variables");
+    assert!(wanted.len() >= 10, "{wanted:?}");
+    let have: Vec<String> = first_cell_words("omsh-commands.html");
+    assert_eq!(have, wanted);
+}
+
+#[test]
+fn the_keys_page_has_the_sections_of_the_audited_reference() {
+    let wanted = headings_between("## Keys", "## Settings (`config.toml`)");
+    let page = text_of("keys.html");
+    for name in &wanted {
+        assert!(page.contains(name.split(" (").next().unwrap()), "{name}");
+    }
+    assert_eq!(raw("keys.html").matches("<h2 id=").count(), wanted.len());
+}
+
+#[test]
+fn the_configuration_page_has_a_row_for_every_setting_and_the_right_switches() {
+    let html = raw("configuration.html");
+    let all = omsh_config::settings::SETTINGS;
+    assert_eq!(
+        html.matches("<td>shows it</td>").count(),
+        all.iter().filter(|s| !s.editable).count()
+    );
+    assert_eq!(
+        html.matches("<td>changes it</td>").count(),
+        all.iter().filter(|s| s.editable).count()
+    );
+    let config = Config::default();
+    for setting in all {
+        let key = setting.key.split_once('.').unwrap().1;
+        assert!(
+            html.contains(&format!("<td><code>{key}</code></td>")),
+            "{}",
+            setting.key
+        );
+        let default = omsh_config::settings::display(&config, setting.key);
+        assert!(
+            html.contains(&format!("<code>{}</code>", default.replace('&', "&amp;"))),
+            "{}",
+            setting.key
+        );
+    }
+}
+
+#[test]
+fn the_newest_release_on_the_whats_new_page_is_the_version_of_the_workspace() {
+    let page = raw("whats-new.html");
+    let first = page.split("<h2 id=\"version-").nth(1).unwrap();
+    assert!(
+        first.starts_with(&facts().version.replace('.', "-")),
+        "the first version on the page is not {}: {}",
+        facts().version,
+        &first[..30]
+    );
+}

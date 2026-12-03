@@ -18,7 +18,7 @@ group: Safety
 <h2>"At least"</h2>
 <p>The count is made by walking the file system, and the walk has two limits. It stops after <code>blast_radius_max_entries</code> entries (default 50,000) or <code>blast_radius_max_ms</code> milliseconds (default 300), whichever comes first. When a limit stops it, every number turns into "at least", and the panel says why. It never prints a number it did not count.</p>
 @term critical 1-7,12-12,14-15 | The walk of rm -rf / stops at the limit and says there is more. The counts of the container this was recorded in are left out; yours would differ.
-<p>The walk runs on a helper thread. If the file system stalls (a dead network mount, for example), the panel still appears at the deadline with the counts so far. The two limits are settings in the <code>[safety]</code> section of <code>config.toml</code>:</p>
+<p>The walk runs on a helper thread. If the file system stalls (a dead network mount, for example), the panel still appears at the deadline with the counts so far. The two limits are settings in the <code>[safety]</code> section of <code>config.toml</code> (see <a href="configuration.html#safety">Configuration</a>):</p>
 <pre class="code"><code>[safety]
 blast_radius_max_entries = 50000
 blast_radius_max_ms = 300</code></pre>

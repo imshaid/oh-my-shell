@@ -1,0 +1,108 @@
+title: Keys
+description: The keys of the line editor and of every panel and view, in one place.
+group: Reference
+---
+<p>Every key of the line editor and of each panel the shell opens. Panels are shown only to a person at a terminal with the line editor; everywhere else the same questions are asked in plain text.</p>
+<h2>The line editor</h2>
+<p>The editor is reedline; the usual emacs keys of its defaults (Ctrl+A, Ctrl+E, Ctrl+W, ...) work in emacs mode, and vi insert and normal mode work with <code>editor.mode = "vi"</code>. These are the keys Oh My Shell adds or cares about:</p>
+<div class="tablewrap"><table>
+<thead><tr><th>Key</th><th>What it does</th></tr></thead><tbody>
+<tr><td>Enter</td><td>Runs the line, or waits for more when the command is unfinished (an open quote, <code>if</code> without <code>fi</code>).</td></tr>
+<tr><td>Tab</td><td>Opens the completion menu; Tab again moves to the next choice (emacs and vi insert mode, not vi normal mode).</td></tr>
+<tr><td>Shift+Tab</td><td>Moves to the previous choice (same modes).</td></tr>
+<tr><td>Right, End</td><td>Takes the whole faint hint.</td></tr>
+<tr><td>Alt+F</td><td>Takes one word of the hint.</td></tr>
+<tr><td>Up, Down</td><td>Walk through the history.</td></tr>
+<tr><td>Ctrl+R</td><td>Opens the history explorer.</td></tr>
+<tr><td>Ctrl+P</td><td>Opens the command palette (in emacs, vi insert and vi normal mode).</td></tr>
+<tr><td>Alt+?</td><td>Explains why the last command failed (AI). The typed text stays. After a failure, and when the AI is set up, the prompt shows <code>Alt+? explain</code> before the result.</td></tr>
+<tr><td>Ctrl+C</td><td>Drops the half-typed line.</td></tr>
+<tr><td>Ctrl+D</td><td>On an empty line, leaves the shell.</td></tr>
+<tr><td>Ctrl+Z</td><td>While a program runs: stops it (the job is kept; <code>fg</code> or <code>bg</code> continues it).</td></tr>
+<tr><td>Space or Enter after an abbreviation</td><td>Replaces it by its text.</td></tr>
+</tbody></table></div>
+<p>A line that starts with <code>?</code> is an AI request (see the <a href="overview.html">AI pages</a>); <code>??</code> explains a command and <code>cmd | ? question</code> asks about its output.</p>
+<h2>The question before a risky line ("Run it?")</h2>
+<p>A dangerous line opens a panel with three buttons (<code>Move to trash</code> only when the trash can take the <code>rm</code>). It is shown only to a person at a terminal with the line editor; everywhere else the question is the text <code>Run it? [y/N]</code>.</p>
+<div class="tablewrap"><table>
+<thead><tr><th>Key</th><th>What it does</th></tr></thead><tbody>
+<tr><td><code>←</code> <code>→</code> <code>↑</code> <code>↓</code>, Tab, Shift+Tab</td><td>Move between the buttons (Cancel is chosen when the panel opens).</td></tr>
+<tr><td>Enter</td><td>Chooses the marked button.</td></tr>
+<tr><td><code>t</code></td><td>Move to trash: runs the line with its <code>rm</code>s going to the trash.</td></tr>
+<tr><td><code>y</code></td><td>Run anyway.</td></tr>
+<tr><td><code>n</code>, Esc</td><td>Cancel: nothing runs, <code>$?</code> is 1.</td></tr>
+<tr><td>Ctrl+C</td><td>Cancel, <code>$?</code> is 130.</td></tr>
+</tbody></table></div>
+<p>A critical line is not answered with a key: type <code>yes</code> or the target.</p>
+<h2>The <code>undo</code> picker</h2>
+<div class="tablewrap"><table>
+<thead><tr><th>Key</th><th>What it does</th></tr></thead><tbody>
+<tr><td><code>↑</code> <code>↓</code></td><td>Move between the actions. Type to filter.</td></tr>
+<tr><td>Enter</td><td>Opens the question for the marked action (nothing is restored yet).</td></tr>
+<tr><td><code>y</code></td><td>Restore (at the question).</td></tr>
+<tr><td><code>n</code>, Esc</td><td>Leave without undoing anything.</td></tr>
+</tbody></table></div>
+<h2>The jobs panel</h2>
+<p>Opened by <code>jobs -i</code>, or by "Jobs" in the palette.</p>
+<p>One row for each job: <code>%</code> and its number with the mark (<code>+</code> current, <code>-</code> previous), the state in the words of <code>jobs</code> (<code>Running</code>, <code>Stopped</code>, <code>Done</code>, <code>Exit 3</code>, <code>Terminated</code>), the time since the job was made (<code>m:ss</code>; it stops when the job ends) and the command. An action that does not fit the chosen job is shown in parentheses (<code>(Stop)</code>) and does nothing.</p>
+<div class="tablewrap"><table>
+<thead><tr><th>Key</th><th>What it does</th></tr></thead><tbody>
+<tr><td><code>↑</code> <code>↓</code></td><td>Choose a job.</td></tr>
+<tr><td><code>←</code> <code>→</code>, Tab</td><td>Choose a button that fits the job.</td></tr>
+<tr><td><code>f</code></td><td>Foreground: continue the job in front and wait for it (<code>fg</code>). Closes the panel.</td></tr>
+<tr><td><code>b</code></td><td>Background: let a stopped job run without the terminal (<code>bg</code>).</td></tr>
+<tr><td><code>s</code></td><td>Stop: stop a running job (<code>SIGSTOP</code>).</td></tr>
+<tr><td><code>k</code></td><td>Kill: asks first (Cancel is chosen). Sends <code>SIGTERM</code>, as <code>kill %1</code>; a stopped job is continued so that it can end.</td></tr>
+<tr><td>Enter</td><td>Takes the chosen button.</td></tr>
+<tr><td>Esc, Ctrl+C</td><td>Closes the panel. Finished jobs that it showed are forgotten, as <code>jobs</code> forgets the ones it lists.</td></tr>
+</tbody></table></div>
+<p>The rows are read again once a second while the panel is open (not with <code>ui.motion = "off"</code>: then they are read at each key). Picking "Jobs" in the palette runs <code>jobs -i</code> and leaves what you were typing in the line.</p>
+<h2>The history explorer (Ctrl+R)</h2>
+<div class="tablewrap"><table>
+<thead><tr><th>Key</th><th>What it does</th></tr></thead><tbody>
+<tr><td>(typing)</td><td>Filters the list by fuzzy match.</td></tr>
+<tr><td>Enter, Tab</td><td>Puts the chosen command in the line (never runs it).</td></tr>
+<tr><td>Up, Ctrl+P, Ctrl+K</td><td>Moves to an older or worse match.</td></tr>
+<tr><td>Down, Ctrl+N, Ctrl+J</td><td>Moves to a newer or better match.</td></tr>
+<tr><td>PageUp, PageDown, Home, End</td><td>Move by a page, or to the first or last row.</td></tr>
+<tr><td>Ctrl+R</td><td>Changes the scope: all, this folder, failed.</td></tr>
+<tr><td>Esc, Ctrl+C, Ctrl+G</td><td>Closes it.</td></tr>
+</tbody></table></div>
+<h2>The command palette (Ctrl+P)</h2>
+<div class="tablewrap"><table>
+<thead><tr><th>Key</th><th>What it does</th></tr></thead><tbody>
+<tr><td>(typing)</td><td>Filters actions, aliases, abbreviations, functions and builtins.</td></tr>
+<tr><td>Enter, Tab</td><td>Picks the entry. Aliases, abbreviations, functions and builtins put text in the line (never run it); an action opens history, opens settings, shows the jobs panel, or explains the last failure.</td></tr>
+<tr><td>Up, Ctrl+P, Ctrl+K / Down, Ctrl+N, Ctrl+J</td><td>Move the choice.</td></tr>
+<tr><td>PageUp, PageDown, Home, End</td><td>Move by a page, or to the first or last row.</td></tr>
+<tr><td>Esc, Ctrl+C, Ctrl+G</td><td>Closes it.</td></tr>
+</tbody></table></div>
+<h2>The settings view (from the palette: "Settings")</h2>
+<div class="tablewrap"><table>
+<thead><tr><th>Key</th><th>What it does</th></tr></thead><tbody>
+<tr><td>Enter, Tab</td><td>Changes the chosen switch or choice to its next value and writes it to <code>config.toml</code>. <code>safety.confirm</code> is shown but not changed here; selecting it shows how to edit the file.</td></tr>
+<tr><td>Shift+Tab</td><td>Changes it to the previous value.</td></tr>
+<tr><td>Up, Down, Ctrl+P, Ctrl+N, Ctrl+K, Ctrl+J, PageUp, PageDown, Home, End</td><td>Move the choice.</td></tr>
+<tr><td>Esc, Ctrl+C, Ctrl+G</td><td>Closes it.</td></tr>
+</tbody></table></div>
+<p>A change applies at the next start of the shell.</p>
+<h2>Questions and panels</h2>
+<div class="tablewrap"><table>
+<thead><tr><th>Panel</th><th>Keys</th></tr></thead><tbody>
+<tr><td>Safety question for a dangerous line</td><td>Type <code>y</code> or <code>yes</code> and Enter to run it; <code>t</code> (or <code>trash</code>) runs it with <code>rm</code> moving files to the trash, where that is possible; anything else, Enter alone, Ctrl+C and Ctrl+D cancel.</td></tr>
+<tr><td>Safety question for a critical line</td><td>Type <code>yes</code> or the target's name; anything else cancels. There is no trash choice.</td></tr>
+<tr><td>AI plan panel (a terminal with the line editor)</td><td>Enter or <code>y</code> runs all; <code>s</code> step by step; <code>e</code> edits a command (with several steps, a digit or <code>↑↓</code> and Enter picks which; Esc goes back); <code>c</code> chats; <code>v</code> shows the last request as it was sent (control characters removed; earlier plans and refused retries appear only as character counts); <code>i</code> shows the details of the call; Tab shows or hides more numbers; <code>←</code> <code>→</code> move between the buttons; <code>n</code>, <code>q</code> and Esc cancel; Ctrl+C cancels with <code>$?</code> 130.</td></tr>
+<tr><td>AI plan panel (<code>TERM=dumb</code>, the plain reader, a pipe)</td><td>The text panel: Enter or <code>y</code> runs; <code>e</code> edits; <code>c</code> chats; <code>v</code> shows the last request; Esc, <code>n</code> and <code>q</code> cancel.</td></tr>
+<tr><td>Question before one step of a plan run step by step</td><td>The steps of the plan with a bar, the count and the time so far are above it. <code>y</code> or Enter runs the step; <code>s</code> skips it; <code>n</code> and Esc stop the plan; Ctrl+C stops it with <code>$?</code> 130.</td></tr>
+<tr><td>Question after Ctrl+Z stopped a step of a plan (a terminal with the line editor)</td><td><strong>Continue</strong> (<code>c</code>, <code>fg</code>: the step may stop again and the question comes back), <strong>Skip</strong> (<code>s</code>: ends the step with <code>SIGTERM</code>, continuing it so that it can end, and goes on with the next step), <strong>Stop plan</strong> (<code>n</code>, Enter and Esc: the step stays stopped, see <code>jobs</code>; the plan ends with <code>$?</code> 148) or <strong>To background</strong> (<code>b</code>: <code>bg</code>; the plan ends with <code>$?</code> 0 and the step goes on). Without the panels the plan ends as for <strong>Stop plan</strong>, with no question.</td></tr>
+<tr><td>End of a plan of several steps (a terminal with the line editor)</td><td>A panel with every step and its state (done, failed, paused, in the background, skipped, not run), the count and the time.</td></tr>
+<tr><td>Jobs panel (<code>jobs -i</code>)</td><td>See "The jobs panel" above.</td></tr>
+<tr><td>"AI is not set up" (<code>? question</code> before the setup)</td><td><code>s</code> sets the AI up and then sends the question; <code>n</code>, Esc and Enter (Not now is chosen) send nothing.</td></tr>
+<tr><td>Lists of <code>omsh ai setup</code></td><td>Type to filter; <code>↑</code> <code>↓</code> move; Enter chooses; Tab switches between a provider's chat models and all of its models (Gemini); Esc leaves the model list and lets you type a name.</td></tr>
+<tr><td>Details of a call (<code>omsh ai details</code>, <code>i</code>)</td><td><code>←</code> <code>→</code> switch provider; Enter, <code>q</code> or Esc close.</td></tr>
+<tr><td><code>omsh tour</code></td><td>Enter, <code>n</code> or Space next; <code>b</code> back; <code>q</code> or Esc leaves.</td></tr>
+</tbody></table></div>
+<p><strong>Note under a plan step: <code>not found:</code>.</strong> A step whose command is not a keyword, builtin, function or program in <code>PATH</code> gets <code>not found: name</code>, with the "did you mean" names of a typed mistake. A note only: the level does not change and Run still works. Aliases do not count. Only plain command names are checked (not a word with a <code>/</code>, or with an expansion or pattern in it such as <code>$cmd</code> or <code>$(...)</code>); a function defined in the same line counts as found; only the first word of a command is checked, so what follows <code>sudo</code>, <code>env</code> or <code>nohup</code> is not; the check is made before any step runs, so a program an earlier step installs still shows as not found.</p>
+<p><strong>Note under a plan step: <code>fixed:</code>.</strong> If a command is not found and exactly one installed program fits the name, the command word is replaced before the panel is shown and the step says <code>fixed: old -&gt; new (App Name)</code>; you confirm the corrected plan, and the same fix applies when you edit a step. It reads the local <code>.desktop</code> files (<code>applications/</code> under <code>$XDG_DATA_HOME</code> and <code>$XDG_DATA_DIRS</code>, or their defaults; the <code>[Desktop Entry]</code> group only; at most 4,096 files, and a file over 64 KiB is skipped), only when a command is missing; nothing is sent. Limits: two different programs for a name stay <code>not found:</code>; entries that run <code>flatpak</code>, <code>env</code> or a shell, or use <code>@@</code> markers, are not used; the name is matched against the entry's file ID, its <code>Name=</code> (not the translated <code>Name[xx]=</code>) or its program's name, ignoring capitals and a <code>-desktop</code> or <code>-stable</code> ending, so <code>-beta</code> and <code>-bin</code> names do not match; a fix found only through a program name shows no application name; the new word is the program exactly as the entry writes it; with no entry folders nothing happens.</p>
+<p><strong>A background job that fails at once.</strong> After a step that returned 0, the plan watches the jobs the step started for up to 300 ms. A job that ends with a nonzero status or a signal fails the step (<code>background job [1]: Exit 127</code>, then <code>step N did not succeed (status 127)</code>), and the steps after it do not run (they are listed as not run, and <code>??</code> is offered). A job still running after 300 ms is left alone, a later failure is not seen by the plan, the job's own notice still appears before the next prompt, and the history keeps the step's status 0.</p>
+<p><strong>Note under a plan step: <code>no such path:</code>.</strong> For <code>cd</code>, <code>ls</code>, <code>cat</code>, <code>less</code>, <code>head</code>, <code>tail</code>, <code>code</code> and <code>xdg-open</code>, a path word that does not exist gets a line such as <code>no such path: ../night-before-codebase; did you mean ../night-before?</code> (up to 3 names, taken from the folder where the path first goes wrong, and only if the corrected path exists). It is a note: the command is not changed, the level does not change, and Run still works. The file system is read only when the plan is shown, and nothing is sent. Never looked at: <code>mkdir</code>, <code>touch</code>, <code>cp</code>, <code>mv</code>, <code>tee</code>, editors and redirections. Left alone: paths known only at run time (<code>$dir/x</code>, <code>$(...)</code>), patterns, <code>~user</code>, URLs, a command with an option that may take a value (<code>head -n 5</code>, <code>code -g f:12</code>), a bare <code>cd</code> name when <code>CDPATH</code> is set, and <code>..</code> from a folder that is a link. A path is also not noted when the name that is missing is written in an earlier step or earlier in the same step (<code>mkdir build &amp;&amp; cd build</code>), or when the file system says anything but "no such file" (for example no permission). At most 3 notes per step, and at most 4,096 names of a folder are read.</p>

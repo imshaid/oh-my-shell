@@ -55,6 +55,18 @@
 <li><a href="plans.html">Plans</a></li>
 <li><a href="turn-off.html">Turn AI off</a></li>
 </ul></div>
+<div class="side-group"><p class="side-title">Reference</p><ul>
+<li><a href="configuration.html">Configuration</a></li>
+<li><a href="builtins.html">Builtins</a></li>
+<li><a href="omsh-commands.html">omsh commands</a></li>
+<li><a href="keys.html">Keys</a></li>
+<li><a href="environment-and-options.html">Environment and options</a></li>
+</ul></div>
+<div class="side-group"><p class="side-title">Help</p><ul>
+<li><a href="troubleshooting-and-faq.html">Troubleshooting and FAQ</a></li>
+<li><a href="known-limitations.html">Known limitations</a></li>
+<li><a href="whats-new.html">What&#39;s new</a></li>
+</ul></div>
 </nav>
 <main id="main" class="content">
 <article>
@@ -82,7 +94,7 @@ ls build">
 <span class="r">❯</span></pre>
 <figcaption>After t at the panel: one item is in the trash, &quot;undo&quot; brings it back, and build is gone from the folder.</figcaption>
 </figure>
-<p>The trash is <code>~/.local/share/oh-my-shell/trash</code>, and the journal is <code>undo.db</code> beside it. Files stay for 8 days by default; <code>trash_retention_days</code> in the <code>[safety]</code> section of <code>config.toml</code> changes this, and when an interactive shell starts, trash older than that is emptied, with one line saying so.</p>
+<p>The trash is <code>~/.local/share/oh-my-shell/trash</code>, and the journal is <code>undo.db</code> beside it. Files stay for 8 days by default; <code>trash_retention_days</code> in the <code>[safety]</code> section of <code>config.toml</code> (see <a href="configuration.html#safety">Configuration</a>) changes this, and when an interactive shell starts, trash older than that is emptied, with one line saying so.</p>
 <p>A plan from the <a href="plans.html">AI layer</a> takes the same path: a plain <code>rm</code> in a plan step goes to the trash and into the journal, and the plan panel says so.</p>
 
 <h2 id="undo">Undo<a class="anchor" href="#undo" aria-label="Link to this section">#</a></h2>
