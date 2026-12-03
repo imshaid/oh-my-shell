@@ -161,30 +161,9 @@ fn expand(
             .replace("{{repo}}", &facts.repo)
             .replace("{{install}}", &escape(&facts.install));
         if let Some(rest) = line.strip_prefix("@term ") {
-            let (spec, caption) = rest.split_once(" | ").unwrap_or((rest, ""));
-            let mut words = spec.split_whitespace();
-            let name = words
-                .next()
-                .ok_or_else(|| format!("{file}: @term has no name"))?;
-            let ranges = match words.next() {
-                None => Vec::new(),
-                Some(ranges) => parse_ranges(ranges).ok_or_else(|| {
-                    format!(
-                        "{file}: @term {name}: {ranges:?} is not row ranges such as 3-9 or 1-4,6-17"
-                    )
-                })?,
-            };
-            if words.next().is_some() {
-                return Err(format!("{file}: @term {name}: too many words before the |"));
-            }
-            let capture = captures
-                .get(name)
-                .ok_or_else(|| format!("{file}: there is no capture {name}"))?;
-            out.push_str(
-                &term::render(capture, &ranges, caption.trim())
-                    .map_err(|error| format!("{file}: @term {name}: {error}"))?,
-            );
-            used.push(name.to_owned());
+            let (html, name) = term_line(file, rest, captures)?;
+            out.push_str(&html);
+            used.push(name);
         } else if let Some(name) = line.strip_prefix("@gen ") {
             out.push_str(
                 &crate::reference::generate(name.trim())
@@ -199,6 +178,55 @@ fn expand(
     }
     if out.contains("{{") {
         return Err(format!("{file}: a {{{{ ... }}}} word that is not known"));
+    }
+    Ok(out)
+}
+
+/// One `@term NAME [ROWS] | caption` line: the terminal's HTML and the name of its capture.
+fn term_line(
+    file: &str,
+    rest: &str,
+    captures: &BTreeMap<String, Capture>,
+) -> Result<(String, String), String> {
+    let (spec, caption) = rest.split_once(" | ").unwrap_or((rest, ""));
+    let mut words = spec.split_whitespace();
+    let name = words
+        .next()
+        .ok_or_else(|| format!("{file}: @term has no name"))?;
+    let ranges = match words.next() {
+        None => Vec::new(),
+        Some(ranges) => parse_ranges(ranges).ok_or_else(|| {
+            format!("{file}: @term {name}: {ranges:?} is not row ranges such as 3-9 or 1-4,6-17")
+        })?,
+    };
+    if words.next().is_some() {
+        return Err(format!("{file}: @term {name}: too many words before the |"));
+    }
+    let capture = captures
+        .get(name)
+        .ok_or_else(|| format!("{file}: there is no capture {name}"))?;
+    let html = term::render(capture, &ranges, caption.trim())
+        .map_err(|error| format!("{file}: @term {name}: {error}"))?;
+    Ok((html, name.to_owned()))
+}
+
+/// The `@term` lines of the cover source, and nothing else: the cover has its own words
+/// (`{{start}}` and the like) that `layout::cover` fills in.
+///
+/// # Errors
+/// A `@term` line that names no capture or has bad row ranges.
+pub fn expand_terms(
+    file: &str,
+    source: &str,
+    captures: &BTreeMap<String, Capture>,
+) -> Result<String, String> {
+    let mut out = String::new();
+    for line in source.lines() {
+        match line.strip_prefix("@term ") {
+            Some(rest) => out.push_str(&term_line(file, rest, captures)?.0),
+            None => out.push_str(line),
+        }
+        out.push('\n');
     }
     Ok(out)
 }
@@ -280,6 +308,18 @@ mod tests {
     }
 
     const SOURCE: &str = "title: T\ndescription: D\ngroup: G\n---\n<h2>One <code>x</code></h2>\n<p>v {{version}}</p>\n<h3>Sub part</h3>\n@term demo 1-2 | Cap\n";
+
+    #[test]
+    fn the_cover_gets_its_terminals_and_keeps_its_own_words() {
+        let source = "<a href=\"{{start}}\">x</a>\n@term demo | On the cover\n<p>y</p>\n";
+        let html = expand_terms("cover.html", source, &captures()).unwrap();
+        assert!(html.contains("{{start}}"), "{html}");
+        assert!(html.contains("<figure class=\"term\""));
+        assert!(html.contains("<figcaption>On the cover</figcaption>"));
+        assert!(html.ends_with("<p>y</p>\n"));
+        let bad = expand_terms("cover.html", "@term nope\n", &captures()).unwrap_err();
+        assert!(bad.contains("there is no capture nope"), "{bad}");
+    }
 
     #[test]
     fn a_source_becomes_a_page() {

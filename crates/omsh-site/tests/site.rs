@@ -996,8 +996,18 @@ fn the_cover_says_what_the_docs_say() {
     .iter()
     .map(|file| read(&repo_root().join(file)))
     .collect();
+    // The terminal on the cover is a recording (checked with the captures), not cover prose.
+    let mut in_terminal = false;
     for node in &nodes {
+        if html::is_open(node, "figure") {
+            in_terminal = true;
+        } else if matches!(node, Node::Close(name) if name == "figure") {
+            in_terminal = false;
+        }
         let Node::Text(text) = node else { continue };
+        if in_terminal {
+            continue;
+        }
         for word in text.split_whitespace() {
             let word = word.trim_matches(|c: char| !c.is_alphanumeric());
             if word.chars().any(|c| c.is_ascii_digit()) && !docs.contains(word) {
@@ -1241,4 +1251,93 @@ fn the_current_page_has_one_marker_in_the_side_navigation() {
         assert_eq!(raw.matches("class=\"mk\"").count(), 1, "{name}");
         assert_eq!(raw.matches("aria-current=\"page\"").count(), 1, "{name}");
     }
+}
+
+// -- regressions of the cover polish ---------------------------------------------------------------
+
+/// The cover shows what the shell does: a real terminal, replaying the recording of the safety
+/// panel for `rm -rf build`, in the same grid as the headline.
+#[test]
+fn the_cover_shows_the_run_it_panel_in_a_terminal_beside_the_headline() {
+    let raw = read(&docs().join("index.html"));
+    assert_eq!(raw.matches("<figure class=\"term\"").count(), 1);
+    assert!(raw.contains("<span class=\"ttitle\">Run it?</span>"));
+    assert!(raw.contains("data-cmds=\"rm -rf build\""));
+    assert!(raw.contains("<div class=\"pitch\">"));
+    let css = compact_css();
+    assert!(css.contains(
+        "grid-template-areas:\"pitchterm\"\"installinstall\"\"claimsclaims\"\"youngyoung\""
+    ));
+    // The three claims sit on the same two columns as the headline and the terminal.
+    assert!(
+        css.contains(".claimsli{display:grid;grid-template-columns:minmax(0,5fr)minmax(0,7fr)")
+    );
+}
+
+/// The gaps between the blocks of the cover come from one scale (8, 16, 24, 32, 48, 64 px),
+/// so the list, the "Young" line and the footer are spaced by the same few steps.
+#[test]
+fn the_cover_spacing_comes_from_one_scale() {
+    let css = compact_css();
+    for token in [
+        "--s1:8px",
+        "--s2:16px",
+        "--s3:24px",
+        "--s4:32px",
+        "--s5:48px",
+        "--s6:64px",
+    ] {
+        assert!(css.contains(token), "the scale lost {token}");
+    }
+    let cover = &css
+        [css.find("body.cover{").expect("no cover rules")..css.find("@keyframesblink").unwrap()];
+    for selector in [
+        ".install{",
+        ".claims{",
+        ".young{",
+        ".cover-foot{",
+        ".hero{",
+        ".actions{",
+    ] {
+        let rule = &cover[cover
+            .find(selector)
+            .unwrap_or_else(|| panic!("no {selector}"))..];
+        let rule = &rule[..rule.find('}').unwrap()];
+        assert!(
+            rule.contains("var(--s"),
+            "{selector} does not use the scale: {rule}"
+        );
+    }
+    // The only gaps written as bare pixels are the hairline border and the button's own padding.
+    for bad in [
+        "margin-top:40px",
+        "margin:28px",
+        "padding:22px",
+        "gap:30px",
+        "margin-top:56px",
+    ] {
+        assert!(!cover.contains(bad), "an off-scale gap came back: {bad}");
+    }
+}
+
+/// The install bar answers the pointer and a copy with colors only, like the copy button of a
+/// code block: a stronger border on hover, a green border and "Copied" after a copy. The sweep
+/// and the spotlight stay gone.
+#[test]
+fn the_install_bar_and_the_code_blocks_give_the_same_quiet_feedback() {
+    let css = compact_css();
+    for rule in [
+        ".bar:hover{border-color:var(--muted)}",
+        ".bar:has(.cbtn.ok){border-color:var(--ok)",
+        ".codebox:hover{border-color:var(--muted)}",
+        ".codebox:has(.copy-code.ok){border-color:var(--ok)}",
+        ".copy-code.ok{color:var(--ok)}",
+    ] {
+        assert!(css.contains(rule), "the style sheet lost {rule}");
+    }
+    for gone in [".sweep", ".spot", "spotlight"] {
+        assert!(!css.contains(gone), "{gone} is back");
+    }
+    let js = without_comments(&scripts().remove(0).1);
+    assert!(js.contains("button.classList.toggle('ok', ok)"));
 }

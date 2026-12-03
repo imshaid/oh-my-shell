@@ -139,7 +139,10 @@ pub fn build(root: &Path) -> Result<Site, Vec<String>> {
         );
     }
     let cover = fs::read_to_string(src.join("cover.html"))
-        .map_err(|e| vec![format!("site/cover.html: {e}")])?;
+        .map_err(|e| vec![format!("site/cover.html: {e}")])
+        .and_then(|body| {
+            page::expand_terms("site/cover.html", &body, &captures).map_err(|e| vec![e])
+        })?;
     site.files.insert(
         "index.html".to_owned(),
         layout::cover(&facts, &cover, &format!("{}.html", first.slug)).into_bytes(),

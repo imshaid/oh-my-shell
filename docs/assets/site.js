@@ -261,7 +261,8 @@
     var button = this.buttons.copy;
     Promise.resolve(copyText(this.commands)).then(function (ok) {
       button.textContent = ok ? 'Copied' : 'Press Ctrl+C';
-      setTimeout(function () { button.textContent = 'Copy'; }, 1500);
+      button.classList.toggle('ok', ok);
+      setTimeout(function () { button.textContent = 'Copy'; button.classList.remove('ok'); }, 1500);
     });
   };
   function next() {
@@ -319,7 +320,9 @@
     button.addEventListener('click', function () {
       Promise.resolve(copyText(text)).then(function (ok) {
         button.textContent = ok ? 'Copied' : 'Press Ctrl+C';
-        setTimeout(function () { button.textContent = 'Copy'; }, 1500);
+        button.classList.toggle('ok', ok);
+        button.classList.toggle('fail', !ok);
+        setTimeout(function () { button.textContent = 'Copy'; button.classList.remove('ok', 'fail'); }, 1500);
       });
     });
     box.appendChild(button);
