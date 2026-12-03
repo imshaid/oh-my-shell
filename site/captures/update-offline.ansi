@@ -1,0 +1,10 @@
+%title omsh update --check, offline
+%cols 100
+.|[34m~/demo[39m (main*)
+t2|❯ [32momsh[39m update [36m--check
+.|[39mLooking for the latest release...
+.|omsh: update: cannot reach the release server (the name could not be resolved); check the network
+.|
+.|[2m───────────────────────────────────────────────────────────────────────────────────────────────────
+.|[0m[34m[49m~/demo[39m (main*)                                                                                   [31m✘ 1
+.|❯

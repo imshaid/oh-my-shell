@@ -1,0 +1,24 @@
+%title omsh ai status
+%cols 100
+.|[34m~/demo[39m (main*)
+t2|❯ [32momsh[39m ai status
+.|AI: ready
+.|provider: Ollama (local) (ollama)
+.|model: llama3.2
+.|address: localhost:11434 (default)
+.|key: not needed
+.|
+.|[2m───────────────────────────────────────────────────────────────────────────────────────────────────
+.|[0m[34m[49m~/demo[39m (main*)                                                                               [32m✓ <1 ms
+t2|[39m❯ [32momsh[39m ai test
+.|Asking Ollama (local) (llama3.2)...
+.|omsh: ai: cannot reach Ollama (connection refused); is it running? start it with `ollama serve`
+.|
+.|[2m───────────────────────────────────────────────────────────────────────────────────────────────────
+.|[0m[34m[49m~/demo[39m (main*)                                                                     Alt+? explain [31m✘ 1
+t2|❯ [32momsh[39m ai details
+.|omsh: ai: details: no AI call has been made in this shell session yet
+.|
+.|[2m───────────────────────────────────────────────────────────────────────────────────────────────────
+.|[0m[34m[49m~/demo[39m (main*)                                                                     Alt+? explain [31m✘ 1
+.|❯

@@ -1,0 +1,22 @@
+%title The installer
+%cols 100
+t2|❯ curl -fsSL https://github.com/imshaid/oh-my-shell/releases/latest/download/install.sh | sh
+.|
+.|  [36mOh My Shell[39m · installer
+.|
+.|  [32m✓[39m [2mplatform    [0m[39m[49m linux x86_64, glibc 2.36
+.|  [32m✓[39m [2mrelease     [0m[39m[49m v1.1.2
+.|  [32m✓[39m [2mdownloaded  [0m[39m[49m 6.6 MB in 1.5 s (4.3 MB/s)
+.|  [32m✓[39m [2mchecksum    [0m[39m[49m sha256 OK
+.|  [32m✓[39m [2minstalled   [0m[39m[49m /home/user/.local/bin/oh-my-shell
+.|  [32m✓[39m [2mverified    [0m[39m[49m starts in 1.1 ms (mean of 10 runs)
+.|To list it as a login shell (needed for chsh), run:
+.|  echo /home/user/.local/bin/oh-my-shell | sudo tee -a /etc/shells
+.|
+.|  [2m╭─ Next ─────────────────────────────────────────────────────╮
+.|[0m[39m[49m  [2m│[0m[39m[49m [36momsh          [39m try it now (your login shell is unchanged)  [2m│
+.|[0m[39m[49m  [2m│[0m[39m[49m [36momsh tour     [39m a one-minute walk through what it does      [2m│
+.|[0m[39m[49m  [2m│[0m[39m[49m [36momsh ai setup [39m optional: connect an AI model               [2m│
+.|[0m[39m[49m  [2m│[0m[39m[49m [36momsh update   [39m install a newer release, checked first      [2m│
+.|[0m[39m[49m  [2m╰────────────────────────────────────────────────────────────╯
+.|[0m[39m[49m❯

@@ -1,0 +1,24 @@
+%title Ctrl+R history explorer
+%cols 100
+.|[34mHistory[39m                                                                      all commands · 16 of 16
+.|
+.|[34m  [31m  [39m  6s  git status
+.|[34m  [31m  [39m  6s  ls -la src
+.|[34m  [31m  [39m  5s  cat notes.txt
+.|[34m  [31m  [39m  5s  grep -n todo notes.txt
+.|[34m  [31m  [39m  5s  git log --oneline
+.|[34m  [31m✗ [39m  4s  cat missing.txt
+.|[34m  [31m✗ [39m  4s  make build
+.|[34m  [31m  [39m  4s  wc -l data.csv
+.|[34m  [31m  [39m  3s  sort data.csv
+.|[34m  [31m  [39m  3s  head -n 2 data.csv
+.|[34m  [31m  [39m  3s  echo done
+.|[34m  [31m  [39m  2s  git diff --stat
+.|[34m  [31m  [39m  2s  du -sh build
+.|[34m  [31m  [39m  2s  ls docs
+.|[34m  [31m  [39m  2s  git show --stat
+.|[7m[34m> [31m  [39m  1s  tail -n 3 logs/app.log
+.|[0m[39m[49min /home/user/demo · 1s ago · status 0 · 1 run
+.|Looks at the newest 10,000 runs only; older ones are found with history search.
+.|[34m>
+.|Enter[39m use  [34mEsc[39m cancel  [34mCtrl+R[39m scope  [34m↑↓[39m move

@@ -1,0 +1,24 @@
+%title Ctrl+R history explorer
+%cols 100
+.|[34mHistory[39m                                                                       all commands · 4 of 16
+.|
+.|
+.|
+.|
+.|
+.|
+.|
+.|
+.|
+.|
+.|
+.|
+.|
+.|[34m  [31m  [39m  6s  [34mgit[39m status
+.|[34m  [31m  [39m  5s  [34mgit[39m log --oneline
+.|[34m  [31m  [39m  2s  [34mgit[39m diff --stat
+.|[7m[34m> [31m  [39m  2s  [34mgit[39m show --stat
+.|[0m[39m[49min /home/user/demo · 2s ago · status 0 · 1 run
+.|Looks at the newest 10,000 runs only; older ones are found with history search.
+.|[34m> [39mgit
+.|[34mEnter[39m use  [34mEsc[39m cancel  [34mCtrl+R[39m scope  [34m↑↓[39m move

@@ -1,0 +1,4 @@
+%title Highlighting as you type
+%cols 100
+.|[34m~/demo[39m (main*)
+.|❯ [32mcat[39m [4mnotes.txt[0m[39m[49m [35m|[39m [32mgrep[39m [36m-i[39m [33m"todo"[39m [35m>[39m out.txt[35m;[39m [31mgti[39m status [2m[31m# a comment

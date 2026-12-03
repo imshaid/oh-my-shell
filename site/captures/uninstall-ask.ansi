@@ -1,0 +1,7 @@
+%title omsh uninstall
+%cols 100
+.|❯ omsh uninstall
+.|Oh My Shell uninstall. Nothing is removed until every question is answered; Esc or Ctrl+C stops with
+.| nothing removed.
+.|
+.|Remove the program /home/user/.local/bin/oh-my-shell and the link /home/user/.local/bin/omsh? [y/N]

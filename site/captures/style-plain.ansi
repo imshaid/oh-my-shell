@@ -1,0 +1,9 @@
+%title The plain style and the transient prompt
+%cols 100
+t2|❯ [32mecho[39m first
+.|first
+t2|❯ [32mls[39m [4msrc
+.|[0;1m[32m[49mapp.sh[0m[39m[49m  util.sh
+t2|❯ [32mfalse
+.|[1m[39m~/demo[0m[39m[49m (main*)                                                                                   ✘ 1
+.|[31m❯

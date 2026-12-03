@@ -1,0 +1,10 @@
+%title omsh update --check
+%cols 100
+.|[34m~/demo[39m (main*)
+t2|❯ [32momsh[39m update [36m--check
+.|[39mLooking for the latest release...
+.|Oh My Shell 1.1.2 is the newest release.
+.|
+.|[2m───────────────────────────────────────────────────────────────────────────────────────────────────
+.|[0m[34m[49m~/demo[39m (main*)                                                                              [32m✓ 370 ms
+.|[39m❯

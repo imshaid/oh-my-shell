@@ -1,0 +1,13 @@
+%title omsh ai setup: anthropic
+%cols 100
+t2|❯ [32momsh[39m ai setup
+.|Set up the AI layer. Press Ctrl+C at any question to stop; nothing is saved then.
+.|
+.|Anthropic API key (what you type is hidden):
+.|
+.|cancelled; nothing was saved
+.|
+.|
+.|[2m───────────────────────────────────────────────────────────────────────────────────────────────────
+.|[0m[34m[49m~/demo[39m (main*)                                                                                 [31m✘ 130
+.|❯

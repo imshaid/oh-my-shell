@@ -1,0 +1,16 @@
+%title Run it?
+%cols 100
+.|[34m~/demo[39m (main*)
+t2|❯ [32mrm[39m [36m-rf[39m [4mbuild
+.|[0m[31m[49m╭─[39m Run it? [31m────────────────────────────────────────────────────────────────────────────────────────
+.|│[39m this command is [31mdangerous[39m:
+.|[31m│[39m rm -rf build
+.|[31m│[39m - Deletes files without asking, and folders with everything in them. This cannot be undone,
+.|[31m│[39m   unless you choose Move to trash.
+.|[31m│[39m     on: [36mbuild
+.|[31m│[39m     touches 9 files and 1 folder (1.4 MiB of file data)
+.|[31m│[39m     none outside the current folder; none owned by someone else
+.|[31m│[39m     for example: build, build/obj1.o, build/obj2.o, build/obj3.o, build/obj4.o
+.|[31m│
+.|[31m│[39m [Move [4mt[0m[39m[49mo trash]  [Run an[4my[0m[39m[49mway]  [7m Ca[4mn[0;7m[39m[49mcel
+.|[0m[31m[49m╰─[39m [36m←→↑↓[39m move[2m · [0m[36m[49mEnter[39m choose[2m · [0m[36m[49mEsc[39m cancel [31m──────────────────────────────────────────────────────────

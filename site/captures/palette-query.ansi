@@ -1,0 +1,24 @@
+%title Ctrl+P command palette
+%cols 100
+.|[34mCommand palette[39m                                                                             13 of 54
+.|[7m[34m> [39mbuiltin [34mhist[39mory · List, search or delete stored commands.
+.|[0m[34m[49m  [39maction  [34mHist[39mory explorer[2m · [0m[39m[49mSearch every command that was run.                               [34mCtrl+R
+.|  [39mbuiltin omsh[2m · [0m[39m[49mThe shell's own commands, such as `omsh ai setup`.
+.|[34m  [39mbuiltin shift[2m · [0m[39m[49mDrop the first positional arguments.
+.|[34m  [39maction  AI status[2m · [0m[39m[49mShow how the AI layer is set up.
+.|[34m  [39maction  Undo t[34mh[39me last deletion[2m · [0m[39m[49mPut back files that were moved to the trash.
+.|[34m  [39mbuiltin set[2m · [0m[39m[49mSet shell options and the positional arguments.
+.|[34m  [39mbuiltin [[2m · [0m[39m[49mCheck a condition about files, text or numbers.
+.|[34m  [39mbuiltin test[2m · [0m[39m[49mCheck a condition about files, text or numbers.
+.|[34m  [39mbuiltin trap[2m · [0m[39m[49mRun a command when a signal arrives or the shell exits.
+.|[34m  [39maction  Explain t[34mh[39me last fa[34mi[39mlure[2m · [0m[39m[49mAsk the AI why the last command failed.                   [34mAlt+?
+.|  [39maction  Settings[2m · [0m[39m[49mShow the settings and change switches.
+.|[34m  [39mbuiltin disown[2m · [0m[39m[49mForget a job; the shell no longer waits for it.
+.|
+.|
+.|
+.|
+.|
+.|Puts “history ” in the line; nothing runs.
+.|[34m> [39mhist
+.|[34mEnter[39m use  [34mEsc[39m cancel  [34m↑↓[39m move

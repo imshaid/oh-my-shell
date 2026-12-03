@@ -1,0 +1,35 @@
+%title omsh tour
+%cols 100
+.|[34m~/demo[39m (main*)
+t2|❯ [32momsh[39m tour
+.|Oh My Shell tour (1 of 6): Typing
+.|
+.|  Commands are colored as you type: a command that is not found turns red.
+.|  Gray text after the cursor is a hint from your history. Right or End takes
+.|  all of it, Alt+F takes one word.
+.|  Tab completes commands, paths, variables and git names, and lists choices.
+.|  An abbreviation from [editor.abbreviations] expands when you press space.
+.|
+.|[Enter] next   [b] back   [q] quit
+.|
+.|
+.|Oh My Shell tour (2 of 6): History and folders
+.|
+.|  Ctrl+R opens the history explorer: type to search, Enter puts the command in
+.|  the line (it does not run it). Ctrl+R again switches between all commands,
+.|  this folder and failed ones.
+.|  `history search WORDS` lists older commands. `j proj` jumps to the folder
+.|  that best matches the words, and `j -` goes back.
+.|
+.|[Enter] next   [b] back   [q] quit
+.|
+.|
+.|Oh My Shell tour (3 of 6): Palette and settings
+.|
+.|  Ctrl+P opens the command palette: actions, aliases, abbreviations, functions
+.|  and builtins with a line of help. Picking one puts text in the line.
+.|  The Settings entry shows every setting and changes switches and choices;
+.|  a change is written to config.toml and applies at the next start.
+.|  Colors live in themes/NAME.toml next to config.toml: [ui] theme = "NAME".
+.|
+.|[Enter] next   [b] back   [q] quit

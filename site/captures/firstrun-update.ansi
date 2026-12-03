@@ -1,0 +1,11 @@
+%title First start: the second question
+%cols 100
+.|[34m╭─[39m Stay up to date? [34m──────────────────────────────────────────────────────────────────────────────╮
+.|│[39m Once a day, a moment after the prompt, Oh My Shell can ask GitHub which release is the newest.  [34m│
+.|│[39m That is one request for a release name.                                                         [34m│
+.|│[39m Nothing is downloaded or installed, and you see one line when there is news. `omsh update`      [34m│
+.|│[39m installs it, and checks the file first.                                                         [34m│
+.|│[39m You can change this later: Ctrl+P, Settings, update.check.                                      [34m│
+.|│[39m                                                                                                 [34m│
+.|│[39m [[4mY[0m[39m[49mes, check daily]  [7m [4mN[0;7m[39m[49mo, I'll run omsh update --check myself [0m[39m[49m                                   [34m│
+.|╰─[39m [36m←→[39m move[2m · [0m[36m[49mEnter[39m choose[2m · [0m[36m[49mEsc[39m no [34m───────────────────────────────────────────────────────────────╯

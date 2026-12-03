@@ -1,0 +1,5 @@
+%title Tab completion
+%cols 100
+.|[34m~/demo[39m (main*)
+.|| [32mgit[39m che
+.|[7mcheckout[0m[39m[49m                 cherry                   cherry-pick

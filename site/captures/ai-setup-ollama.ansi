@@ -1,0 +1,14 @@
+%title omsh ai setup: Ollama, not running
+%cols 100
+.|Set up the AI layer. Press Ctrl+C at any question to stop; nothing is saved then.
+.|
+.|Ollama address [http://localhost:11434]:
+.|(The list of models could not be fetched: cannot reach Ollama (connection refused); is it running? s
+.|tart it with `ollama serve`.)
+.|Model name (see: ollama list): ^C
+.|cancelled; nothing was saved
+.|
+.|
+.|[2m───────────────────────────────────────────────────────────────────────────────────────────────────
+.|[0m[34m[49m~/demo[39m (main*)                                                                                 [31m✘ 130
+.|❯

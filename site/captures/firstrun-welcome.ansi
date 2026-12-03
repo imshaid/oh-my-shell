@@ -1,0 +1,10 @@
+%title First start
+%cols 100
+.|[34m╭─[39m Welcome to Oh My Shell [34m────────────────────────────────────────────────────────────────────────╮
+.|│[39m Ctrl+R searches history, Ctrl+P opens the palette, and `undo` restores deletions.               [34m│
+.|│[39m Nothing is sent anywhere unless you set up AI or turn on the update check.                      [34m│
+.|│[39m This is shown once.                                                                             [34m│
+.|│[39m                                                                                                 [34m│
+.|│[39m [[4mT[0m[39m[49make the tour]  [Set up [4mA[0m[39m[49mI now]  [7m [4mS[0;7m[39m[49mkip [0m[39m[49m                                                        [34m│
+.|╰─[39m [36m←→[39m move[2m · [0m[36m[49mEnter[39m choose[2m · [0m[36m[49mEsc[39m skip [34m─────────────────────────────────────────────────────────────╯
+.|[39mSettings: [36m~/.config/oh-my-shell/config.toml

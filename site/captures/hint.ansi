@@ -1,0 +1,4 @@
+%title A hint from your history
+%cols 100
+.|[34m~/demo[39m (main*)
+.|❯ [32mgrep[39m [36m-n[2m[39m todo notes.txt

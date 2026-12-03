@@ -1,0 +1,19 @@
+%title The installer's options
+%cols 100
+t2|❯ u=https://github.com/imshaid/oh-my-shell/releases/latest/download
+t2|❯ curl -fsSL $u/install.sh | sh -s -- --help
+.|usage: install.sh [options]
+.|
+.|Installs Oh My Shell from the latest GitHub release into ~/.local/bin.
+.|
+.|  --version X.Y.Z     install that release instead of the latest
+.|  --system            install to /usr/local/bin (uses sudo when not root)
+.|  --bin-dir DIR       install to DIR
+.|  --add-to-shells     add the shell to /etc/shells (uses sudo when not root)
+.|  --archive FILE --sums FILE   use local files, no download (for tests)
+.|  --base-url URL      directory that holds the assets (https, or http on this computer)
+.|  -h, --help          this text
+.|
+.|It checks the download against the release's sha256.sum, runs the new binary once, and
+.|makes an `omsh` link. It never runs chsh and never edits your shell's startup files.
+.|❯

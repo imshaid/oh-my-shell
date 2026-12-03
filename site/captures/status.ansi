@@ -1,0 +1,23 @@
+%title omsh status
+%cols 100
+.|[34m~/demo[39m (main*)
+t2|❯ [32momsh[39m status
+.|[34m╭─[39m Oh My Shell status [34m─────────────────────────────────────────────────────────────────────────────
+.|│[39m Version       1.1.2
+.|[34m│[39m Build         2026-11-23, 10 days old
+.|[34m│[39m AI            not set up (omsh ai setup)
+.|[34m│[39m Update check  off (omsh update --check looks once)
+.|[34m│[39m Last look     never
+.|[34m│[39m Motion        full (automatic)
+.|[34m│[39m Terminal      tmux-256color, 100x22
+.|[34m│[39m Streams       stdin tty, stdout tty, stderr tty
+.|[34m│[39m Display       unicode yes, color yes
+.|[34m│[39m Sync output   no
+.|[34m│[39m Session       ssh no, tmux yes, CI no
+.|[34m│[39m Config file   [36m/home/user/.config/oh-my-shell/config.toml
+.|[34m│[39m State folder  [36m/home/user/.local/state/oh-my-shell
+.|[34m╰──────────────────────────────────────────────────────────────────────────────────────────────────
+.|
+.|[2m[39m───────────────────────────────────────────────────────────────────────────────────────────────────
+.|[0m[34m[49m~/demo[39m (main*)                                                                               [32m✓ <1 ms
+.|[39m❯

@@ -1,0 +1,30 @@
+%title Unsupported syntax
+%cols 100
+.|[34m~/demo[39m (main*)                                                                                   [31m✘ 2
+t2|❯ [32mecho[39m {a,b}
+.|[31momsh::syntax::unsupported
+.|
+.|[39m  [31m×[39m brace expansion is not supported in Oh My Shell
+.|   ╭────
+.| [2m1[0m[39m[49m │ echo {a,b}
+.|   · [1m[35m     ──┬──
+.|[0m[39m[49m   ·        [1m[35m╰── not supported
+.|[0m[39m[49m   ╰────
+.|[36m  help: [39mwrite the words out, or use a `for` loop; quote the braces to keep them as text
+.|
+.|[2m───────────────────────────────────────────────────────────────────────────────────────────────────
+.|[0m[34m[49m~/demo[39m (main*)                                                                                   [31m✘ 2
+t2|❯ [[[39m [36m-f[39m [4mnotes.txt[0m[39m[49m ]] [35m&&[39m [32mecho[39m yes
+.|[31momsh::syntax::unsupported
+.|
+.|[39m  [31m×[39m the `[[ ... ]]` test is not supported in Oh My Shell
+.|   ╭────
+.| [2m1[0m[39m[49m │ [[ -f notes.txt ]] && echo yes
+.|   · [1m[35m─┬
+.|[0m[39m[49m   ·  [1m[35m╰── not supported
+.|[0m[39m[49m   ╰────
+.|[36m  help: [39muse `[ ... ]` or `test`, and `case` for patterns
+.|
+.|[2m───────────────────────────────────────────────────────────────────────────────────────────────────
+.|[0m[34m[49m~/demo[39m (main*)                                                                                   [31m✘ 2
+.|❯

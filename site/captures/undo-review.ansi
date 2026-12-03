@@ -1,0 +1,10 @@
+%title Trash and undo
+%cols 100
+.|[34m~/demo[39m (main*)                                                                                   [31m✘ 2
+t2|❯ [32mundo
+.|[33m╭─[39m Undo this? [33m─────────────────────────────────────────────────────────────────────────────────────
+.|│[39m ran in [36m/home/user/demo[39m  2026-12-03 16:26
+.|[33m│[39m [2m- [0m[39m[49mbring back /home/user/demo/build
+.|[33m│
+.|[33m│[39m [Restore]  [7m Ca[4mn[0;7m[39m[49mcel
+.|[0m[33m[49m╰─[39m [36m←→[39m move[2m · [0m[36m[49mEnter[39m choose[2m · [0m[36m[49my[39m restore[2m · [0m[36m[49mn[39m cancel [33m──────────────────────────────────────────────────

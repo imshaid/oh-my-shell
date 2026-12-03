@@ -1,0 +1,22 @@
+%title A critical line
+%cols 100
+.|[34m~/demo[39m (main*)
+t2|❯ [32mrm[39m [36m-rf[39m [4m/
+.|[0m[31m[49m╭─[39m Run it? [31m────────────────────────────────────────────────────────────────────────────────────────
+.|│[39m this command is [31mcritical[39m:
+.|[31m│[39m rm -rf /
+.|[31m│[39m - Deletes the system, your home folder, or everything in one of them. This cannot be undone.
+.|[31m│[39m     on: [36m/
+.|[31m│[39m     touches at least 37,681 files, 6,278 folders and 6,041 links or special files (16.9 GiB of
+.|[31m│[39m     file data)
+.|[31m│[39m     at least 50000 outside the current folder; at least 48,894 owned by someone else
+.|[31m│[39m     for example: /, /bin, /boot, /dev, /etc
+.|[31m│[39m     counting stopped at the limit of 50,000 entries; there is more
+.|[31m│[39m     6 places could not be read; what is in them is not counted
+.|[31m╰──────────────────────────────────────────────────────────────────────────────────────────────────
+.|[39mType [34m"yes"[39m or "/" to run it:
+.|oh-my-shell: cancelled; nothing ran
+.|
+.|[2m───────────────────────────────────────────────────────────────────────────────────────────────────
+.|[0m[34m[49m~/demo[39m (main*)                                                                                   [31m✘ 1
+.|❯

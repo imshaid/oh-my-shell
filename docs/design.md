@@ -247,8 +247,9 @@ terminal.
   [`omsh-site`](../crates/omsh-site/src/lib.rs) from the sources in [`site/`](../site) (page fragments, terminal captures,
   the cover, one style sheet, two scripts and the fonts). `cargo run -p omsh-site` writes them and a test fails when
   `docs/` is not what the sources make. The crate is for development only: it is not published, nothing depends on it, and
-  no release command builds it. The typefaces are Source Serif 4 and JetBrains Mono, subset and served from the same site
-  under the SIL Open Font License (texts in [`fonts/`](fonts/LICENSE-Source-Serif-4.txt)). Nothing is loaded from another
+  no release command builds it. The typefaces are Omsh Serif (a subset of Source Serif 4 by Adobe, renamed because Adobe reserves the
+  name "Source") and JetBrains Mono, served from the same site under the SIL Open Font License (texts in
+  [`fonts/`](fonts/LICENSE-Omsh-Serif.txt)). Nothing is loaded from another
   host and there are no cookies; the scripts keep three preferences in the browser's `localStorage` (theme, animations,
   replay speed), only when a visitor changes them, and every page works without them. The tests in
   `crates/omsh-site/tests/` check the addresses, the scripts, the fonts, the links, the install command (it must equal the

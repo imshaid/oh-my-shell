@@ -1,0 +1,24 @@
+%title Ctrl+P command palette
+%cols 100
+.|[34mCommand palette[39m                                                                             54 of 54
+.|[7m[34m> [39maction  Settings · Show the settings and change switches.
+.|[0m[34m[49m  [39maction  History explorer[2m · [0m[39m[49mSearch every command that was run.                               [34mCtrl+R
+.|  [39maction  Explain the last failure[2m · [0m[39m[49mAsk the AI why the last command failed.                   [34mAlt+?
+.|  [39maction  Undo the last deletion[2m · [0m[39m[49mPut back files that were moved to the trash.
+.|[34m  [39maction  Jobs[2m · [0m[39m[49mShow the jobs and act on them.
+.|[34m  [39maction  AI status[2m · [0m[39m[49mShow how the AI layer is set up.
+.|[34m  [39maction  AI setup[2m · [0m[39m[49mChoose a provider, a model and a key.
+.|[34m  [39maction  Tour[2m · [0m[39m[49mA one-minute walk through what the shell does.
+.|[34m  [39maction  Edit config.toml[2m · [0m[39m[49mOpen the configuration file in your editor.
+.|[34m  [39mfunc    diff[2m · [0m[39m[49ma function of this shell
+.|[34m  [39mfunc    egrep[2m · [0m[39m[49ma function of this shell
+.|[34m  [39mfunc    fgrep[2m · [0m[39m[49ma function of this shell
+.|[34m  [39mfunc    grep[2m · [0m[39m[49ma function of this shell
+.|[34m  [39mfunc    ls[2m · [0m[39m[49ma function of this shell
+.|[34m  [39mbuiltin .[2m · [0m[39m[49mRun the commands of a file in this shell.
+.|[34m  [39mbuiltin :[2m · [0m[39m[49mDo nothing and succeed.
+.|[34m  [39mbuiltin [[2m · [0m[39m[49mCheck a condition about files, text or numbers.
+.|[34m  [39mbuiltin alias[2m · [0m[39m[49mDefine or list aliases.
+.|Show the settings and change switches.
+.|[34m>
+.|Enter[39m use  [34mEsc[39m cancel  [34m↑↓[39m move

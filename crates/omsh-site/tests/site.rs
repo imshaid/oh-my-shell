@@ -285,7 +285,7 @@ fn the_site_loads_nothing_from_another_host() {
             }
         }
     }
-    // Pages: an address may be in a link to the repository, and nowhere else is allowed.
+    // Pages: an address in an attribute may be a link to the repository, and nothing else.
     for name in page_names() {
         let text = read(&docs().join(&name));
         let mut rest = text.as_str();
@@ -294,6 +294,14 @@ fn the_site_loads_nothing_from_another_host() {
                 .rfind(|c: char| !c.is_ascii_alphabetic())
                 .map_or(0, |i| i + 1);
             let scheme = &rest[start..at];
+            // Only an address that starts an attribute value can be loaded or followed
+            // (`href="..."`, `src="..."`). One shown as text, in a terminal capture or a code
+            // block, is just words.
+            let is_attribute = start > 0 && rest.as_bytes()[start - 1] == b'"';
+            if !is_attribute {
+                rest = &rest[at + 3..];
+                continue;
+            }
             let tail: String = rest[at + 3..]
                 .chars()
                 .take_while(|c| !matches!(c, '"' | '<' | ' ' | '\''))

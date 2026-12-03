@@ -1,0 +1,14 @@
+%title oh-my-shell --no-ai
+%cols 100
+.|[34m~/demo[39m (main*)
+t2|❯ ? list the biggest files here
+.|oh-my-shell: ?: AI is off for this session (--no-ai)
+.|
+.|[2m───────────────────────────────────────────────────────────────────────────────────────────────────
+.|[0m[34m[49m~/demo[39m (main*)                                                                                   [31m✘ 1
+t2|❯ [32momsh[39m ai setup
+.|omsh: ai: setup: AI is off for this session (--no-ai)
+.|
+.|[2m───────────────────────────────────────────────────────────────────────────────────────────────────
+.|[0m[34m[49m~/demo[39m (main*)                                                                                   [31m✘ 1
+.|❯

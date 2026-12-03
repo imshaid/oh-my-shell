@@ -1,0 +1,32 @@
+%title Settings view
+%cols 100
+.|[34mSettings[39m                                                                                    34 of 34
+.|[7m[34m> [39mui.theme                        nord                     default view only
+.|[0m[34m[49m  [39mui.motion                       automatic                default
+.|[34m  [39mui.icons                        auto                     default
+.|[34m  [39mui.style                        spaced                   default
+.|[34m  [39mui.greeting                     auto                     default
+.|[34m  [39mui.ls                           ls                       default
+.|[34m  [39meditor.mode                     emacs                    default
+.|[34m  [39meditor.hints                    true                     default
+.|[34m  [39meditor.abbreviations            (none)                   default view only
+.|[34m  [39mprompt.left                     cwd, git, venv           default view only
+.|[34m  [39mprompt.right                    status, duration         default view only
+.|[34m  [39mprompt.transient                false                    default
+.|[34m  [39mhistory.size                    100000                   default view only
+.|[34m  [39mhistory.ignore                   *                       default view only
+.|[34m  [39msafety.confirm                  dangerous                default view only
+.|[34m  [39msafety.trash_retention_days     8                        default view only
+.|[34m  [39msafety.blast_radius_max_entries 50000                    default view only
+.|[34m  [39msafety.blast_radius_max_ms      300                      default view only
+.|[34m  [39mai.enabled                      true                     default
+.|[34m  [39mai.provider                     (not set)                default view only
+.|[34m  [39mai.model                        (not set)                default view only
+.|[34m  [39mai.base_url                     (not set)                default view only
+.|[34m  [39mai.context_limit                (not set)                default view only
+.|[34m  [39mai.inline.fields                time, in, out            default view only
+.|[34m  [39mai.inline.thinking_warn         4                        default view only
+.|The colors: "nord" or themes/<name>.toml. Edit config.toml to change it.
+.|Changes are saved to config.toml and apply when a new shell starts.
+.|[34m>
+.|Enter[39m next  [34mShift+Tab[39m previous  [34mEsc[39m close  [34m↑↓[39m move

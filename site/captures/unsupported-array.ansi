@@ -1,0 +1,17 @@
+%title Unsupported syntax
+%cols 100
+.|[34m~/demo[39m (main*)
+t2|❯ x=[35m([31m1[39m 2[35m)
+.|[31momsh::syntax::unsupported
+.|
+.|[39m  [31m×[39m array syntax is not supported in Oh My Shell
+.|   ╭────
+.| [2m1[0m[39m[49m │ x=(1 2)
+.|   · [1m[35m─┬─
+.|[0m[39m[49m   ·  [1m[35m╰── not supported
+.|[0m[39m[49m   ╰────
+.|[36m  help: [39muse separate variables, or the positional parameters with `set --`
+.|
+.|[2m───────────────────────────────────────────────────────────────────────────────────────────────────
+.|[0m[34m[49m~/demo[39m (main*)                                                                                   [31m✘ 2
+.|❯

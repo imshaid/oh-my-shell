@@ -1,0 +1,5 @@
+%title Tab completion
+%cols 100
+.|[34m~/demo[39m (main*)
+.|| [32mcat[39m [4msrc/
+.|[0;7m[39m[49mapp.sh[0m[39m[49m                   util.sh

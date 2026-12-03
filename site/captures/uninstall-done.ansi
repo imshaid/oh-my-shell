@@ -1,0 +1,18 @@
+%title omsh uninstall
+%cols 100
+t2|❯ omsh uninstall
+.|Oh My Shell uninstall. Nothing is removed until every question is answered; Esc or Ctrl+C stops with
+.| nothing removed.
+.|
+.|Remove the program /home/user/.local/bin/oh-my-shell and the link /home/user/.local/bin/omsh? [y/N]
+.|y
+.|yes
+.|Remove your settings (config.toml, init.omsh, themes) in /home/user/.config/oh-my-shell? [y/N] n
+.|no
+.|Remove your command history (/home/user/.local/share/oh-my-shell/history.db)? [y/N] n
+.|no
+.|Removed /home/user/.local/bin/omsh
+.|Removed /home/user/.local/bin/oh-my-shell
+.|Kept: /home/user/.config/oh-my-shell, /home/user/.local/share/oh-my-shell/history.db
+.|If a terminal profile still starts oh-my-shell, change it.
+.|❯

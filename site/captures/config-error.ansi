@@ -1,0 +1,8 @@
+%title A mistake in config.toml
+%cols 100
+.|oh-my-shell: /home/user/.config/oh-my-shell/config.toml:3:11: string values must be quoted, expected
+.| literal string
+.|oh-my-shell: /home/user/.config/oh-my-shell/config.toml:3:17: unclosed array, expected `]`
+.|[36m?[39m ask AI[2m · [0m[36m[49mCtrl+P[39m palette[2m · [0m[36m[49mCtrl+R[39m history[2m · [0m[36m[49momsh tour[2m[39m · [0m[36m[49momsh ai setup
+.|[34m~/demo[39m (main*)
+.|❯

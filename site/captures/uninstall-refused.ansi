@@ -1,0 +1,10 @@
+%title omsh uninstall
+%cols 100
+.|[34m~/demo[39m (main*)
+t2|❯ [32momsh[39m uninstall
+.|omsh: uninstall: it cannot run inside Oh My Shell, which has its history and undo journal open. Exit
+.| this shell and run `omsh uninstall` from another shell (bash, fish, ...)
+.|
+.|[2m───────────────────────────────────────────────────────────────────────────────────────────────────
+.|[0m[34m[49m~/demo[39m (main*)                                                                                   [31m✘ 1
+.|❯

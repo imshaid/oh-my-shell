@@ -1,0 +1,11 @@
+%title AI is not set up
+%cols 100
+.|[34m~/demo[39m (main*)                                                                                [35mask AI
+t2|[39m❯ ? list the biggest files here
+.|[35m╭─[39m AI is not set up [35m───────────────────────────────────────────────────────────────────────────────
+.|│[39m Nothing was sent: there is no model to ask yet.
+.|[35m│[39m Setup asks for a provider and a model, checks them with one small
+.|[35m│[39m request, then answers your question.
+.|[35m│
+.|[35m│[39m [[4mS[0m[39m[49met up AI now]  [7m [4mN[0;7m[39m[49mot now
+.|[0m[35m[49m╰─[39m [36m←→[39m move[2m · [0m[36m[49mEnter[39m choose[2m · [0m[36m[49mEsc[39m not now [35m───────────────────────────────────────────────────────────

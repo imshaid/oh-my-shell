@@ -1,0 +1,13 @@
+%title omsh ai setup
+%cols 100
+.|[34m~/demo[39m (main*)
+t2|❯ [32momsh[39m ai setup
+.|Set up the AI layer. Press Ctrl+C at any question to stop; nothing is saved then.
+.|
+.|[35m╭─[39m Choose a provider [35m──────────────────────────────────────────────────────────────────────────────
+.|│[39m filter anth[2m▏
+.|[0m[35m[49m│[39m [36m❯ [7m[39mAnthropic
+.|[0m[35m[49m│[39m   OpenAI-compatible server[2m · [0m[39m[49mLM Studio, llama.cpp, vLLM and the like
+.|[35m│[39m   Ollama (local)[2m · [0m[39m[49mruns on this computer, needs no key
+.|[35m│[39m 5 providers
+.|[35m╰─[39m [36m↑↓[39m move[2m · [0m[36m[49mEnter[39m choose[2m · [0m[36m[49mEsc[39m cancel [35m────────────────────────────────────────────────────────────

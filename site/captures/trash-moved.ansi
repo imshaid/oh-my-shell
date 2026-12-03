@@ -1,0 +1,14 @@
+%title Trash and undo
+%cols 100
+.|[34m~/demo[39m (main*)
+t2|❯ [32mrm[39m [36m-rf[39m [4mbuild
+.|[0m[39m[49moh-my-shell: moved 1 item to the trash; "undo" brings it back (#1)
+.|
+.|[2m───────────────────────────────────────────────────────────────────────────────────────────────────
+.|[0m[34m[49m~/demo[39m (main*)                                                                              [32m✓ 512 ms
+t2|[39m❯ [32mls[39m build
+.|ls: cannot access 'build': No such file or directory
+.|
+.|[2m───────────────────────────────────────────────────────────────────────────────────────────────────
+.|[0m[34m[49m~/demo[39m (main*)                                                                                   [31m✘ 2
+.|❯

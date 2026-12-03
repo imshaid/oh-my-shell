@@ -1,0 +1,17 @@
+%title omsh ai setup: OpenAI-compatible server
+%cols 100
+.|[34m~/demo[39m (main*)
+t2|❯ [32momsh[39m ai setup
+.|Set up the AI layer. Press Ctrl+C at any question to stop; nothing is saved then.
+.|
+.|Server address, for example http://localhost:8080/v1: http://192.168.1.20:8080/v1
+.|
+.|192.168.1.20:8080 is reached over plain http and is not this computer, so an API key would not be se
+.|nt to it: anyone on the way could read it. Use an https:// address if the server needs a key.
+.|Continue without a key? [y/N] ^C
+.|cancelled; nothing was saved
+.|
+.|
+.|[2m───────────────────────────────────────────────────────────────────────────────────────────────────
+.|[0m[34m[49m~/demo[39m (main*)                                                                                 [31m✘ 130
+.|❯

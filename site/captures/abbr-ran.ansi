@@ -1,0 +1,15 @@
+%title Abbreviations
+%cols 100
+.|[34m~/demo[39m (main*)
+t2|❯ [32mgit[39m status
+.|On branch main
+.|Changes not staged for commit:
+.|  (use "git add <file>..." to update what will be committed)
+.|  (use "git restore <file>..." to discard changes in working directory)
+.|        [31mmodified:   notes.txt
+.|
+.|[39mno changes added to commit (use "git add" and/or "git commit -a")
+.|
+.|[2m───────────────────────────────────────────────────────────────────────────────────────────────────
+.|[0m[34m[49m~/demo[39m (main*)                                                                                [32m✓ 1 ms
+.|[39m❯
