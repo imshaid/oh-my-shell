@@ -6,8 +6,10 @@ usage: tmux2cap.py NAME OUTDIR      reads OUTDIR/NAME.txt, takes the title from 
 What it does: drops the blank rows at the end, trims the end of each row, writes the colors the
 way the strict reader of omsh-site wants them (the 16 ANSI colors only; 256-color codes below 16
 are folded to them, anything else is an error), and marks a row as typed when it starts with the
-prompt symbol and something was typed after it.
+prompt symbol and something was typed after it (a snapshot marked `live` by the scene shows its
+last prompt row as it is, because that line was not entered).
 """
+import os
 import re
 import sys
 
@@ -60,11 +62,15 @@ def main():
     if not cleaned:
         sys.exit("an empty screen")
     cols = 100
+    live = os.path.exists(f"{outdir}/{name}.live")
+    last_prompt = max((i for i, r in enumerate(cleaned) if plain(r).startswith(PROMPT)), default=-1)
     print(f"%title {title}")
     print(f"%cols {cols}")
-    for row in cleaned:
+    for index, row in enumerate(cleaned):
         text = plain(row)
-        if text.startswith(PROMPT) and len(text) > len(PROMPT):
+        if live and index == last_prompt:
+            print(f".|{row}")
+        elif text.startswith(PROMPT) and len(text) > len(PROMPT):
             print(f"t2|{row}")
         else:
             print(f".|{row}")
