@@ -20,7 +20,7 @@ pub const GROUPS: [&str; 6] = [
 
 /// The fonts that are loaded early, because the first paint needs them.
 const PRELOAD: [&str; 2] = [
-    "fonts/source-serif-4-latin-400-normal.woff2",
+    "fonts/omsh-serif-latin-400-normal.woff2",
     "fonts/jetbrains-mono-latin-400-normal.woff2",
 ];
 
@@ -33,8 +33,9 @@ If you change them, the theme, the animations and the replay speed are remembere
 browser only (<code>localStorage</code>, the keys <code>omsh-theme</code>, <code>omsh-motion</code> \
 and <code>omsh-speed</code>); nothing is sent anywhere. Without JavaScript every page and every \
 terminal is shown in full.</p>\n\
-<p class=\"promise\">Typefaces: Source Serif 4 and JetBrains Mono, served from this site under the \
-SIL Open Font License (<a href=\"fonts/LICENSE-Source-Serif-4.txt\">Source Serif 4</a>, \
+<p class=\"promise\">Typefaces: Omsh Serif (a subset of Source Serif 4 by Adobe, renamed as its license asks) and \
+JetBrains Mono, served from this site under the SIL Open Font License \
+(<a href=\"fonts/LICENSE-Omsh-Serif.txt\">Omsh Serif</a>, \
 <a href=\"fonts/LICENSE-JetBrains-Mono.txt\">JetBrains Mono</a>). \
 Oh My Shell is MIT-licensed; <a class=\"ext\" href=\"{repo}\">the source is on GitHub</a>.</p>\n",
         repo = facts.repo

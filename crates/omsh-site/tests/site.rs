@@ -482,7 +482,7 @@ fn every_font_is_used_exists_and_is_licensed() {
         assert_eq!(&bytes[..4], b"wOF2", "{name} is not a WOFF2 file");
     }
     for (family, license) in [
-        ("Source Serif 4", "LICENSE-Source-Serif-4.txt"),
+        ("Omsh Serif", "LICENSE-Omsh-Serif.txt"),
         ("JetBrains Mono", "LICENSE-JetBrains-Mono.txt"),
     ] {
         assert!(
@@ -496,8 +496,27 @@ fn every_font_is_used_exists_and_is_licensed() {
         );
     }
     assert!(!css.contains("IBM Plex"), "the old typeface is still named");
+    // Adobe reserves the name "Source" for Source Serif 4. A subset is a Modified Version (OFL FAQ
+    // 2.6), so no font file, family name or style rule of ours may use it.
+    assert!(
+        !css.contains("Source Serif") && !css.contains("source-serif"),
+        "the style sheet names the reserved font name"
+    );
+    for name in &on_disk {
+        assert!(
+            !name.to_lowercase().contains("source"),
+            "{name}: a font file may not carry the reserved name"
+        );
+    }
     let readme = read(&docs().join("fonts/README.txt"));
-    for needle in ["4.005R", "2.304", "sha256", "subset"] {
+    for needle in [
+        "4.005R",
+        "2.304",
+        "sha256",
+        "subset",
+        "Reserved Font Name",
+        "Omsh Serif",
+    ] {
         assert!(
             readme.contains(needle),
             "fonts/README.txt does not say {needle}"

@@ -1,9 +1,9 @@
 /* Oh My Shell documentation site. Plain CSS, no framework, nothing loaded from another host.
    Order: fonts, themes, base, header and frame, prose, terminal windows, dialogs, cover, print. */
 
-@font-face{font-family:'Source Serif 4';font-style:normal;font-weight:400;font-display:swap;src:url(../fonts/source-serif-4-latin-400-normal.woff2) format('woff2')}
-@font-face{font-family:'Source Serif 4';font-style:italic;font-weight:400;font-display:swap;src:url(../fonts/source-serif-4-latin-400-italic.woff2) format('woff2')}
-@font-face{font-family:'Source Serif 4';font-style:normal;font-weight:600;font-display:swap;src:url(../fonts/source-serif-4-latin-600-normal.woff2) format('woff2')}
+@font-face{font-family:'Omsh Serif';font-style:normal;font-weight:400;font-display:swap;src:url(../fonts/omsh-serif-latin-400-normal.woff2) format('woff2')}
+@font-face{font-family:'Omsh Serif';font-style:italic;font-weight:400;font-display:swap;src:url(../fonts/omsh-serif-latin-400-italic.woff2) format('woff2')}
+@font-face{font-family:'Omsh Serif';font-style:normal;font-weight:600;font-display:swap;src:url(../fonts/omsh-serif-latin-600-normal.woff2) format('woff2')}
 @font-face{font-family:'JetBrains Mono';font-style:normal;font-weight:400;font-display:swap;src:url(../fonts/jetbrains-mono-latin-400-normal.woff2) format('woff2')}
 @font-face{font-family:'JetBrains Mono';font-style:normal;font-weight:500;font-display:swap;src:url(../fonts/jetbrains-mono-latin-500-normal.woff2) format('woff2')}
 @font-face{font-family:'JetBrains Mono';font-style:normal;font-weight:700;font-display:swap;src:url(../fonts/jetbrains-mono-latin-700-normal.woff2) format('woff2')}
@@ -18,7 +18,7 @@
   --tbg:#14161a;--tfg:#d8dee9;--tbar:#1c1f25;--tborder:#2c313a;--tmuted:#8d97ab;--tacc:#e3b04b;
   --a0:#3b4252;--a1:#d9707a;--a2:#a3be8c;--a3:#ebcb8b;--a4:#81a1c1;--a5:#b48ead;--a6:#88c0d0;--a7:#e5e9f0;
   --a8:#7b88a1;--a9:#e58a93;--a10:#b1d196;--a11:#f0d399;--a12:#8cafd2;--a13:#c895bf;--a14:#93ccdc;--a15:#eceff4;
-  --serif:'Source Serif 4',Georgia,'Times New Roman',serif;
+  --serif:'Omsh Serif',Georgia,'Times New Roman',serif;
   --mono:'JetBrains Mono',ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
 }
 :root[data-theme=dark]{
