@@ -72,7 +72,6 @@ when it is about to run); `?? command` explains one; `Alt+?` explains the last
 - [Changelog](CHANGELOG.md): what changed in each version.
 - [Command reference](docs/commands.md): every builtin, `omsh` command, key and setting, with the main options.
 - [Design](docs/design.md): how it is built, with the measured numbers.
-- [Report material](docs/report.md): notes for a written report.
 - [Contributing](CONTRIBUTING.md): build, checks and rules.
 
 ## License

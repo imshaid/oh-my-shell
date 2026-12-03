@@ -8,7 +8,8 @@ Contents: [Shape of the program](#shape-of-the-program) · [One typed line](#one
 [Processes, threads and the fork path](#processes-threads-and-the-fork-path) · [The terminal and signals](#the-terminal-and-signals) ·
 [The language front end](#the-language-front-end) · [Execution](#execution) · [History](#history) ·
 [Safety](#safety) · [The AI layer](#the-ai-layer) · [The screen](#the-screen) · [Configuration](#configuration) ·
-[Release and update](#release-and-update) · [Testing](#testing) · [Measured numbers](#measured-numbers)
+[Release and update](#release-and-update) · [Testing](#testing) ·
+[Operating-system concepts](#operating-system-concepts-by-feature) · [Measured numbers](#measured-numbers)
 
 ## Shape of the program
 
@@ -297,6 +298,53 @@ CI run 44318640636, the push of the tag `v1.1.0` (commit 5b2b075), was green in 
 with the network off, the performance gate and `cargo deny`. The test job and the network-off job each ran 3,022 tests: 3,022
 passed, 2 were ignored and none failed (CI has dash as `/bin/sh`). The run for 1.0.0 (run 43894149788 on `main`, commit
 1df718f, the commit before the version bump to 1.0.0) was also green in all six jobs.
+
+## Operating-system concepts, by feature
+
+Which feature uses which operating-system mechanism. Each row was read from the code: the system call or
+mechanism, then the file where it lives.
+
+| Shell feature | Operating-system concept | Source |
+|---|---|---|
+| Running an external program | `fork` then `execve` in the child; everything the child needs is prepared before the fork, because only the forking thread exists in the child | [spawn.rs](../crates/omsh-exec/src/spawn.rs) |
+| Telling "not found" (127) and "not executable" (126) apart from success | A pipe closed on `exec` (`O_CLOEXEC`): an error number written to it means `execve` failed; end-of-file normally means it worked (it also arrives if the child dies before `execve`, and a short or failed read gives no number) | [spawn.rs](../crates/omsh-exec/src/spawn.rs) |
+| Finding a program | Searching `PATH` directories, with a cache keyed by the `PATH` value; `hash -r` clears it | [path.rs](../crates/omsh-exec/src/path.rs) |
+| `a \| b \| c` | `pipe2`: one pipe between neighbours; each stage is a thread that forks only when it reaches a program | [exec/pipeline.rs](../crates/omsh-exec/src/exec/pipeline.rs), [jobs.rs](../crates/omsh-exec/src/jobs.rs) |
+| `$(...)` | A pipe for standard output, read by a second thread so a large output cannot block | [expand/mod.rs](../crates/omsh-exec/src/expand/mod.rs) |
+| `2>&1`, `3>file`, `<` | A table of open files per command; the child applies it with `dup2` before `execve` | [io.rs](../crates/omsh-exec/src/io.rs), [redirect.rs](../crates/omsh-exec/src/redirect.rs), [spawn.rs](../crates/omsh-exec/src/spawn.rs) |
+| Here-documents `<<EOF` | An anonymous memory file (`memfd_create`), so there is no pipe size limit and no helper process | [redirect.rs](../crates/omsh-exec/src/redirect.rs) |
+| `set -C` (noclobber) | With `set -C`, `>` (and `&>`) makes the file with `O_CREAT \| O_EXCL`. If the name exists and is a regular file the redirection fails (`cannot overwrite existing file`, status 2); if it exists and is not a regular file, such as `/dev/null`, it is opened as usual, as POSIX says (checked by hand). `>\|` opens the ordinary way, which is how it overrides the option | [redirect.rs](../crates/omsh-exec/src/redirect.rs) |
+| `umask` | The process file-mode mask: set with `umask(2)`, read back from `/proc/self/status` | [builtins/umask.rs](../crates/omsh-exec/src/builtins/umask.rs) |
+| Variables and `export` | A private table; the environment (`envp`) is built for each `exec` | [vars.rs](../crates/omsh-exec/src/vars.rs) |
+| `exec cmd` | Replacing the process image with `execve`, without a fork, when it is typed at the top level; inside a subshell or a pipeline stage (a thread) the program runs as a child and that copy of the shell ends with its status | [builtins/exec.rs](../crates/omsh-exec/src/builtins/exec.rs), [spawn.rs](../crates/omsh-exec/src/spawn.rs) |
+| Ctrl+C stops the job, not the shell | Process groups: `setpgid` in both parent and child; the terminal sends the signal to the foreground group | [spawn.rs](../crates/omsh-exec/src/spawn.rs), [jobs.rs](../crates/omsh-exec/src/jobs.rs) |
+| Giving the terminal to a job | `tcsetpgrp`; the shell ignores `SIGTTOU` first, or it would stop itself | [terminal.rs](../crates/omsh-exec/src/terminal.rs), [signals.rs](../crates/omsh-exec/src/signals.rs) |
+| Ctrl+Z, `fg`, `bg` | A stop is seen with `waitid` and `WSTOPPED` (for the group leader, which is every single-program job) or `waitpid` with `WUNTRACED` (for the other members of a pipeline); `SIGCONT` goes through `killpg` to continue | [spawn.rs](../crates/omsh-exec/src/spawn.rs), [exec/stopped.rs](../crates/omsh-exec/src/exec/stopped.rs), [jobs.rs](../crates/omsh-exec/src/jobs.rs) |
+| Keeping the process group alive for late stages | A zombie leader held with `waitid` and `WNOWAIT`; its process id is not reused while the group exists | [spawn.rs](../crates/omsh-exec/src/spawn.rs), [jobs.rs](../crates/omsh-exec/src/jobs.rs) |
+| Hang-up, Ctrl+C and `trap` handling | `sigaction`: handlers that only set a flag, ignored signals, defaults restored for a child | [signals.rs](../crates/omsh-exec/src/signals.rs), [traps.rs](../crates/omsh-exec/src/traps.rs), [builtins/trap.rs](../crates/omsh-exec/src/builtins/trap.rs) |
+| The `kill` builtin and signalling a job | `kill` for a process, `killpg` for a job's group | [builtins/jobs.rs](../crates/omsh-exec/src/builtins/jobs.rs), [jobs.rs](../crates/omsh-exec/src/jobs.rs) |
+| A program started with a signal ignored keeps ignoring it | Ignored dispositions are inherited across `execve`; the shell reads what it inherited with `sigaction` before changing anything. `SIGPIPE` is the exception: a child gets it back at its default | [signals.rs](../crates/omsh-exec/src/signals.rs), [spawn.rs](../crates/omsh-exec/src/spawn.rs) |
+| A crashed program does not leave the terminal broken | `termios` saved before a job; put back after a job that was stopped or killed by a signal (`tcgetattr`, `tcsetattr`); after a job that ends normally the modes it left are kept; and a panic hook | [terminal.rs](../crates/omsh-exec/src/terminal.rs) |
+| Full-screen views | Raw mode and the alternate screen, with a panic hook that restores both | [screen.rs](../crates/omsh-ui/src/screen.rs) |
+| Hidden input for an API key and single-key questions | `termios`: single-key questions turn `ICANON` and `ECHO` off, the hidden key prompt turns `ECHO` off only; put back afterwards | [builtins/omsh.rs](../crates/omsh-exec/src/builtins/omsh.rs) |
+| Login shell environment | A child `sh -l -c 'env -0 >&3'` with a pipe on descriptor 3 | [login.rs](../crates/omsh-exec/src/login.rs) |
+| `-c`, scripts and piped input | `execv` of `/bin/sh`: the same process continues as `sh` | [handoff.rs](../crates/omsh-cli/src/handoff.rs) |
+| `*.txt` | Reading directories (`read_dir`) and matching names | [expand/pathname.rs](../crates/omsh-exec/src/expand/pathname.rs) |
+| Prompt git branch and dirty marker | A helper thread; `git` runs in its own process group, is killed at a deadline and collected | [git_status.rs](../crates/omsh-editor/src/git_status.rs) |
+| History shared by several shells | SQLite in WAL mode; a writer thread fed by a channel | [store.rs](../crates/omsh-history/src/store.rs) |
+| Trash | `rename`; across file systems (`EXDEV`) copy, verify, then remove | [trash.rs](../crates/omsh-safety/src/trash.rs) |
+| Undo journal | A SQLite file (WAL) | [journal.rs](../crates/omsh-safety/src/journal.rs) |
+| `omsh update` | Write a temporary file next to the program, `fsync`, run it, `rename` over the old one (atomic), `fsync` the folder | [update/mod.rs](../crates/omsh-cli/src/update/mod.rs) |
+| Editing `config.toml` from the settings view | Temporary file and `rename`; the mode is kept | [edit.rs](../crates/omsh-config/src/edit.rs) |
+| First-run config without a race | Write a temporary file, then `link`, which fails if the name is taken | [first_run.rs](../crates/omsh-config/src/first_run.rs) |
+| `omsh uninstall` refuses for a login shell | The account database entry of the effective user (`getpwuid` through `nix`); if the lookup fails the check does not refuse | [omsh.rs](../crates/omsh-cli/src/omsh.rs) |
+| AI requests only on demand | A `current_thread` async runtime built on the first request, driven from the calling thread | [runtime.rs](../crates/omsh-ai/src/runtime.rs) |
+| "No network on the normal path" is tested | Running the shell under `strace -f` and listing every `socket` and `connect` | [offline.rs](../crates/omsh-tests/tests/offline.rs) |
+| Testing a terminal program | A pseudo-terminal pair (`openpty`) with the shell on the slave side | [session.rs](../crates/omsh-tests/src/session.rs) |
+| A question panel under the prompt | The terminal is put in raw mode (`tcsetattr` through `crossterm`) and a guard that restores it runs when the panel ends, also on an error; keys are read on a helper thread, so a closed terminal ends the shell instead of looping | [inline.rs](../crates/omsh-ui/src/inline.rs) |
+| Does the terminal understand synchronized output | The shell writes the query `CSI ? 2026 $ p` and waits for the reply at most 150 ms; the answer is kept for the life of the shell, and a terminal that says nothing costs that wait once | [sync.rs](../crates/omsh-ui/src/sync.rs) |
+| Terminals that jump between prompts | The shell writes OSC 133 marks (`ESC ] 133 ; A`, `C`, `D;status`) before the prompt and around each command, and only on a terminal | [shell_look.rs](../crates/omsh-ui/src/shell_look.rs) |
+| Killing a stopped job | A stopped process holds `SIGTERM` and `SIGHUP` until it is continued, so after sending the signal to the job's group the shell sends `SIGCONT` too | [jobs.rs](../crates/omsh-exec/src/jobs.rs) |
 
 ## Measured numbers
 

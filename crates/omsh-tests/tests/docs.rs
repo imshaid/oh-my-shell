@@ -1,7 +1,7 @@
 //! The Markdown files of the repository: every relative link goes to a file that exists, every
 //! `#anchor` goes to a heading that exists, and nothing public points at private files.
 //!
-//! The pages link to source files by relative path (`docs/report.md` has a table of them), so
+//! The pages link to source files by relative path (`docs/design.md` has a table of them), so
 //! this test also keeps those links from going stale when a file is moved or renamed.
 //!
 //! The second half checks the website (`docs/index.html` and `docs/fonts/`): it loads nothing from
@@ -109,7 +109,6 @@ fn there_are_pages_to_check() {
         "user-guide.md",
         "commands.md",
         "design.md",
-        "report.md",
     ] {
         assert!(names.iter().any(|n| n == wanted), "{wanted} is missing");
     }
@@ -156,6 +155,68 @@ fn every_relative_link_and_anchor_goes_somewhere() {
         "only {checked} relative links found; is the parser broken?"
     );
     assert!(broken.is_empty(), "broken links:\n{}", broken.join("\n"));
+}
+
+/// Words that belong to a school project and not to an open-source program's pages.
+const COURSE_AND_TEAM_WORDS: [&str; 14] = [
+    "course",
+    "coursework",
+    "instructor",
+    "university",
+    "professor",
+    "lecturer",
+    "student",
+    "students",
+    "semester",
+    "classmate",
+    "classmates",
+    "team",
+    "teammates",
+    "viva",
+];
+
+/// The words of `text` that are in `COURSE_AND_TEAM_WORDS`: whole words only, in lower case, and
+/// the phrase "of course" does not count.
+fn course_and_team_words(text: &str) -> Vec<&'static str> {
+    let lower = text.to_lowercase().replace("of course", " ");
+    let words: BTreeSet<&str> = lower.split(|c: char| !c.is_alphanumeric()).collect();
+    COURSE_AND_TEAM_WORDS
+        .iter()
+        .copied()
+        .filter(|word| words.contains(word))
+        .collect()
+}
+
+#[test]
+fn public_pages_read_as_a_standalone_open_source_project() {
+    let mut found = Vec::new();
+    let mut texts: Vec<(String, String)> = pages()
+        .iter()
+        .map(|page| (page.display().to_string(), read(page)))
+        .collect();
+    texts.push(("docs/index.html".to_owned(), site("index.html")));
+    for (name, text) in &texts {
+        for word in course_and_team_words(text) {
+            found.push(format!("{name} uses the word {word:?}"));
+        }
+        // Report headers with blanks to fill in.
+        for placeholder in [
+            "<AUTHOR",
+            "<COURSE>",
+            "<INSTRUCTOR>",
+            "<TITLE>",
+            "(fill in)",
+        ] {
+            if text.contains(placeholder) {
+                found.push(format!("{name} has the placeholder {placeholder}"));
+            }
+        }
+    }
+    assert!(found.is_empty(), "{}", found.join("\n"));
+    // The checker itself: whole words, case-insensitive, and "of course" is ordinary English.
+    assert_eq!(course_and_team_words("The Course notes"), ["course"]);
+    assert_eq!(course_and_team_words("my team, and a team-mate"), ["team"]);
+    assert!(course_and_team_words("Yes, of course. A data stream.").is_empty());
 }
 
 #[test]
@@ -812,8 +873,8 @@ const CLAIMS: [(&str, &str, &str); 14] = [
     ),
     (
         "aarch64 was smoke-tested on a CI runner only",
-        "docs/report.md",
-        "aarch64 was smoke-tested on a CI runner only",
+        "CHANGELOG.md",
+        "smoke-tested on a CI runner only",
     ),
 ];
 
