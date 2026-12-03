@@ -56,6 +56,9 @@ pub fn documents(files: &BTreeMap<String, Vec<u8>>, repo: &str) -> Vec<String> {
                 };
                 if name == "a" {
                     link(path, value, repo, files, &all_ids, &mut problems);
+                    if key == "href" {
+                        new_tab(path, node, value, &mut problems);
+                    }
                 } else if value.contains("://")
                     || value.starts_with("//")
                     || value.starts_with("data:")
@@ -72,6 +75,24 @@ pub fn documents(files: &BTreeMap<String, Vec<u8>>, repo: &str) -> Vec<String> {
         }
     }
     problems
+}
+
+/// A link to another site opens in a new tab and says `noopener noreferrer`; a link inside the
+/// site never has a `target`.
+fn new_tab(path: &str, node: &Node, value: &str, problems: &mut Vec<String>) {
+    let target = html::attr(node, "target");
+    if value.starts_with("https://") {
+        let rel = html::attr(node, "rel").unwrap_or("");
+        if target != Some("_blank") || rel != "noopener noreferrer" {
+            problems.push(format!(
+                "{path}: {value} must open in a new tab with target=\"_blank\" rel=\"noopener noreferrer\""
+            ));
+        }
+    } else if target.is_some() {
+        problems.push(format!(
+            "{path}: {value} is inside the site and has a target"
+        ));
+    }
 }
 
 fn link(
@@ -138,7 +159,7 @@ mod tests {
         let files = site(&[
             (
                 "a.html",
-                "<h2 id=\"x\">X</h2><a href=\"b.html#y\">b</a><a href=\"#x\">x</a><a href=\"https://example.invalid/r/blob/main/LICENSE\">l</a><link href=\"assets/site.css\">",
+                "<h2 id=\"x\">X</h2><a href=\"b.html#y\">b</a><a href=\"#x\">x</a><a href=\"https://example.invalid/r/blob/main/LICENSE\" target=\"_blank\" rel=\"noopener noreferrer\">l</a><link href=\"assets/site.css\">",
             ),
             ("b.html", "<h2 id=\"y\">Y</h2>"),
         ]);
@@ -146,11 +167,26 @@ mod tests {
     }
 
     #[test]
+    fn an_outside_link_without_a_new_tab_and_an_inside_link_with_one_are_named() {
+        let files = site(&[
+            (
+                "a.html",
+                "<a href=\"https://example.invalid/r\">r</a><a href=\"https://example.invalid/r/x\" target=\"_blank\">t</a><a href=\"b.html\" target=\"_blank\">b</a>",
+            ),
+            ("b.html", "<p>b</p>"),
+        ]);
+        let problems = documents(&files, REPO);
+        assert_eq!(problems.len(), 3, "{problems:?}");
+        assert!(problems[0].contains("must open in a new tab"));
+        assert!(problems[2].contains("is inside the site and has a target"));
+    }
+
+    #[test]
     fn bad_links_are_named() {
         let files = site(&[
             (
                 "a.html",
-                "<a href=\"missing.html\">m</a><a href=\"b.html#nope\">n</a><a href=\"#none\">z</a><a href=\"https://other.invalid/\">o</a><a href=\"http://example.invalid/r\">h</a><a href=\"mailto:x@y\">m</a>",
+                "<a href=\"missing.html\">m</a><a href=\"b.html#nope\">n</a><a href=\"#none\">z</a><a href=\"https://other.invalid/\" target=\"_blank\" rel=\"noopener noreferrer\">o</a><a href=\"http://example.invalid/r\">h</a><a href=\"mailto:x@y\">m</a>",
             ),
             (
                 "b.html",

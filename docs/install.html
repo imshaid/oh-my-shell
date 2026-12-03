@@ -18,8 +18,8 @@
 <button type="button" class="btn icon" id="nav-toggle" aria-controls="sidebar" aria-expanded="false" aria-label="Open the menu" hidden><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M2 4h12M2 8h12M2 12h12"/></svg></button>
 <a class="brand" href="index.html"><span class="mark">❯</span><span class="name">Oh My Shell</span><span class="ver">1.1.2</span></a>
 <div class="top-actions">
-<a class="navlink" href="https://github.com/imshaid/oh-my-shell/releases">Releases</a>
-<a class="navlink" href="https://github.com/imshaid/oh-my-shell">GitHub</a>
+<a class="navlink" href="https://github.com/imshaid/oh-my-shell/releases" target="_blank" rel="noopener noreferrer">Releases</a>
+<a class="navlink" href="https://github.com/imshaid/oh-my-shell" target="_blank" rel="noopener noreferrer">GitHub</a>
 <button type="button" class="field" id="search-open" aria-label="Search the documentation" hidden><svg class="si" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M7 2.5a4.5 4.5 0 1 0 0 9 4.5 4.5 0 0 0 0-9zM10.4 10.4 14 14"/></svg><span>Search</span><kbd>/</kbd></button>
 <button type="button" class="btn icon" id="theme-toggle" aria-label="Change the theme" hidden><svg class="ti ti-auto" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M2.5 3h11a1 1 0 0 1 1 1v6.5a1 1 0 0 1-1 1h-11a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1zM5.5 14h5M8 11.5V14"/></svg><svg class="ti ti-light" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M8 5a3 3 0 1 0 0 6 3 3 0 0 0 0-6zM8 1v1.5M8 13.5V15M1 8h1.5M13.5 8H15M3.1 3.1l1 1M11.9 11.9l1 1M3.1 12.9l1-1M11.9 4.1l1-1"/></svg><svg class="ti ti-dark" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M13.5 9.6A5.6 5.6 0 0 1 6.4 2.5a5.6 5.6 0 1 0 7.1 7.1z"/></svg></button>
 </div>
@@ -152,12 +152,12 @@ sh install.sh</code></pre>
 <p>If <code>~/.local/bin</code> is not in your <code>PATH</code>, the installer prints the line to add for your shell: <code>fish_add_path ~/.local/bin</code> for fish, an <code>export PATH=…</code> line and the name of the startup file for bash and zsh, and the generic <code>export</code> line for any other shell. It only prints it. It never edits a startup file for you.</p>
 
 <h2 id="a-deb-package">A .deb package<a class="anchor" href="#a-deb-package" aria-label="Link to this section">#</a></h2>
-<p>For Debian and Ubuntu, download <code>oh-my-shell_&lt;version&gt;-1_amd64.deb</code> (or <code>_arm64.deb</code>) from the <a href="https://github.com/imshaid/oh-my-shell/releases">releases page</a> and install it:</p>
+<p>For Debian and Ubuntu, download <code>oh-my-shell_&lt;version&gt;-1_amd64.deb</code> (or <code>_arm64.deb</code>) from the <a href="https://github.com/imshaid/oh-my-shell/releases" target="_blank" rel="noopener noreferrer">releases page</a> and install it:</p>
 <pre class="code"><code>sudo apt install ./oh-my-shell_*.deb</code></pre>
 <p>It installs <code>/usr/bin/oh-my-shell</code> and <code>/usr/bin/omsh</code>, adds the shell to <code>/etc/shells</code>, and depends on <code>ca-certificates</code>. It never runs <code>chsh</code>. Remove it with <code>sudo apt remove oh-my-shell</code>. <code>omsh update</code> refuses to replace a copy that apt owns; see <a href="update-and-uninstall.html">Update and uninstall</a>.</p>
 
 <h2 id="the-release-archive">The release archive<a class="anchor" href="#the-release-archive" aria-label="Link to this section">#</a></h2>
-<p>Each release has one archive for each CPU, <code>oh-my-shell-x86_64-unknown-linux-gnu.tar.gz</code> and <code>oh-my-shell-aarch64-unknown-linux-gnu.tar.gz</code>, and a file <code>sha256.sum</code> with the SHA-256 of every archive and package. An archive holds the program, the license, the README and the third-party license list. To install it by hand, download the archive and <code>sha256.sum</code> from the <a href="https://github.com/imshaid/oh-my-shell/releases">releases page</a>, check the sum, and copy the program to a folder in your <code>PATH</code>:</p>
+<p>Each release has one archive for each CPU, <code>oh-my-shell-x86_64-unknown-linux-gnu.tar.gz</code> and <code>oh-my-shell-aarch64-unknown-linux-gnu.tar.gz</code>, and a file <code>sha256.sum</code> with the SHA-256 of every archive and package. An archive holds the program, the license, the README and the third-party license list. To install it by hand, download the archive and <code>sha256.sum</code> from the <a href="https://github.com/imshaid/oh-my-shell/releases" target="_blank" rel="noopener noreferrer">releases page</a>, check the sum, and copy the program to a folder in your <code>PATH</code>:</p>
 <pre class="code"><code>sha256sum --check --ignore-missing sha256.sum
 tar -xzf oh-my-shell-x86_64-unknown-linux-gnu.tar.gz
 install -m 755 oh-my-shell-x86_64-unknown-linux-gnu/oh-my-shell ~/.local/bin/</code></pre>
@@ -212,7 +212,7 @@ install -m 755 oh-my-shell-x86_64-unknown-linux-gnu/oh-my-shell ~/.local/bin/</c
 <footer class="foot">
 <div class="prefs" id="prefs"></div>
 <p class="promise" id="privacy">No tracking, no cookies, nothing loaded from another host. If you change them, the theme, the animations and the replay speed are remembered in this browser only (<code>localStorage</code>, the keys <code>omsh-theme</code>, <code>omsh-motion</code> and <code>omsh-speed</code>); nothing is sent anywhere. Without JavaScript every page and every terminal is shown in full.</p>
-<p class="promise">Typefaces: Omsh Serif (a subset of Source Serif 4 by Adobe, renamed as its license asks) and JetBrains Mono, served from this site under the SIL Open Font License (<a href="fonts/LICENSE-Omsh-Serif.txt">Omsh Serif</a>, <a href="fonts/LICENSE-JetBrains-Mono.txt">JetBrains Mono</a>). Oh My Shell is MIT-licensed; <a class="ext" href="https://github.com/imshaid/oh-my-shell">the source is on GitHub</a>.</p>
+<p class="promise">Typefaces: Omsh Serif (a subset of Source Serif 4 by Adobe, renamed as its license asks) and JetBrains Mono, served from this site under the SIL Open Font License (<a href="fonts/LICENSE-Omsh-Serif.txt">Omsh Serif</a>, <a href="fonts/LICENSE-JetBrains-Mono.txt">JetBrains Mono</a>). Oh My Shell is MIT-licensed; <a class="ext" href="https://github.com/imshaid/oh-my-shell" target="_blank" rel="noopener noreferrer">the source is on GitHub</a>.</p>
 </footer>
 <script src="assets/site.js" defer></script>
 </body>

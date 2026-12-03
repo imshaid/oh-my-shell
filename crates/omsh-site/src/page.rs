@@ -182,30 +182,31 @@ fn expand(
     Ok(out)
 }
 
-/// One `@term NAME [ROWS] | caption` line: the terminal's HTML and the name of its capture.
+/// One `@term NAME [ROWS] [loop] | caption` line: the terminal's HTML and the name of its capture.
 fn term_line(
     file: &str,
     rest: &str,
     captures: &BTreeMap<String, Capture>,
 ) -> Result<(String, String), String> {
     let (spec, caption) = rest.split_once(" | ").unwrap_or((rest, ""));
-    let mut words = spec.split_whitespace();
+    let mut words = spec.split_whitespace().peekable();
     let name = words
         .next()
         .ok_or_else(|| format!("{file}: @term has no name"))?;
-    let ranges = match words.next() {
+    let ranges = match words.next_if(|word| *word != "loop") {
         None => Vec::new(),
         Some(ranges) => parse_ranges(ranges).ok_or_else(|| {
             format!("{file}: @term {name}: {ranges:?} is not row ranges such as 3-9 or 1-4,6-17")
         })?,
     };
+    let looped = words.next_if_eq(&"loop").is_some();
     if words.next().is_some() {
         return Err(format!("{file}: @term {name}: too many words before the |"));
     }
     let capture = captures
         .get(name)
         .ok_or_else(|| format!("{file}: there is no capture {name}"))?;
-    let html = term::render(capture, &ranges, caption.trim())
+    let html = term::render_with(capture, &ranges, caption.trim(), looped)
         .map_err(|error| format!("{file}: @term {name}: {error}"))?;
     Ok((html, name.to_owned()))
 }
@@ -319,6 +320,17 @@ mod tests {
         assert!(html.ends_with("<p>y</p>\n"));
         let bad = expand_terms("cover.html", "@term nope\n", &captures()).unwrap_err();
         assert!(bad.contains("there is no capture nope"), "{bad}");
+    }
+
+    #[test]
+    fn a_looped_term_line_has_no_controls_marker_or_caption() {
+        let (html, name) = term_line("p.html", "demo loop | ignored", &captures()).unwrap();
+        assert_eq!(name, "demo");
+        assert!(html.contains("<figure class=\"term loop\""));
+        assert!(!html.contains("figcaption"));
+        let (html, _) = term_line("p.html", "demo 1-1 loop", &captures()).unwrap();
+        assert!(html.contains("term loop"));
+        assert!(term_line("p.html", "demo 1-1 loop extra", &captures()).is_err());
     }
 
     #[test]

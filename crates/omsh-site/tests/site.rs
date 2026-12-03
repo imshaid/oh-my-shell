@@ -104,7 +104,8 @@ const ELEMENTS: [&str; 41] = [
     "br",
 ];
 
-const ATTRIBUTES: [&str; 31] = [
+const ATTRIBUTES: [&str; 32] = [
+    "target",
     "lang",
     "charset",
     "name",
@@ -1256,21 +1257,98 @@ fn the_current_page_has_one_marker_in_the_side_navigation() {
 // -- regressions of the cover polish ---------------------------------------------------------------
 
 /// The cover shows what the shell does: a real terminal, replaying the recording of the safety
-/// panel for `rm -rf build`, in the same grid as the headline.
+/// panel for `rm -rf build`, in the same grid as the headline. It is quiet: the title only, no
+/// size, no caption, and the script gives it no controls and plays it again and again.
 #[test]
-fn the_cover_shows_the_run_it_panel_in_a_terminal_beside_the_headline() {
+fn the_cover_shows_the_run_it_panel_in_a_quiet_looping_terminal_beside_the_headline() {
     let raw = read(&docs().join("index.html"));
-    assert_eq!(raw.matches("<figure class=\"term\"").count(), 1);
-    assert!(raw.contains("<span class=\"ttitle\">Run it?</span>"));
+    assert_eq!(raw.matches("<figure class=\"term loop\"").count(), 1);
+    assert!(raw.contains("<div class=\"tbar\"><span class=\"ttitle\">Run it?</span></div>"));
+    assert!(!raw.contains("figcaption") && !raw.contains("tsize"));
     assert!(raw.contains("data-cmds=\"rm -rf build\""));
     assert!(raw.contains("<div class=\"pitch\">"));
     let css = compact_css();
     assert!(css.contains(
         "grid-template-areas:\"pitchterm\"\"installinstall\"\"claimsclaims\"\"youngyoung\""
     ));
-    // The three claims sit on the same two columns as the headline and the terminal.
+    // The docs pages keep their controls: the script adds them unless the figure is a loop.
+    let js = without_comments(&scripts().remove(0).1);
+    assert!(js.contains("if (!this.loop) bar.appendChild(ctl);"));
+    assert!(js.contains("if (this.loop) this.again("));
+    for name in page_names().into_iter().filter(|n| n != "index.html") {
+        assert!(!read(&docs().join(&name)).contains("term loop"), "{name}");
+    }
+}
+
+/// The three claims sit side by side, one column each, and stack on a narrow window.
+#[test]
+fn the_three_claims_are_three_columns_that_stack_on_a_narrow_window() {
+    let raw = read(&docs().join("index.html"));
+    assert_eq!(raw.matches("<li><h2>").count(), 3);
+    let css = compact_css();
+    assert!(css.contains("grid-template-columns:repeat(3,minmax(0,1fr))"));
+    assert!(css.contains("@media(max-width:820px){.claims{grid-template-columns:minmax(0,1fr)"));
+}
+
+/// The install bar has a light that follows the pointer, as the first site had: a one pixel ring
+/// at the border, only with a mouse (not on touch), only when motion is allowed (not under
+/// `prefers-reduced-motion` and not when the visitor turned animations off).
+#[test]
+fn the_install_bar_light_follows_a_mouse_only_when_motion_is_allowed() {
+    let raw = read(&docs().join("index.html"));
+    assert!(raw.contains("<div class=\"spot\" id=\"spot\"></div>"));
+    let css = compact_css();
     assert!(
-        css.contains(".claimsli{display:grid;grid-template-columns:minmax(0,5fr)minmax(0,7fr)")
+        css.contains(".spot{display:none;"),
+        "it is off unless a media query turns it on"
+    );
+    assert!(css.contains(
+        "@media(hover:hover)and(pointer:fine)and(prefers-reduced-motion:no-preference){:root:not([data-motion=off]).spot{display:block}"
+    ));
+    assert!(css.contains(
+        "radial-gradient(200pxcircleatvar(--mx,50%)var(--my,50%),var(--accent),transparent70%)"
+    ));
+    let js = without_comments(&scripts().remove(0).1);
+    assert!(js.contains("(hover: hover) and (pointer: fine)"));
+    assert!(js.contains("if (!motionOn()) return;"));
+}
+
+/// Links to other sites open in a new tab, safely; links inside the site stay in the same tab.
+#[test]
+fn outside_links_open_in_a_new_tab_and_inside_links_stay() {
+    let mut outside = 0;
+    for name in page_names() {
+        for node in &nodes_of(&name) {
+            let Node::Open(element, _) = node else {
+                continue;
+            };
+            let target = html::attr(node, "target");
+            if element != "a" {
+                assert!(target.is_none(), "{name}: <{element}> has a target");
+                continue;
+            }
+            let href = html::attr(node, "href").unwrap_or("");
+            if href.starts_with("https://") {
+                outside += 1;
+                assert_eq!(target, Some("_blank"), "{name}: {href}");
+                assert_eq!(
+                    html::attr(node, "rel"),
+                    Some("noopener noreferrer"),
+                    "{name}: {href}"
+                );
+            } else {
+                assert!(target.is_none(), "{name}: {href} is inside the site");
+            }
+        }
+    }
+    assert!(outside > 30, "the pages have outside links: {outside}");
+    // The cover's own: Releases, GitHub, the limits and the source.
+    let cover = read(&docs().join("index.html"));
+    assert!(
+        cover
+            .matches("target=\"_blank\" rel=\"noopener noreferrer\"")
+            .count()
+            >= 4
     );
 }
 
@@ -1322,7 +1400,7 @@ fn the_cover_spacing_comes_from_one_scale() {
 
 /// The install bar answers the pointer and a copy with colors only, like the copy button of a
 /// code block: a stronger border on hover, a green border and "Copied" after a copy. The sweep
-/// and the spotlight stay gone.
+/// stays gone (the pointer light has its own test).
 #[test]
 fn the_install_bar_and_the_code_blocks_give_the_same_quiet_feedback() {
     let css = compact_css();
@@ -1335,7 +1413,7 @@ fn the_install_bar_and_the_code_blocks_give_the_same_quiet_feedback() {
     ] {
         assert!(css.contains(rule), "the style sheet lost {rule}");
     }
-    for gone in [".sweep", ".spot", "spotlight"] {
+    for gone in [".sweep", "spotlight"] {
         assert!(!css.contains(gone), "{gone} is back");
     }
     let js = without_comments(&scripts().remove(0).1);

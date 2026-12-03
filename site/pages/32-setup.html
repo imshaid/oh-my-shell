@@ -14,7 +14,7 @@ group: AI
 <h2>Ollama (on your computer)</h2>
 <p>Ollama runs models locally and needs no account and no key. With its default address, nothing leaves your computer.</p>
 <ol>
-<li><strong>Install Ollama.</strong> Follow the <a href="https://ollama.com/download/linux" rel="noopener noreferrer">Ollama download page for Linux</a>.</li>
+<li><strong>Install Ollama.</strong> Follow the <a href="https://ollama.com/download/linux">Ollama download page for Linux</a>.</li>
 <li><strong>Make sure it is running.</strong> Depending on how you installed it, it may already run as a service; if not, run <code>ollama serve</code> in another terminal. It listens on <code>http://localhost:11434</code>.</li>
 <li><strong>Pull a model.</strong> For example <code>ollama pull qwen2.5-coder:7b</code>; <code>ollama list</code> shows what you have. Which model is good enough, and how fast it answers, depends on your hardware. A model that thinks at length before it answers can use up the answer budget on thinking, and then the shell reports that the model gave no answer.</li>
 <li><strong>Run <code>omsh ai setup</code>,</strong> choose <em>Ollama (local)</em>, and press Enter at the address question to keep the default. Setup asks Ollama which models it has and shows them as a list.</li>
@@ -28,7 +28,7 @@ group: AI
 
 <h2>Anthropic</h2>
 <ol>
-<li><strong>Get an API key.</strong> Sign in to the Claude Console (or create an account) and create a key on its <a href="https://platform.claude.com/settings/keys" rel="noopener noreferrer">API keys page</a>; Anthropic's page <a href="https://platform.claude.com/docs/en/get-api-key" rel="noopener noreferrer">Get your Claude API key</a> describes the steps. The key starts with <code>sk-ant-</code> and is shown once: copy it before you close the page. Using a hosted API can cost money; check the provider's pricing first.</li>
+<li><strong>Get an API key.</strong> Sign in to the Claude Console (or create an account) and create a key on its <a href="https://platform.claude.com/settings/keys">API keys page</a>; Anthropic's page <a href="https://platform.claude.com/docs/en/get-api-key">Get your Claude API key</a> describes the steps. The key starts with <code>sk-ant-</code> and is shown once: copy it before you close the page. Using a hosted API can cost money; check the provider's pricing first.</li>
 <li><strong>Run <code>omsh ai setup</code></strong> and choose <em>Anthropic</em>. The address is built in (<code>https://api.anthropic.com/v1</code>), so there is no address question.</li>
 <li><strong>Paste the key</strong> at <em>Anthropic API key (what you type is hidden)</em>. Nothing is shown while you type or paste.</li>
 <li><strong>Choose a model</strong> from the list that Anthropic returns for your key, or type a name.</li>
@@ -38,7 +38,7 @@ group: AI
 
 <h2>OpenAI</h2>
 <ol>
-<li><strong>Get an API key</strong> in the OpenAI dashboard; OpenAI's <a href="https://platform.openai.com/docs/quickstart" rel="noopener noreferrer">developer quickstart</a> shows where.</li>
+<li><strong>Get an API key</strong> in the OpenAI dashboard; OpenAI's <a href="https://platform.openai.com/docs/quickstart">developer quickstart</a> shows where.</li>
 <li><strong>Run <code>omsh ai setup</code></strong> and choose <em>OpenAI</em>. The address is built in (<code>https://api.openai.com/v1</code>).</li>
 <li><strong>Paste the key</strong> at the hidden prompt, then choose a model.</li>
 </ol>
@@ -46,7 +46,7 @@ group: AI
 
 <h2>Google Gemini</h2>
 <ol>
-<li><strong>Get an API key</strong> on the <a href="https://aistudio.google.com/apikey" rel="noopener noreferrer">API keys page of Google AI Studio</a>.</li>
+<li><strong>Get an API key</strong> on the <a href="https://aistudio.google.com/apikey">API keys page of Google AI Studio</a>.</li>
 <li><strong>Run <code>omsh ai setup</code></strong> and choose <em>Google Gemini</em>. The address is built in (<code>https://generativelanguage.googleapis.com/v1beta</code>).</li>
 <li><strong>Paste the key</strong> at the hidden prompt.</li>
 <li><strong>Choose a model.</strong> The list first hides models whose id names another kind of model (image, speech, video, embedding, live audio, research). The rule looks at the id only, so a model with an unusual name can still appear: pick a text model by its name. <kbd>Tab</kbd> switches between this list and every model the service lists.</li>

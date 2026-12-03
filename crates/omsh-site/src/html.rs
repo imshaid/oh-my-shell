@@ -74,6 +74,34 @@ pub fn escape(text: &str) -> String {
     out
 }
 
+/// Makes every link to another site open in a new tab, safely: `target="_blank"` and
+/// `rel="noopener noreferrer"` are added to each `<a>` whose `href` starts with `https://`.
+/// Links inside the site get neither, so they stay in the same tab. Pages are written without
+/// these attributes; the generator owns them, so no link can forget them.
+#[must_use]
+pub fn open_outside_links(html: &str) -> String {
+    const REL: &str = " rel=\"noopener noreferrer\"";
+    const TARGET: &str = " target=\"_blank\"";
+    let mut out = String::with_capacity(html.len() + 256);
+    let mut rest = html;
+    while let Some(at) = rest.find("<a ") {
+        out.push_str(&rest[..at]);
+        let tail = &rest[at..];
+        let Some(end) = tail.find('>') else { break };
+        let tag = &tail[..end];
+        if tag.contains(" href=\"https://") {
+            out.push_str(&tag.replace(REL, "").replace(TARGET, ""));
+            out.push_str(TARGET);
+            out.push_str(REL);
+        } else {
+            out.push_str(tag);
+        }
+        rest = &tail[end..];
+    }
+    out.push_str(rest);
+    out
+}
+
 /// The text as a list of tags and text.
 ///
 /// # Errors
@@ -238,6 +266,21 @@ mod tests {
         assert!(check_balanced(&parse("<div><p></div>").unwrap()).is_err());
         assert!(check_balanced(&parse("</p>").unwrap()).is_err());
         assert!(check_balanced(&parse("<div><p></div></p>").unwrap()).is_err());
+    }
+
+    #[test]
+    fn outside_links_open_in_a_new_tab_and_inside_links_do_not() {
+        let page = "<a href=\"https://x.example/a\">out</a> <a class=\"ext\" href=\"https://x.example\" rel=\"noopener noreferrer\">again</a> <a href=\"page.html#a\">in</a> <abbr>no</abbr>";
+        let done = open_outside_links(page);
+        assert_eq!(
+            done,
+            "<a href=\"https://x.example/a\" target=\"_blank\" rel=\"noopener noreferrer\">out</a> <a class=\"ext\" href=\"https://x.example\" target=\"_blank\" rel=\"noopener noreferrer\">again</a> <a href=\"page.html#a\">in</a> <abbr>no</abbr>"
+        );
+        assert_eq!(
+            open_outside_links(&done),
+            done,
+            "running it twice changes nothing"
+        );
     }
 
     #[test]

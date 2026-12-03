@@ -165,7 +165,8 @@
     this.buttons.replay.setAttribute('aria-label', 'Replay this terminal');
     this.buttons.skip.setAttribute('aria-label', 'Show the final screen');
     if (this.buttons.copy) this.buttons.copy.setAttribute('aria-label', 'Copy the commands typed in this terminal');
-    bar.appendChild(ctl);
+    this.loop = figure.classList.contains('loop');
+    if (!this.loop) bar.appendChild(ctl);
     this.showSpeed();
     this.buttons.pause.disabled = true;
   }
@@ -227,11 +228,24 @@
     this.buttons.pause.disabled = true; this.buttons.pause.textContent = 'Pause';
     this.figure.classList.remove('playing');
     if (playing === this) { playing = null; next(); }
+    if (this.loop) this.again(4500);
+  };
+  /* A quiet terminal on the cover plays again after a pause, while it is on screen. */
+  Term.prototype.again = function (ms) {
+    var self = this;
+    clearTimeout(this.restart);
+    this.restart = setTimeout(function () {
+      if (!motionOn()) { self.finish(); return; }
+      var r = self.figure.getBoundingClientRect();
+      var seen = !document.hidden && r.bottom > 0 && r.top < window.innerHeight;
+      if (seen && !self.running) self.replay(); else self.again(1500);
+    }, ms);
   };
   Term.prototype.finish = function () {
     this.cancel(); this.showAll(); this.typed = null; this.i = this.rows.length; this.paused = false;
     this.buttons.pause.disabled = true; this.buttons.pause.textContent = 'Pause';
     this.figure.classList.remove('playing'); this.figure.classList.add('ready');
+    clearTimeout(this.restart);
     if (playing === this) { playing = null; next(); }
   };
   Term.prototype.play = function () {
@@ -351,6 +365,19 @@
     if (side.scrollHeight > side.clientHeight) {
       side.scrollTop = Math.max(0, here.offsetTop - side.clientHeight / 2 + here.offsetHeight / 2);
     }
+  }
+
+  /* ---- the light that follows the pointer on the install box (mouse only, motion allowed) ---- */
+  var bar = $('#bar');
+  var spot = $('#spot');
+  var fine = window.matchMedia ? window.matchMedia('(hover: hover) and (pointer: fine)') : { matches: false };
+  if (bar && spot && fine.matches) {
+    bar.addEventListener('pointermove', function (e) {
+      if (!motionOn()) return;
+      var r = bar.getBoundingClientRect();
+      spot.style.setProperty('--mx', (e.clientX - r.left) + 'px');
+      spot.style.setProperty('--my', (e.clientY - r.top) + 'px');
+    });
   }
 
   /* ---- menu on a phone ---- */

@@ -350,6 +350,20 @@ pub fn render(
     ranges: &[(usize, usize)],
     caption: &str,
 ) -> Result<String, String> {
+    render_with(capture, ranges, caption, false)
+}
+
+/// Like [`render`]; `looped` makes a quiet terminal for the cover: only the title in its bar
+/// (the script adds no controls and replays it again and again), no size and no caption.
+///
+/// # Errors
+/// A row range that selects nothing or goes past the capture.
+pub fn render_with(
+    capture: &Capture,
+    ranges: &[(usize, usize)],
+    caption: &str,
+    looped: bool,
+) -> Result<String, String> {
     let rows = select(capture, ranges)?;
     let mut body = Vec::new();
     for row in &rows {
@@ -370,23 +384,31 @@ pub fn render(
     }
     let cmds = commands(&rows).join("\n");
     let mut html = format!(
-        "<figure class=\"term\" data-cols=\"{}\" data-rows=\"{}\" data-cmds=\"{}\">\n",
+        "<figure class=\"{}\" data-cols=\"{}\" data-rows=\"{}\" data-cmds=\"{}\">\n",
+        if looped { "term loop" } else { "term" },
         capture.cols,
         rows.len(),
         escape(&cmds)
     );
-    html.push_str(&format!(
-        "<div class=\"tbar\"><span class=\"ttitle\">{}</span><span class=\"tsize\">{} × {}</span></div>\n",
-        escape(&capture.title),
-        capture.cols,
-        rows.len()
-    ));
+    if looped {
+        html.push_str(&format!(
+            "<div class=\"tbar\"><span class=\"ttitle\">{}</span></div>\n",
+            escape(&capture.title)
+        ));
+    } else {
+        html.push_str(&format!(
+            "<div class=\"tbar\"><span class=\"ttitle\">{}</span><span class=\"tsize\">{} × {}</span></div>\n",
+            escape(&capture.title),
+            capture.cols,
+            rows.len()
+        ));
+    }
     html.push_str(&format!(
         "<pre class=\"tbody\" tabindex=\"0\" aria-label=\"Terminal: {}\">{}</pre>\n",
         escape(&capture.title),
         body.join("\n")
     ));
-    if !caption.is_empty() {
+    if !caption.is_empty() && !looped {
         html.push_str(&format!("<figcaption>{}</figcaption>\n", escape(caption)));
     }
     html.push_str("</figure>");
@@ -399,6 +421,20 @@ mod tests {
 
     const SAMPLE: &str =
         "%title demo\n%cols 20\nt2|\u{1b}[32m❯\u{1b}[0m ls -l\n.|\u{1b}[1;34mdir\u{1b}[0m  file\n";
+
+    #[test]
+    fn a_looped_terminal_has_only_its_title() {
+        let capture = parse(SAMPLE).unwrap();
+        let html = render_with(&capture, &[], "A caption", true).unwrap();
+        assert!(html.starts_with("<figure class=\"term loop\""), "{html}");
+        assert!(html.contains("<span class=\"ttitle\">demo</span>"));
+        assert!(
+            !html.contains("tsize") && !html.contains("figcaption"),
+            "{html}"
+        );
+        let plain = render_with(&capture, &[], "A caption", false).unwrap();
+        assert!(plain.contains("tsize") && plain.contains("<figcaption>A caption"));
+    }
 
     #[test]
     fn reads_rows_flags_and_colors() {

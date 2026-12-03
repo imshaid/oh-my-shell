@@ -15,11 +15,11 @@
 <body class="cover">
 <header class="top">
 <a class="brand" href="index.html"><span class="mark">❯</span><span class="name">Oh My Shell</span></a>
-<a class="ver" href="https://github.com/imshaid/oh-my-shell/releases/tag/v1.1.2">1.1.2</a>
+<a class="ver" href="https://github.com/imshaid/oh-my-shell/releases/tag/v1.1.2" target="_blank" rel="noopener noreferrer">1.1.2</a>
 <div class="top-actions">
 <a class="navlink" href="quick-start.html">Docs</a>
-<a class="navlink" href="https://github.com/imshaid/oh-my-shell/releases">Releases</a>
-<a class="navlink" href="https://github.com/imshaid/oh-my-shell">GitHub</a>
+<a class="navlink" href="https://github.com/imshaid/oh-my-shell/releases" target="_blank" rel="noopener noreferrer">Releases</a>
+<a class="navlink" href="https://github.com/imshaid/oh-my-shell" target="_blank" rel="noopener noreferrer">GitHub</a>
 <button type="button" class="field" id="search-open" aria-label="Search the documentation" hidden><svg class="si" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M7 2.5a4.5 4.5 0 1 0 0 9 4.5 4.5 0 0 0 0-9zM10.4 10.4 14 14"/></svg><span>Search</span><kbd>/</kbd></button>
 <button type="button" class="btn icon" id="theme-toggle" aria-label="Change the theme" hidden><svg class="ti ti-auto" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M2.5 3h11a1 1 0 0 1 1 1v6.5a1 1 0 0 1-1 1h-11a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1zM5.5 14h5M8 11.5V14"/></svg><svg class="ti ti-light" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M8 5a3 3 0 1 0 0 6 3 3 0 0 0 0-6zM8 1v1.5M8 13.5V15M1 8h1.5M13.5 8H15M3.1 3.1l1 1M11.9 11.9l1 1M3.1 12.9l1-1M11.9 4.1l1-1"/></svg><svg class="ti ti-dark" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M13.5 9.6A5.6 5.6 0 0 1 6.4 2.5a5.6 5.6 0 1 0 7.1 7.1z"/></svg></button>
 </div>
@@ -34,8 +34,8 @@
 <p class="actions"><a class="primary" href="quick-start.html">Read the docs</a><a class="plain" href="quick-start.html">Quick start <span aria-hidden="true">→</span></a></p>
 </div>
 
-<figure class="term" data-cols="100" data-rows="14" data-cmds="rm -rf build">
-<div class="tbar"><span class="ttitle">Run it?</span><span class="tsize">100 × 14</span></div>
+<figure class="term loop" data-cols="100" data-rows="14" data-cmds="rm -rf build">
+<div class="tbar"><span class="ttitle">Run it?</span></div>
 <pre class="tbody" tabindex="0" aria-label="Terminal: Run it?"><span class="r"><span class="f4">~/demo</span> (main*)</span>
 <span class="r t"><span class="p">❯ </span><span class="y"><span class="f2">rm</span> <span class="f6">-rf</span> <span class="ul">build</span></span></span>
 <span class="r"><span class="f1">╭─</span> Run it? <span class="f1">────────────────────────────────────────────────────────────────────────────────────────</span></span>
@@ -50,11 +50,11 @@
 <span class="r"><span class="f1">│</span></span>
 <span class="r"><span class="f1">│</span> [Move <span class="ul">t</span>o trash]  [Run an<span class="ul">y</span>way]  <span class="fk bk"> Ca</span><span class="fk bk ul">n</span><span class="fk bk">cel</span></span>
 <span class="r"><span class="f1">╰─</span> <span class="f6">←→↑↓</span> move<span class="fa"> · </span><span class="f6">Enter</span> choose<span class="fa"> · </span><span class="f6">Esc</span> cancel <span class="f1">──────────────────────────────────────────────────────────</span></span></pre>
-<figcaption>Typing rm -rf build: the shell stops and shows what it would touch before anything runs.</figcaption>
 </figure>
 
 <div class="install">
 <div class="bar" id="bar">
+<div class="spot" id="spot"></div>
 <div class="line"><span class="p">$</span><span class="cmd" id="cmd">curl -fsSL https://github.com/imshaid/oh-my-shell/releases/latest/download/install.sh | sh<span class="cur"></span></span></div>
 <button type="button" class="cbtn" id="copy" hidden aria-label="Copy the install command">
 <span class="s-idle"><svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="5.5" y="5.5" width="8" height="8" rx="1.5"/><path d="M10.5 3.5V3a1.5 1.5 0 0 0-1.5-1.5H3A1.5 1.5 0 0 0 1.5 3v6A1.5 1.5 0 0 0 3 10.5h.5"/></svg>Copy</span>
@@ -71,10 +71,10 @@
 <li><h2>AI is opt-in</h2><p>Off until you run <code>omsh ai setup</code>. Nothing it suggests runs without a preview and your confirmation.</p></li>
 </ul>
 
-<p class="young">Young: a POSIX-compatible subset, and aarch64 was smoke-tested on a CI runner only. <a href="https://github.com/imshaid/oh-my-shell/blob/main/docs/user-guide.md#known-limitations">The limits</a></p>
+<p class="young">Young: a POSIX-compatible subset, and aarch64 was smoke-tested on a CI runner only. <a href="https://github.com/imshaid/oh-my-shell/blob/main/docs/user-guide.md#known-limitations" target="_blank" rel="noopener noreferrer">The limits</a></p>
 </main>
 <footer class="foot cover-foot">
-<p class="promise">No tracking, no cookies, nothing loaded from another host. <a href="quick-start.html#privacy">Privacy</a> · MIT-licensed · <a class="ext" href="https://github.com/imshaid/oh-my-shell">Source on GitHub</a></p>
+<p class="promise">No tracking, no cookies, nothing loaded from another host. <a href="quick-start.html#privacy">Privacy</a> · MIT-licensed · <a class="ext" href="https://github.com/imshaid/oh-my-shell" target="_blank" rel="noopener noreferrer">Source on GitHub</a></p>
 </footer>
 <script src="assets/site.js" defer></script>
 </body>

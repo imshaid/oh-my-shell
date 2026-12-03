@@ -189,6 +189,9 @@ console.log('mode: light, 1280, animations on');
     await tab.s('Page.bringToFront');
     await checkWidth(where, tab);
     await tab.shot(`light-${slug(p)}.png`, false);
+    // Links to other sites open in a new tab, safely; links inside the site stay in the same tab.
+    const badLinks = await tab.ev(`[...document.querySelectorAll('a[href]')].filter((a) => { const out = a.getAttribute('href').startsWith('https://'); return out ? (a.target !== '_blank' || a.rel !== 'noopener noreferrer') : a.hasAttribute('target'); }).map((a) => a.getAttribute('href'))`);
+    for (const h of badLinks) problem(where, `link ${h} has the wrong target or rel`);
     const n = await tab.ev(`document.querySelectorAll('figure.term').length`);
     // The first terminal in view starts by itself.
     if (n) {
@@ -196,6 +199,22 @@ console.log('mode: light, 1280, animations on');
       if (auto === 'waiting') problem(where, 'the terminal in view did not start by itself');
     }
     for (let i = 0; i < n; i++) {
+      // A quiet terminal on the cover: no controls, no caption, no size; it plays by itself, again and again.
+      if (await tab.ev(`document.querySelectorAll('figure.term')[${i}].classList.contains('loop')`)) {
+        const extras = await tab.ev(`document.querySelectorAll('figure.term')[${i}].querySelectorAll('.tctl, figcaption, .tsize').length`);
+        if (extras) problem(where, `the looping terminal has ${extras} controls, captions or sizes`);
+        let starts = 0, was = false, idleHtml = null;
+        for (let t = 0; t < 150 && starts < 3; t++) {
+          const now = await tab.ev(`document.querySelectorAll('figure.term')[${i}].classList.contains('playing')`);
+          if (now && !was) starts += 1;
+          if (!now && starts) idleHtml = (await tab.ev(TERM_HTML))[i];
+          was = now;
+          await sleep(200);
+        }
+        if (starts < 2) problem(where, `the looping terminal started ${starts} time(s) in 30 s, it should play again and again`);
+        if (idleHtml !== null && norm(idleHtml) !== norm(staticTerms[p][i])) problem(where, 'the looping terminal ends on a different screen than the page without JavaScript');
+        continue;
+      }
       await tab.ev(`(() => { const f = document.querySelectorAll('figure.term')[${i}]; f.scrollIntoView({ block: 'center' }); [...f.querySelectorAll('.tctl button')].find((b) => b.textContent === 'Replay').click(); })()`);
       const sawPlaying = await tab.ev(`document.querySelectorAll('figure.term')[${i}].classList.contains('playing')`);
       if (!sawPlaying) problem(where, `terminal ${i + 1} did not start on Replay`);

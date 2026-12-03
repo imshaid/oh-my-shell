@@ -18,8 +18,8 @@
 <button type="button" class="btn icon" id="nav-toggle" aria-controls="sidebar" aria-expanded="false" aria-label="Open the menu" hidden><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M2 4h12M2 8h12M2 12h12"/></svg></button>
 <a class="brand" href="index.html"><span class="mark">❯</span><span class="name">Oh My Shell</span><span class="ver">1.1.2</span></a>
 <div class="top-actions">
-<a class="navlink" href="https://github.com/imshaid/oh-my-shell/releases">Releases</a>
-<a class="navlink" href="https://github.com/imshaid/oh-my-shell">GitHub</a>
+<a class="navlink" href="https://github.com/imshaid/oh-my-shell/releases" target="_blank" rel="noopener noreferrer">Releases</a>
+<a class="navlink" href="https://github.com/imshaid/oh-my-shell" target="_blank" rel="noopener noreferrer">GitHub</a>
 <button type="button" class="field" id="search-open" aria-label="Search the documentation" hidden><svg class="si" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M7 2.5a4.5 4.5 0 1 0 0 9 4.5 4.5 0 0 0 0-9zM10.4 10.4 14 14"/></svg><span>Search</span><kbd>/</kbd></button>
 <button type="button" class="btn icon" id="theme-toggle" aria-label="Change the theme" hidden><svg class="ti ti-auto" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M2.5 3h11a1 1 0 0 1 1 1v6.5a1 1 0 0 1-1 1h-11a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1zM5.5 14h5M8 11.5V14"/></svg><svg class="ti ti-light" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M8 5a3 3 0 1 0 0 6 3 3 0 0 0 0-6zM8 1v1.5M8 13.5V15M1 8h1.5M13.5 8H15M3.1 3.1l1 1M11.9 11.9l1 1M3.1 12.9l1-1M11.9 4.1l1-1"/></svg><svg class="ti ti-dark" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M13.5 9.6A5.6 5.6 0 0 1 6.4 2.5a5.6 5.6 0 1 0 7.1 7.1z"/></svg></button>
 </div>
@@ -115,7 +115,7 @@
 <h2 id="ollama-on-your-computer">Ollama (on your computer)<a class="anchor" href="#ollama-on-your-computer" aria-label="Link to this section">#</a></h2>
 <p>Ollama runs models locally and needs no account and no key. With its default address, nothing leaves your computer.</p>
 <ol>
-<li><strong>Install Ollama.</strong> Follow the <a href="https://ollama.com/download/linux" rel="noopener noreferrer">Ollama download page for Linux</a>.</li>
+<li><strong>Install Ollama.</strong> Follow the <a href="https://ollama.com/download/linux" target="_blank" rel="noopener noreferrer">Ollama download page for Linux</a>.</li>
 <li><strong>Make sure it is running.</strong> Depending on how you installed it, it may already run as a service; if not, run <code>ollama serve</code> in another terminal. It listens on <code>http://localhost:11434</code>.</li>
 <li><strong>Pull a model.</strong> For example <code>ollama pull qwen2.5-coder:7b</code>; <code>ollama list</code> shows what you have. Which model is good enough, and how fast it answers, depends on your hardware. A model that thinks at length before it answers can use up the answer budget on thinking, and then the shell reports that the model gave no answer.</li>
 <li><strong>Run <code>omsh ai setup</code>,</strong> choose <em>Ollama (local)</em>, and press Enter at the address question to keep the default. Setup asks Ollama which models it has and shows them as a list.</li>
@@ -177,7 +177,7 @@
 
 <h2 id="anthropic">Anthropic<a class="anchor" href="#anthropic" aria-label="Link to this section">#</a></h2>
 <ol>
-<li><strong>Get an API key.</strong> Sign in to the Claude Console (or create an account) and create a key on its <a href="https://platform.claude.com/settings/keys" rel="noopener noreferrer">API keys page</a>; Anthropic's page <a href="https://platform.claude.com/docs/en/get-api-key" rel="noopener noreferrer">Get your Claude API key</a> describes the steps. The key starts with <code>sk-ant-</code> and is shown once: copy it before you close the page. Using a hosted API can cost money; check the provider's pricing first.</li>
+<li><strong>Get an API key.</strong> Sign in to the Claude Console (or create an account) and create a key on its <a href="https://platform.claude.com/settings/keys" target="_blank" rel="noopener noreferrer">API keys page</a>; Anthropic's page <a href="https://platform.claude.com/docs/en/get-api-key" target="_blank" rel="noopener noreferrer">Get your Claude API key</a> describes the steps. The key starts with <code>sk-ant-</code> and is shown once: copy it before you close the page. Using a hosted API can cost money; check the provider's pricing first.</li>
 <li><strong>Run <code>omsh ai setup</code></strong> and choose <em>Anthropic</em>. The address is built in (<code>https://api.anthropic.com/v1</code>), so there is no address question.</li>
 <li><strong>Paste the key</strong> at <em>Anthropic API key (what you type is hidden)</em>. Nothing is shown while you type or paste.</li>
 <li><strong>Choose a model</strong> from the list that Anthropic returns for your key, or type a name.</li>
@@ -201,7 +201,7 @@
 
 <h2 id="openai">OpenAI<a class="anchor" href="#openai" aria-label="Link to this section">#</a></h2>
 <ol>
-<li><strong>Get an API key</strong> in the OpenAI dashboard; OpenAI's <a href="https://platform.openai.com/docs/quickstart" rel="noopener noreferrer">developer quickstart</a> shows where.</li>
+<li><strong>Get an API key</strong> in the OpenAI dashboard; OpenAI's <a href="https://platform.openai.com/docs/quickstart" target="_blank" rel="noopener noreferrer">developer quickstart</a> shows where.</li>
 <li><strong>Run <code>omsh ai setup</code></strong> and choose <em>OpenAI</em>. The address is built in (<code>https://api.openai.com/v1</code>).</li>
 <li><strong>Paste the key</strong> at the hidden prompt, then choose a model.</li>
 </ol>
@@ -223,7 +223,7 @@
 
 <h2 id="google-gemini">Google Gemini<a class="anchor" href="#google-gemini" aria-label="Link to this section">#</a></h2>
 <ol>
-<li><strong>Get an API key</strong> on the <a href="https://aistudio.google.com/apikey" rel="noopener noreferrer">API keys page of Google AI Studio</a>.</li>
+<li><strong>Get an API key</strong> on the <a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener noreferrer">API keys page of Google AI Studio</a>.</li>
 <li><strong>Run <code>omsh ai setup</code></strong> and choose <em>Google Gemini</em>. The address is built in (<code>https://generativelanguage.googleapis.com/v1beta</code>).</li>
 <li><strong>Paste the key</strong> at the hidden prompt.</li>
 <li><strong>Choose a model.</strong> The list first hides models whose id names another kind of model (image, speech, video, embedding, live audio, research). The rule looks at the id only, so a model with an unusual name can still appear: pick a text model by its name. <kbd>Tab</kbd> switches between this list and every model the service lists.</li>
@@ -358,7 +358,7 @@ omsh ai details">
 <footer class="foot">
 <div class="prefs" id="prefs"></div>
 <p class="promise" id="privacy">No tracking, no cookies, nothing loaded from another host. If you change them, the theme, the animations and the replay speed are remembered in this browser only (<code>localStorage</code>, the keys <code>omsh-theme</code>, <code>omsh-motion</code> and <code>omsh-speed</code>); nothing is sent anywhere. Without JavaScript every page and every terminal is shown in full.</p>
-<p class="promise">Typefaces: Omsh Serif (a subset of Source Serif 4 by Adobe, renamed as its license asks) and JetBrains Mono, served from this site under the SIL Open Font License (<a href="fonts/LICENSE-Omsh-Serif.txt">Omsh Serif</a>, <a href="fonts/LICENSE-JetBrains-Mono.txt">JetBrains Mono</a>). Oh My Shell is MIT-licensed; <a class="ext" href="https://github.com/imshaid/oh-my-shell">the source is on GitHub</a>.</p>
+<p class="promise">Typefaces: Omsh Serif (a subset of Source Serif 4 by Adobe, renamed as its license asks) and JetBrains Mono, served from this site under the SIL Open Font License (<a href="fonts/LICENSE-Omsh-Serif.txt">Omsh Serif</a>, <a href="fonts/LICENSE-JetBrains-Mono.txt">JetBrains Mono</a>). Oh My Shell is MIT-licensed; <a class="ext" href="https://github.com/imshaid/oh-my-shell" target="_blank" rel="noopener noreferrer">the source is on GitHub</a>.</p>
 </footer>
 <script src="assets/site.js" defer></script>
 </body>

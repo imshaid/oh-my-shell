@@ -160,6 +160,12 @@ pub fn build(root: &Path) -> Result<Site, Vec<String>> {
     for (name, bytes) in read_dir_files(&src.join("fonts")).map_err(|e| vec![e])? {
         site.files.insert(format!("fonts/{name}"), bytes);
     }
+    for (path, bytes) in &mut site.files {
+        if path.ends_with(".html") {
+            let text = String::from_utf8_lossy(bytes);
+            *bytes = html::open_outside_links(&text).into_bytes();
+        }
+    }
     problems.extend(check::documents(&site.files, &facts.repo));
     if problems.is_empty() {
         Ok(site)
