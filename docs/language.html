@@ -15,13 +15,13 @@
 <body class="doc">
 <a class="skip" href="#main">Skip to the content</a>
 <header class="top">
-<button type="button" class="btn icon" id="nav-toggle" aria-controls="sidebar" aria-expanded="false" aria-label="Open the menu" hidden>☰</button>
+<button type="button" class="btn icon" id="nav-toggle" aria-controls="sidebar" aria-expanded="false" aria-label="Open the menu" hidden><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M2 4h12M2 8h12M2 12h12"/></svg></button>
 <a class="brand" href="index.html"><span class="mark">❯</span><span class="name">Oh My Shell</span><span class="ver">1.1.2</span></a>
 <div class="top-actions">
-<button type="button" class="btn" id="search-open" aria-label="Search the documentation" hidden>Search <kbd>/</kbd></button>
-<button type="button" class="btn" id="theme-toggle" aria-label="Change the theme" hidden>Theme</button>
-<a class="btn" href="https://github.com/imshaid/oh-my-shell/releases">Releases</a>
-<a class="btn" href="https://github.com/imshaid/oh-my-shell">GitHub</a>
+<a class="navlink" href="https://github.com/imshaid/oh-my-shell/releases">Releases</a>
+<a class="navlink" href="https://github.com/imshaid/oh-my-shell">GitHub</a>
+<button type="button" class="field" id="search-open" aria-label="Search the documentation" hidden><svg class="si" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M7 2.5a4.5 4.5 0 1 0 0 9 4.5 4.5 0 0 0 0-9zM10.4 10.4 14 14"/></svg><span>Search</span><kbd>/</kbd></button>
+<button type="button" class="btn icon" id="theme-toggle" aria-label="Change the theme" hidden><svg class="ti ti-auto" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M2.5 3h11a1 1 0 0 1 1 1v6.5a1 1 0 0 1-1 1h-11a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1zM5.5 14h5M8 11.5V14"/></svg><svg class="ti ti-light" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M8 5a3 3 0 1 0 0 6 3 3 0 0 0 0-6zM8 1v1.5M8 13.5V15M1 8h1.5M13.5 8H15M3.1 3.1l1 1M11.9 11.9l1 1M3.1 12.9l1-1M11.9 4.1l1-1"/></svg><svg class="ti ti-dark" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M13.5 9.6A5.6 5.6 0 0 1 6.4 2.5a5.6 5.6 0 1 0 7.1 7.1z"/></svg></button>
 </div>
 </header>
 <div class="progress" id="progress"></div>
@@ -34,7 +34,7 @@
 <li><a href="update-and-uninstall.html">Update and uninstall</a></li>
 </ul></div>
 <div class="side-group"><p class="side-title">Using the shell</p><ul>
-<li><a href="language.html" aria-current="page">The language</a></li>
+<li><a href="language.html" aria-current="page"><span class="mk"></span>The language</a></li>
 <li><a href="job-control.html">Job control</a></li>
 <li><a href="editor-and-prompt.html">Editor and prompt</a></li>
 <li><a href="history.html">History</a></li>
@@ -88,7 +88,7 @@
 <figure class="term" data-cols="100" data-rows="17" data-cmds="sort -t, -k3 -nr data.csv | head -n 2 &gt; top.txt &amp;&amp; cat top.txt
 wc -l &lt; data.csv
 ls /nonexistent 2&gt;&amp;1 | wc -c">
-<div class="tbar"><span class="tdots"></span><span class="ttitle">Pipes and redirections</span><span class="tsize">100 × 17</span></div>
+<div class="tbar"><span class="ttitle">Pipes and redirections</span><span class="tsize">100 × 17</span></div>
 <pre class="tbody" tabindex="0" aria-label="Terminal: Pipes and redirections"><span class="r"><span class="f4">~/demo</span> (main*)</span>
 <span class="r t"><span class="p">❯ </span><span class="y"><span class="f2">sort</span> <span class="f6">-t,</span> <span class="f6">-k3</span> <span class="f6">-nr</span> <span class="ul">data.csv</span> <span class="f5">|</span> <span class="f2">head</span> <span class="f6">-n</span> 2 <span class="f5">&gt;</span> top.txt <span class="f5">&amp;&amp;</span> <span class="f2">cat</span> top.txt</span></span>
 <span class="r">1,ada,91</span>
@@ -114,7 +114,7 @@ ls /nonexistent 2&gt;&amp;1 | wc -c">
 echo $((6 * 7)) $(echo nested) ~
 echo src/*.sh docs/*.md
 set -- a b c; echo $# &quot;$@&quot;">
-<div class="tbar"><span class="tdots"></span><span class="ttitle">Expansions</span><span class="tsize">100 × 22</span></div>
+<div class="tbar"><span class="ttitle">Expansions</span><span class="tsize">100 × 22</span></div>
 <pre class="tbody" tabindex="0" aria-label="Terminal: Expansions"><span class="r"><span class="f4">~/demo</span> (main*)                                                                               <span class="f2">✓ &lt;1 ms</span></span>
 <span class="r t"><span class="p">❯ </span><span class="y"><span class="f2">echo</span> <span class="f3">&quot;</span><span class="f6">${name:-none}</span><span class="f3"> </span><span class="f6">${missing:-fallback}</span><span class="f3"> </span><span class="f6">${#name}</span><span class="f3"> </span><span class="f6">${name%sh}</span><span class="f3">&quot;</span></span></span>
 <span class="r">omsh fallback 4 om</span>
@@ -145,7 +145,7 @@ set -- a b c; echo $# &quot;$@&quot;">
 <figure class="term" data-cols="100" data-rows="20" data-cmds="name=omsh
 cat &lt;&lt;EOF
 tr a-z A-Z &lt;&lt;&lt; &quot;shout&quot;">
-<div class="tbar"><span class="tdots"></span><span class="ttitle">Here-documents</span><span class="tsize">100 × 20</span></div>
+<div class="tbar"><span class="ttitle">Here-documents</span><span class="tsize">100 × 20</span></div>
 <pre class="tbody" tabindex="0" aria-label="Terminal: Here-documents"><span class="r"><span class="f4">~/demo</span> (main*)</span>
 <span class="r t"><span class="p">❯ </span><span class="y">name=omsh</span></span>
 <span class="r"></span>
@@ -175,7 +175,7 @@ greet() {
 greet ada
 if [ -f notes.txt ]; then echo present; else echo missing; fi
 case &quot;$PWD&quot; in */demo) echo in the demo folder;; *) echo elsewhere;; esac">
-<div class="tbar"><span class="tdots"></span><span class="ttitle">Loops, functions and case</span><span class="tsize">100 × 31</span></div>
+<div class="tbar"><span class="ttitle">Loops, functions and case</span><span class="tsize">100 × 31</span></div>
 <pre class="tbody" tabindex="0" aria-label="Terminal: Loops, functions and case"><span class="r"><span class="f4">~/demo</span> (main*)</span>
 <span class="r t"><span class="p">❯ </span><span class="y">for f in src/*.sh<span class="f5">;</span> do</span></span>
 <span class="r">&gt;   <span class="f2">echo</span> <span class="f3">&quot;found </span><span class="f6">$f</span><span class="f3">&quot;</span></span>
@@ -212,7 +212,7 @@ case &quot;$PWD&quot; in */demo) echo in the demo folder;; *) echo elsewhere;; e
 <h2 id="what-is-not-supported">What is not supported<a class="anchor" href="#what-is-not-supported" aria-label="Link to this section">#</a></h2>
 <p>Arrays, <code>[[ ]]</code>, process substitution <code>&lt;( )</code>, brace expansion <code>{a,b}</code>, <code>select</code>, coprocesses, <code>shopt</code>, and bash-only parameter forms such as <code>${var//a/b}</code>. When you type one, the shell points at the place in the line, says what it is, gives a hint, and runs nothing. The exit status is 2.</p>
 <figure class="term" data-cols="100" data-rows="15" data-cmds="x=(1 2)">
-<div class="tbar"><span class="tdots"></span><span class="ttitle">Unsupported syntax</span><span class="tsize">100 × 15</span></div>
+<div class="tbar"><span class="ttitle">Unsupported syntax</span><span class="tsize">100 × 15</span></div>
 <pre class="tbody" tabindex="0" aria-label="Terminal: Unsupported syntax"><span class="r"><span class="f4">~/demo</span> (main*)</span>
 <span class="r t"><span class="p">❯ </span><span class="y">x=<span class="f5">(</span><span class="f1">1</span> 2<span class="f5">)</span></span></span>
 <span class="r"><span class="f1">omsh::syntax::unsupported</span></span>
@@ -231,7 +231,7 @@ case &quot;$PWD&quot; in */demo) echo in the demo folder;; *) echo elsewhere;; e
 </figure>
 <figure class="term" data-cols="100" data-rows="27" data-cmds="echo {a,b}
 [[ -f notes.txt ]] &amp;&amp; echo yes">
-<div class="tbar"><span class="tdots"></span><span class="ttitle">Unsupported syntax</span><span class="tsize">100 × 27</span></div>
+<div class="tbar"><span class="ttitle">Unsupported syntax</span><span class="tsize">100 × 27</span></div>
 <pre class="tbody" tabindex="0" aria-label="Terminal: Unsupported syntax"><span class="r t"><span class="p">❯ </span><span class="y"><span class="f2">echo</span> {a,b}</span></span>
 <span class="r"><span class="f1">omsh::syntax::unsupported</span></span>
 <span class="r"></span>
@@ -270,7 +270,7 @@ case &quot;$PWD&quot; in */demo) echo in the demo folder;; *) echo elsewhere;; e
 ls /nonexistent
 false
 echo &quot;status was $?&quot;">
-<div class="tbar"><span class="tdots"></span><span class="ttitle">Errors and exit status</span><span class="tsize">100 × 27</span></div>
+<div class="tbar"><span class="ttitle">Errors and exit status</span><span class="tsize">100 × 27</span></div>
 <pre class="tbody" tabindex="0" aria-label="Terminal: Errors and exit status"><span class="r"><span class="f4">~/demo</span> (main*)</span>
 <span class="r t"><span class="p">❯ </span><span class="y"><span class="f1">gti</span> status</span></span>
 <span class="r">oh-my-shell: gti: not found</span>
@@ -319,7 +319,7 @@ echo &quot;status was $?&quot;">
 </div>
 <footer class="foot">
 <div class="prefs" id="prefs"></div>
-<p class="promise">No tracking, no cookies, nothing loaded from another host. If you change them, the theme, the animations and the replay speed are remembered in this browser only (<code>localStorage</code>, the keys <code>omsh-theme</code>, <code>omsh-motion</code> and <code>omsh-speed</code>); nothing is sent anywhere. Without JavaScript every page and every terminal is shown in full.</p>
+<p class="promise" id="privacy">No tracking, no cookies, nothing loaded from another host. If you change them, the theme, the animations and the replay speed are remembered in this browser only (<code>localStorage</code>, the keys <code>omsh-theme</code>, <code>omsh-motion</code> and <code>omsh-speed</code>); nothing is sent anywhere. Without JavaScript every page and every terminal is shown in full.</p>
 <p class="promise">Typefaces: Omsh Serif (a subset of Source Serif 4 by Adobe, renamed as its license asks) and JetBrains Mono, served from this site under the SIL Open Font License (<a href="fonts/LICENSE-Omsh-Serif.txt">Omsh Serif</a>, <a href="fonts/LICENSE-JetBrains-Mono.txt">JetBrains Mono</a>). Oh My Shell is MIT-licensed; <a class="ext" href="https://github.com/imshaid/oh-my-shell">the source is on GitHub</a>.</p>
 </footer>
 <script src="assets/site.js" defer></script>

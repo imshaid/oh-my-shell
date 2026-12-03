@@ -28,7 +28,7 @@ const PRELOAD: [&str; 2] = [
 /// cannot drift apart.
 fn promise(facts: &Facts) -> String {
     format!(
-        "<p class=\"promise\">No tracking, no cookies, nothing loaded from another host. \
+        "<p class=\"promise\" id=\"privacy\">No tracking, no cookies, nothing loaded from another host. \
 If you change them, the theme, the animations and the replay speed are remembered in this \
 browser only (<code>localStorage</code>, the keys <code>omsh-theme</code>, <code>omsh-motion</code> \
 and <code>omsh-speed</code>); nothing is sent anywhere. Without JavaScript every page and every \
@@ -39,6 +39,39 @@ JetBrains Mono, served from this site under the SIL Open Font License \
 <a href=\"fonts/LICENSE-JetBrains-Mono.txt\">JetBrains Mono</a>). \
 Oh My Shell is MIT-licensed; <a class=\"ext\" href=\"{repo}\">the source is on GitHub</a>.</p>\n",
         repo = facts.repo
+    )
+}
+
+/// Icons are drawn with `path` only (the build allows no other drawing element) and are shared by
+/// every header, so the docs pages and the cover cannot drift apart.
+const ICON_ATTRS: &str = "width=\"16\" height=\"16\" viewBox=\"0 0 16 16\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" aria-hidden=\"true\"";
+
+/// The three states of the theme button: follow the system, light, dark. `site.js` shows one of
+/// them (`data-state` on the button) and writes the accessible name; the page is hidden-safe
+/// without it because the whole button stays `hidden` until the script runs.
+#[must_use]
+pub fn theme_icons() -> String {
+    format!(
+        "<svg class=\"ti ti-auto\" {ICON_ATTRS}><path d=\"M2.5 3h11a1 1 0 0 1 1 1v6.5a1 1 0 0 1-1 1h-11a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1zM5.5 14h5M8 11.5V14\"/></svg>\
+<svg class=\"ti ti-light\" {ICON_ATTRS}><path d=\"M8 5a3 3 0 1 0 0 6 3 3 0 0 0 0-6zM8 1v1.5M8 13.5V15M1 8h1.5M13.5 8H15M3.1 3.1l1 1M11.9 11.9l1 1M3.1 12.9l1-1M11.9 4.1l1-1\"/></svg>\
+<svg class=\"ti ti-dark\" {ICON_ATTRS}><path d=\"M13.5 9.6A5.6 5.6 0 0 1 6.4 2.5a5.6 5.6 0 1 0 7.1 7.1z\"/></svg>"
+    )
+}
+
+#[must_use]
+pub fn search_icon() -> String {
+    format!(
+        "<svg class=\"si\" {ICON_ATTRS}><path d=\"M7 2.5a4.5 4.5 0 1 0 0 9 4.5 4.5 0 0 0 0-9zM10.4 10.4 14 14\"/></svg>"
+    )
+}
+
+/// The header buttons that are the same on every page.
+fn header_tools() -> String {
+    format!(
+        "<button type=\"button\" class=\"field\" id=\"search-open\" aria-label=\"Search the documentation\" hidden>{}<span>Search</span><kbd>/</kbd></button>\n\
+<button type=\"button\" class=\"btn icon\" id=\"theme-toggle\" aria-label=\"Change the theme\" hidden>{}</button>\n",
+        search_icon(),
+        theme_icons()
     )
 }
 
@@ -68,18 +101,18 @@ fn head(title: &str, description: &str, class: &str) -> String {
 fn top_bar(facts: &Facts, current: &str) -> String {
     format!(
         "<header class=\"top\">\n\
-<button type=\"button\" class=\"btn icon\" id=\"nav-toggle\" aria-controls=\"sidebar\" aria-expanded=\"false\" aria-label=\"Open the menu\" hidden>\u{2630}</button>\n\
+<button type=\"button\" class=\"btn icon\" id=\"nav-toggle\" aria-controls=\"sidebar\" aria-expanded=\"false\" aria-label=\"Open the menu\" hidden><svg {ICON_ATTRS}><path d=\"M2 4h12M2 8h12M2 12h12\"/></svg></button>\n\
 <a class=\"brand\" href=\"index.html\"><span class=\"mark\">\u{276f}</span><span class=\"name\">Oh My Shell</span><span class=\"ver\">{version}</span></a>\n\
 <div class=\"top-actions\">\n\
-<button type=\"button\" class=\"btn\" id=\"search-open\" aria-label=\"Search the documentation\" hidden>Search <kbd>/</kbd></button>\n\
-<button type=\"button\" class=\"btn\" id=\"theme-toggle\" aria-label=\"Change the theme\" hidden>Theme</button>\n\
-<a class=\"btn\" href=\"{repo}/releases\">Releases</a>\n\
-<a class=\"btn\" href=\"{repo}\">GitHub</a>\n\
+<a class=\"navlink\" href=\"{repo}/releases\">Releases</a>\n\
+<a class=\"navlink\" href=\"{repo}\">GitHub</a>\n\
+{tools}\
 </div>\n\
 </header>\n\
 <div class=\"progress\" id=\"progress\"></div>\n{current}",
         version = escape(&facts.version),
         repo = facts.repo,
+        tools = header_tools(),
         current = if current.is_empty() {
             String::new()
         } else {
@@ -102,13 +135,15 @@ fn side(pages: &[&Page], current: &str) -> String {
             escape(group)
         ));
         for page in members {
-            let here = if page.slug == current {
-                " aria-current=\"page\""
+            // The marker is a real element so the browser can slide it from the old page's
+            // position to the new one when it supports cross-document view transitions.
+            let (here, mark) = if page.slug == current {
+                (" aria-current=\"page\"", "<span class=\"mk\"></span>")
             } else {
-                ""
+                ("", "")
             };
             out.push_str(&format!(
-                "<li><a href=\"{}.html\"{here}>{}</a></li>\n",
+                "<li><a href=\"{}.html\"{here}>{mark}{}</a></li>\n",
                 page.slug,
                 escape(&page.title)
             ));
@@ -227,11 +262,15 @@ pub fn cover(facts: &Facts, source: &str, start: &str) -> String {
         .replace("{{version}}", &escape(&facts.version))
         .replace("{{repo}}", &facts.repo)
         .replace("{{install}}", &escape(&facts.install))
+        .replace("{{search_icon}}", &search_icon())
+        .replace("{{theme_icons}}", &theme_icons())
         .replace("{{start}}", start);
     out.push_str(&body);
+    // The cover says the promise in one line and links to the full note, which every page keeps.
     out.push_str(&format!(
-        "<footer class=\"foot cover-foot\">\n{}</footer>\n<script src=\"assets/site.js\" defer></script>\n</body>\n</html>\n",
-        promise(facts)
+        "<footer class=\"foot cover-foot\">\n<p class=\"promise\">No tracking, no cookies, nothing loaded from another host. \
+<a href=\"{start}#privacy\">Privacy</a> \u{b7} MIT-licensed \u{b7} <a class=\"ext\" href=\"{repo}\">Source on GitHub</a></p>\n</footer>\n<script src=\"assets/site.js\" defer></script>\n</body>\n</html>\n",
+        repo = facts.repo
     ));
     out
 }
@@ -287,6 +326,6 @@ mod tests {
         assert!(!first.contains("rel=\"prev\""));
         let last = doc_page(&facts(), &ordered, 2);
         assert!(!last.contains("rel=\"next\""));
-        assert!(middle.contains("aria-current=\"page\">b</a>"));
+        assert!(middle.contains("aria-current=\"page\"><span class=\"mk\"></span>b</a>"));
     }
 }

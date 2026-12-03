@@ -442,12 +442,24 @@ fn the_scripts_make_no_requests_and_store_only_three_preferences() {
     assert!(problems.is_empty(), "{}", problems.join("\n"));
 }
 
+/// The docs pages keep the full privacy note (with its `#privacy` anchor). The cover says the
+/// promise in one line and links to that note, so it never repeats the technical detail.
 #[test]
 fn the_promise_is_on_every_page() {
     for name in page_names() {
-        let text = html::text_of(&nodes_of(&name));
+        let nodes = nodes_of(&name);
+        let text = html::text_of(&nodes);
+        let line = "No tracking, no cookies, nothing loaded from another host.";
+        assert!(text.contains(line), "{name} does not say: {line}");
+        if name == "index.html" {
+            let raw = read(&docs().join(&name));
+            assert!(
+                raw.contains("quick-start.html#privacy\">Privacy</a>"),
+                "the cover does not link to the full privacy note"
+            );
+            continue;
+        }
         for needle in [
-            "No tracking, no cookies, nothing loaded from another host.",
             "omsh-theme",
             "omsh-motion",
             "omsh-speed",
@@ -455,6 +467,10 @@ fn the_promise_is_on_every_page() {
         ] {
             assert!(text.contains(needle), "{name} does not say: {needle}");
         }
+        assert!(
+            read(&docs().join(&name)).contains("<p class=\"promise\" id=\"privacy\">"),
+            "{name} has no #privacy note"
+        );
     }
 }
 
@@ -1076,15 +1092,15 @@ fn nothing_has_a_fixed_width_wider_than_a_phone() {
     assert_eq!(fixed_sizes_over(360, ".g{width:760px}").len(), 1);
 }
 
-/// The copy button of a code block sits inside the `<pre>`, so reading the text at click time
-/// copied the button's own label too (`... | shCopy`).
+/// The copy button of a code block used to sit inside the `<pre>`, so reading the text at click
+/// time copied the button's own label too (`... | shCopy`). The button now lives beside the block
+/// in a box of its own; the text is still read once, before the handler exists.
 #[test]
 fn a_code_blocks_copy_text_is_read_before_its_button_is_added() {
     let site_js = without_comments(&scripts().remove(0).1);
     let block = &site_js[site_js.find("$$('pre.code')").expect("no code-block copy")..];
-    let added = "pre.appendChild(button)";
+    let added = "box.appendChild(button)";
     let block = &block[..block.find(added).expect("no button") + added.len()];
-    // Up to the line that adds the button: the one read of the text, and none in the handler.
     let read_at = block
         .find("pre.textContent")
         .expect("the text is not read first");
@@ -1096,6 +1112,10 @@ fn a_code_blocks_copy_text_is_read_before_its_button_is_added() {
         "the text is read inside the handler:\n{block}"
     );
     assert_eq!(block.matches("pre.textContent").count(), 1, "{block}");
+    assert!(
+        !block.contains("pre.appendChild"),
+        "the button is back inside the block:\n{block}"
+    );
 }
 
 /// On a 390 px phone a table of three or more columns squeezed its text into one or two letters
@@ -1115,5 +1135,110 @@ fn a_phone_gets_tables_it_can_read() {
         "table:has(th:nth-child(3))code{word-break:normal}",
     ] {
         assert!(narrow.contains(needed), "the phone layout has no {needed}");
+    }
+}
+
+// -- regressions of the look redesign (what read as generated, and how it is kept fixed) ------------
+
+/// The side navigation is a panel at the left edge, from the header to the bottom of the window,
+/// with its own scroll. It once sat inside a centred box with empty space to its left.
+#[test]
+fn the_side_navigation_is_a_fixed_full_height_panel_at_the_left_edge() {
+    let css = compact_css();
+    let rule = &css[css
+        .find(".side{position:fixed")
+        .expect("the side is not fixed")..];
+    let rule = &rule[..rule.find('}').unwrap()];
+    for needed in ["left:0", "top:var(--top-h)", "bottom:0", "overflow:auto"] {
+        assert!(rule.contains(needed), ".side lacks {needed}: {rule}");
+    }
+}
+
+/// A Linux shell site draws no macOS window buttons, and a long command is never broken in the
+/// middle of its URL: it stays on one line and scrolls when the window is narrower than it.
+#[test]
+fn terminals_have_no_traffic_lights_and_code_is_not_broken_mid_word() {
+    let css = compact_css();
+    assert!(
+        !css.contains("tdots"),
+        "the window dots are back in the CSS"
+    );
+    assert!(!css.contains("overflow-wrap:anywhere"));
+    let pre = &css[css.find("pre.code{").unwrap()..];
+    assert!(pre[..pre.find('}').unwrap()].contains("white-space:pre;"));
+    for name in page_names() {
+        assert!(
+            !read(&docs().join(&name)).contains("tdots"),
+            "{name} still has window dots"
+        );
+    }
+}
+
+/// The theme control is one fixed-size button with three distinct icons (system, light, dark),
+/// on the cover and on every page; `site.js` shows one and writes its accessible name. Its
+/// size never depends on a label.
+#[test]
+fn the_theme_button_has_three_icons_and_a_fixed_size() {
+    for name in page_names() {
+        let raw = read(&docs().join(&name));
+        let button = &raw[raw
+            .find("id=\"theme-toggle\"")
+            .unwrap_or_else(|| panic!("{name}: no theme button"))..];
+        let button = &button[..button.find("</button>").unwrap()];
+        for icon in ["ti ti-auto", "ti ti-light", "ti ti-dark"] {
+            assert!(
+                button.contains(icon),
+                "{name}: the theme button lacks {icon}"
+            );
+        }
+        assert!(button.contains("aria-label="), "{name}: no accessible name");
+    }
+    let css = compact_css();
+    assert!(css.contains(".btn.icon{justify-content:center;width:32px;height:32px"));
+    let js = without_comments(&scripts().remove(0).1);
+    for label in ["Theme: system.", "Theme: light.", "Theme: dark."] {
+        assert!(js.contains(label), "site.js lost the label {label}");
+    }
+    assert!(js.contains("setAttribute('aria-label', THEME_LABELS[theme()])"));
+}
+
+/// Nothing on the site moves when the pointer is over it, and every transition uses the two
+/// durations and the one curve of the style sheet.
+#[test]
+fn hovering_moves_nothing_and_motion_uses_the_shared_tokens() {
+    let css = compact_css();
+    let mut rest = css.as_str();
+    while let Some(at) = rest.find(":hover{") {
+        let tail = &rest[at..];
+        let rule = &tail[..tail.find('}').unwrap()];
+        assert!(
+            !rule.contains("transform") && !rule.contains("translate"),
+            "a hover rule moves its element: {rule}"
+        );
+        rest = &tail[1..];
+    }
+    let mut rest = css.as_str();
+    while let Some(at) = rest.find("transition:") {
+        let tail = &rest[at..];
+        let decl = &tail[..tail.find([';', '}']).unwrap()];
+        assert!(
+            decl.contains("var(--t-fast)") || decl.contains("var(--t-med)"),
+            "a transition with its own duration: {decl}"
+        );
+        assert!(
+            decl.contains("var(--ease)"),
+            "a transition without the shared curve: {decl}"
+        );
+        rest = &tail[1..];
+    }
+}
+
+/// The marker of the current page is a real element, so the browser can slide it between pages.
+#[test]
+fn the_current_page_has_one_marker_in_the_side_navigation() {
+    for name in page_names().into_iter().filter(|n| n != "index.html") {
+        let raw = read(&docs().join(&name));
+        assert_eq!(raw.matches("class=\"mk\"").count(), 1, "{name}");
+        assert_eq!(raw.matches("aria-current=\"page\"").count(), 1, "{name}");
     }
 }

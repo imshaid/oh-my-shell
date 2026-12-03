@@ -15,13 +15,13 @@
 <body class="doc">
 <a class="skip" href="#main">Skip to the content</a>
 <header class="top">
-<button type="button" class="btn icon" id="nav-toggle" aria-controls="sidebar" aria-expanded="false" aria-label="Open the menu" hidden>☰</button>
+<button type="button" class="btn icon" id="nav-toggle" aria-controls="sidebar" aria-expanded="false" aria-label="Open the menu" hidden><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M2 4h12M2 8h12M2 12h12"/></svg></button>
 <a class="brand" href="index.html"><span class="mark">❯</span><span class="name">Oh My Shell</span><span class="ver">1.1.2</span></a>
 <div class="top-actions">
-<button type="button" class="btn" id="search-open" aria-label="Search the documentation" hidden>Search <kbd>/</kbd></button>
-<button type="button" class="btn" id="theme-toggle" aria-label="Change the theme" hidden>Theme</button>
-<a class="btn" href="https://github.com/imshaid/oh-my-shell/releases">Releases</a>
-<a class="btn" href="https://github.com/imshaid/oh-my-shell">GitHub</a>
+<a class="navlink" href="https://github.com/imshaid/oh-my-shell/releases">Releases</a>
+<a class="navlink" href="https://github.com/imshaid/oh-my-shell">GitHub</a>
+<button type="button" class="field" id="search-open" aria-label="Search the documentation" hidden><svg class="si" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M7 2.5a4.5 4.5 0 1 0 0 9 4.5 4.5 0 0 0 0-9zM10.4 10.4 14 14"/></svg><span>Search</span><kbd>/</kbd></button>
+<button type="button" class="btn icon" id="theme-toggle" aria-label="Change the theme" hidden><svg class="ti ti-auto" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M2.5 3h11a1 1 0 0 1 1 1v6.5a1 1 0 0 1-1 1h-11a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1zM5.5 14h5M8 11.5V14"/></svg><svg class="ti ti-light" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M8 5a3 3 0 1 0 0 6 3 3 0 0 0 0-6zM8 1v1.5M8 13.5V15M1 8h1.5M13.5 8H15M3.1 3.1l1 1M11.9 11.9l1 1M3.1 12.9l1-1M11.9 4.1l1-1"/></svg><svg class="ti ti-dark" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M13.5 9.6A5.6 5.6 0 0 1 6.4 2.5a5.6 5.6 0 1 0 7.1 7.1z"/></svg></button>
 </div>
 </header>
 <div class="progress" id="progress"></div>
@@ -50,7 +50,7 @@
 <div class="side-group"><p class="side-title">AI</p><ul>
 <li><a href="overview.html">AI overview</a></li>
 <li><a href="what-is-sent.html">What is sent</a></li>
-<li><a href="setup.html" aria-current="page">Set up a provider</a></li>
+<li><a href="setup.html" aria-current="page"><span class="mk"></span>Set up a provider</a></li>
 <li><a href="asking.html">Asking the AI</a></li>
 <li><a href="plans.html">Plans</a></li>
 <li><a href="turn-off.html">Turn AI off</a></li>
@@ -78,7 +78,7 @@
 
 <h2 id="the-provider-list">The provider list<a class="anchor" href="#the-provider-list" aria-label="Link to this section">#</a></h2>
 <figure class="term" data-cols="100" data-rows="13" data-cmds="omsh ai setup">
-<div class="tbar"><span class="tdots"></span><span class="ttitle">omsh ai setup</span><span class="tsize">100 × 13</span></div>
+<div class="tbar"><span class="ttitle">omsh ai setup</span><span class="tsize">100 × 13</span></div>
 <pre class="tbody" tabindex="0" aria-label="Terminal: omsh ai setup"><span class="r"><span class="f4">~/demo</span> (main*)</span>
 <span class="r t"><span class="p">❯ </span><span class="y"><span class="f2">omsh</span> ai setup</span></span>
 <span class="r">Set up the AI layer. Press Ctrl+C at any question to stop; nothing is saved then.</span>
@@ -96,7 +96,7 @@
 </figure>
 <p>Type to filter the list: the best match moves to the top.</p>
 <figure class="term" data-cols="100" data-rows="11" data-cmds="omsh ai setup">
-<div class="tbar"><span class="tdots"></span><span class="ttitle">omsh ai setup</span><span class="tsize">100 × 11</span></div>
+<div class="tbar"><span class="ttitle">omsh ai setup</span><span class="tsize">100 × 11</span></div>
 <pre class="tbody" tabindex="0" aria-label="Terminal: omsh ai setup"><span class="r"><span class="f4">~/demo</span> (main*)</span>
 <span class="r t"><span class="p">❯ </span><span class="y"><span class="f2">omsh</span> ai setup</span></span>
 <span class="r">Set up the AI layer. Press Ctrl+C at any question to stop; nothing is saved then.</span>
@@ -121,7 +121,7 @@
 <li><strong>Run <code>omsh ai setup</code>,</strong> choose <em>Ollama (local)</em>, and press Enter at the address question to keep the default. Setup asks Ollama which models it has and shows them as a list.</li>
 </ol>
 <figure class="term" data-cols="100" data-rows="12" data-cmds="omsh ai setup">
-<div class="tbar"><span class="tdots"></span><span class="ttitle">omsh ai setup: Ollama</span><span class="tsize">100 × 12</span></div>
+<div class="tbar"><span class="ttitle">omsh ai setup: Ollama</span><span class="tsize">100 × 12</span></div>
 <pre class="tbody" tabindex="0" aria-label="Terminal: omsh ai setup: Ollama"><span class="r"><span class="f4">~/demo</span> (main*)</span>
 <span class="r t"><span class="p">❯ </span><span class="y"><span class="f2">omsh</span> ai setup</span></span>
 <span class="r">Set up the AI layer. Press Ctrl+C at any question to stop; nothing is saved then.</span>
@@ -138,7 +138,7 @@
 </figure>
 <p>Choose a model. Setup sends one small request, saves the settings and says so.</p>
 <figure class="term" data-cols="100" data-rows="15" data-cmds="omsh ai setup">
-<div class="tbar"><span class="tdots"></span><span class="ttitle">omsh ai setup: Ollama</span><span class="tsize">100 × 15</span></div>
+<div class="tbar"><span class="ttitle">omsh ai setup: Ollama</span><span class="tsize">100 × 15</span></div>
 <pre class="tbody" tabindex="0" aria-label="Terminal: omsh ai setup: Ollama"><span class="r"><span class="f4">~/demo</span> (main*)</span>
 <span class="r t"><span class="p">❯ </span><span class="y"><span class="f2">omsh</span> ai setup</span></span>
 <span class="r">Set up the AI layer. Press Ctrl+C at any question to stop; nothing is saved then.</span>
@@ -158,7 +158,7 @@
 </figure>
 <p>If Ollama is not running, setup says it cannot reach it and how to start it, and then asks you to type the model name. It tries the check, and if that fails too it asks <em>Save the settings anyway?</em>, so you can set the shell up before the server is up.</p>
 <figure class="term" data-cols="100" data-rows="12" data-cmds="">
-<div class="tbar"><span class="tdots"></span><span class="ttitle">omsh ai setup: Ollama, not running</span><span class="tsize">100 × 12</span></div>
+<div class="tbar"><span class="ttitle">omsh ai setup: Ollama, not running</span><span class="tsize">100 × 12</span></div>
 <pre class="tbody" tabindex="0" aria-label="Terminal: omsh ai setup: Ollama, not running"><span class="r">Set up the AI layer. Press Ctrl+C at any question to stop; nothing is saved then.</span>
 <span class="r"></span>
 <span class="r">Ollama address [http://localhost:11434]:</span>
@@ -183,7 +183,7 @@
 <li><strong>Choose a model</strong> from the list that Anthropic returns for your key, or type a name.</li>
 </ol>
 <figure class="term" data-cols="100" data-rows="11" data-cmds="omsh ai setup">
-<div class="tbar"><span class="tdots"></span><span class="ttitle">omsh ai setup: anthropic</span><span class="tsize">100 × 11</span></div>
+<div class="tbar"><span class="ttitle">omsh ai setup: anthropic</span><span class="tsize">100 × 11</span></div>
 <pre class="tbody" tabindex="0" aria-label="Terminal: omsh ai setup: anthropic"><span class="r t"><span class="p">❯ </span><span class="y"><span class="f2">omsh</span> ai setup</span></span>
 <span class="r">Set up the AI layer. Press Ctrl+C at any question to stop; nothing is saved then.</span>
 <span class="r"></span>
@@ -206,7 +206,7 @@
 <li><strong>Paste the key</strong> at the hidden prompt, then choose a model.</li>
 </ol>
 <figure class="term" data-cols="100" data-rows="11" data-cmds="omsh ai setup">
-<div class="tbar"><span class="tdots"></span><span class="ttitle">omsh ai setup: openai</span><span class="tsize">100 × 11</span></div>
+<div class="tbar"><span class="ttitle">omsh ai setup: openai</span><span class="tsize">100 × 11</span></div>
 <pre class="tbody" tabindex="0" aria-label="Terminal: omsh ai setup: openai"><span class="r t"><span class="p">❯ </span><span class="y"><span class="f2">omsh</span> ai setup</span></span>
 <span class="r">Set up the AI layer. Press Ctrl+C at any question to stop; nothing is saved then.</span>
 <span class="r"></span>
@@ -229,7 +229,7 @@
 <li><strong>Choose a model.</strong> The list first hides models whose id names another kind of model (image, speech, video, embedding, live audio, research). The rule looks at the id only, so a model with an unusual name can still appear: pick a text model by its name. <kbd>Tab</kbd> switches between this list and every model the service lists.</li>
 </ol>
 <figure class="term" data-cols="100" data-rows="11" data-cmds="omsh ai setup">
-<div class="tbar"><span class="tdots"></span><span class="ttitle">omsh ai setup: gemini</span><span class="tsize">100 × 11</span></div>
+<div class="tbar"><span class="ttitle">omsh ai setup: gemini</span><span class="tsize">100 × 11</span></div>
 <pre class="tbody" tabindex="0" aria-label="Terminal: omsh ai setup: gemini"><span class="r t"><span class="p">❯ </span><span class="y"><span class="f2">omsh</span> ai setup</span></span>
 <span class="r">Set up the AI layer. Press Ctrl+C at any question to stop; nothing is saved then.</span>
 <span class="r"></span>
@@ -248,7 +248,7 @@
 <p>LM Studio, llama.cpp's server, vLLM and many others speak the OpenAI protocol. Start the server, then run <code>omsh ai setup</code>, choose <em>OpenAI-compatible server</em> and give its address, for example <code>http://localhost:8080/v1</code>. The key is optional here: press Enter at the key prompt for none.</p>
 <p>A key is sent only to an <code>https://</code> address or to this computer. If the address is plain <code>http://</code> on another machine, setup says that a key would not be sent and asks <em>Continue without a key?</em></p>
 <figure class="term" data-cols="100" data-rows="15" data-cmds="omsh ai setup">
-<div class="tbar"><span class="tdots"></span><span class="ttitle">omsh ai setup: OpenAI-compatible server</span><span class="tsize">100 × 15</span></div>
+<div class="tbar"><span class="ttitle">omsh ai setup: OpenAI-compatible server</span><span class="tsize">100 × 15</span></div>
 <pre class="tbody" tabindex="0" aria-label="Terminal: omsh ai setup: OpenAI-compatible server"><span class="r"><span class="f4">~/demo</span> (main*)</span>
 <span class="r t"><span class="p">❯ </span><span class="y"><span class="f2">omsh</span> ai setup</span></span>
 <span class="r">Set up the AI layer. Press Ctrl+C at any question to stop; nothing is saved then.</span>
@@ -288,7 +288,7 @@ model = "qwen2.5-coder:7b"</code></pre>
 </tbody></table></div>
 <figure class="term" data-cols="100" data-rows="17" data-cmds="omsh ai status
 omsh ai test">
-<div class="tbar"><span class="tdots"></span><span class="ttitle">omsh ai status and test</span><span class="tsize">100 × 17</span></div>
+<div class="tbar"><span class="ttitle">omsh ai status and test</span><span class="tsize">100 × 17</span></div>
 <pre class="tbody" tabindex="0" aria-label="Terminal: omsh ai status and test"><span class="r"><span class="f4">~/demo</span> (main*)</span>
 <span class="r t"><span class="p">❯ </span><span class="y"><span class="f2">omsh</span> ai status</span></span>
 <span class="r">AI: ready</span>
@@ -311,7 +311,7 @@ omsh ai test">
 <figure class="term" data-cols="100" data-rows="22" data-cmds="omsh ai status
 omsh ai test
 omsh ai details">
-<div class="tbar"><span class="tdots"></span><span class="ttitle">omsh ai status</span><span class="tsize">100 × 22</span></div>
+<div class="tbar"><span class="ttitle">omsh ai status</span><span class="tsize">100 × 22</span></div>
 <pre class="tbody" tabindex="0" aria-label="Terminal: omsh ai status"><span class="r"><span class="f4">~/demo</span> (main*)</span>
 <span class="r t"><span class="p">❯ </span><span class="y"><span class="f2">omsh</span> ai status</span></span>
 <span class="r">AI: ready</span>
@@ -357,7 +357,7 @@ omsh ai details">
 </div>
 <footer class="foot">
 <div class="prefs" id="prefs"></div>
-<p class="promise">No tracking, no cookies, nothing loaded from another host. If you change them, the theme, the animations and the replay speed are remembered in this browser only (<code>localStorage</code>, the keys <code>omsh-theme</code>, <code>omsh-motion</code> and <code>omsh-speed</code>); nothing is sent anywhere. Without JavaScript every page and every terminal is shown in full.</p>
+<p class="promise" id="privacy">No tracking, no cookies, nothing loaded from another host. If you change them, the theme, the animations and the replay speed are remembered in this browser only (<code>localStorage</code>, the keys <code>omsh-theme</code>, <code>omsh-motion</code> and <code>omsh-speed</code>); nothing is sent anywhere. Without JavaScript every page and every terminal is shown in full.</p>
 <p class="promise">Typefaces: Omsh Serif (a subset of Source Serif 4 by Adobe, renamed as its license asks) and JetBrains Mono, served from this site under the SIL Open Font License (<a href="fonts/LICENSE-Omsh-Serif.txt">Omsh Serif</a>, <a href="fonts/LICENSE-JetBrains-Mono.txt">JetBrains Mono</a>). Oh My Shell is MIT-licensed; <a class="ext" href="https://github.com/imshaid/oh-my-shell">the source is on GitHub</a>.</p>
 </footer>
 <script src="assets/site.js" defer></script>

@@ -15,13 +15,13 @@
 <body class="doc">
 <a class="skip" href="#main">Skip to the content</a>
 <header class="top">
-<button type="button" class="btn icon" id="nav-toggle" aria-controls="sidebar" aria-expanded="false" aria-label="Open the menu" hidden>☰</button>
+<button type="button" class="btn icon" id="nav-toggle" aria-controls="sidebar" aria-expanded="false" aria-label="Open the menu" hidden><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M2 4h12M2 8h12M2 12h12"/></svg></button>
 <a class="brand" href="index.html"><span class="mark">❯</span><span class="name">Oh My Shell</span><span class="ver">1.1.2</span></a>
 <div class="top-actions">
-<button type="button" class="btn" id="search-open" aria-label="Search the documentation" hidden>Search <kbd>/</kbd></button>
-<button type="button" class="btn" id="theme-toggle" aria-label="Change the theme" hidden>Theme</button>
-<a class="btn" href="https://github.com/imshaid/oh-my-shell/releases">Releases</a>
-<a class="btn" href="https://github.com/imshaid/oh-my-shell">GitHub</a>
+<a class="navlink" href="https://github.com/imshaid/oh-my-shell/releases">Releases</a>
+<a class="navlink" href="https://github.com/imshaid/oh-my-shell">GitHub</a>
+<button type="button" class="field" id="search-open" aria-label="Search the documentation" hidden><svg class="si" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M7 2.5a4.5 4.5 0 1 0 0 9 4.5 4.5 0 0 0 0-9zM10.4 10.4 14 14"/></svg><span>Search</span><kbd>/</kbd></button>
+<button type="button" class="btn icon" id="theme-toggle" aria-label="Change the theme" hidden><svg class="ti ti-auto" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M2.5 3h11a1 1 0 0 1 1 1v6.5a1 1 0 0 1-1 1h-11a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1zM5.5 14h5M8 11.5V14"/></svg><svg class="ti ti-light" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M8 5a3 3 0 1 0 0 6 3 3 0 0 0 0-6zM8 1v1.5M8 13.5V15M1 8h1.5M13.5 8H15M3.1 3.1l1 1M11.9 11.9l1 1M3.1 12.9l1-1M11.9 4.1l1-1"/></svg><svg class="ti ti-dark" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M13.5 9.6A5.6 5.6 0 0 1 6.4 2.5a5.6 5.6 0 1 0 7.1 7.1z"/></svg></button>
 </div>
 </header>
 <div class="progress" id="progress"></div>
@@ -44,7 +44,7 @@
 <div class="side-group"><p class="side-title">Safety</p><ul>
 <li><a href="risk-levels.html">Risk levels and the &quot;Run it?&quot; panel</a></li>
 <li><a href="blast-radius.html">Blast radius</a></li>
-<li><a href="trash-and-undo.html" aria-current="page">Trash and undo</a></li>
+<li><a href="trash-and-undo.html" aria-current="page"><span class="mk"></span>Trash and undo</a></li>
 <li><a href="secrets-and-privacy.html">Secrets and privacy</a></li>
 </ul></div>
 <div class="side-group"><p class="side-title">AI</p><ul>
@@ -79,7 +79,7 @@
 <p>The <a href="risk-levels.html">"Run it?" panel</a> offers <em>Move to trash</em> for a dangerous <code>rm</code> (<code>rm -rf build</code>, <code>rm *</code>), when every <code>rm</code> in the line can go to the trash. Choose it (<kbd>t</kbd>) and the <code>rm</code> moves the files instead of deleting them.</p>
 <figure class="term" data-cols="100" data-rows="12" data-cmds="rm -rf build
 ls build">
-<div class="tbar"><span class="tdots"></span><span class="ttitle">Trash and undo</span><span class="tsize">100 × 12</span></div>
+<div class="tbar"><span class="ttitle">Trash and undo</span><span class="tsize">100 × 12</span></div>
 <pre class="tbody" tabindex="0" aria-label="Terminal: Trash and undo"><span class="r"><span class="f4">~/demo</span> (main*)</span>
 <span class="r t"><span class="p">❯ </span><span class="y"><span class="f2">rm</span> <span class="f6">-rf</span> <span class="ul">build</span></span></span>
 <span class="r">oh-my-shell: moved 1 item to the trash; &quot;undo&quot; brings it back (#1)</span>
@@ -100,7 +100,7 @@ ls build">
 <h2 id="undo">Undo<a class="anchor" href="#undo" aria-label="Link to this section">#</a></h2>
 <p><code>undo</code> works in the interactive shell. At a terminal, with no number, it opens a picker of the actions that can still be undone, newest first. Each row is the line you typed, the number of items and how long ago. A preview under the list says where the line ran and what undoing it would do.</p>
 <figure class="term" data-cols="100" data-rows="9" data-cmds="undo">
-<div class="tbar"><span class="tdots"></span><span class="ttitle">Trash and undo</span><span class="tsize">100 × 9</span></div>
+<div class="tbar"><span class="ttitle">Trash and undo</span><span class="tsize">100 × 9</span></div>
 <pre class="tbody" tabindex="0" aria-label="Terminal: Trash and undo"><span class="r"><span class="f4">~/demo</span> (main*)                                                                                   <span class="f1">✘ 2</span></span>
 <span class="r t"><span class="p">❯ </span><span class="y"><span class="f2">undo</span></span></span>
 <span class="r"><span class="f4">╭─</span> Undo <span class="f4">───────────────────────────────────────────────────────────────────────────────────────────</span></span>
@@ -114,7 +114,7 @@ ls build">
 </figure>
 <p><strong>Enter does not restore anything.</strong> It opens a question with <em>Restore</em> and <em>Cancel</em>, and Cancel is chosen first, so restoring takes <kbd>y</kbd> (or <kbd>←</kbd> and Enter). <kbd>Esc</kbd> and <kbd>n</kbd> leave without undoing anything.</p>
 <figure class="term" data-cols="100" data-rows="8" data-cmds="undo">
-<div class="tbar"><span class="tdots"></span><span class="ttitle">Trash and undo</span><span class="tsize">100 × 8</span></div>
+<div class="tbar"><span class="ttitle">Trash and undo</span><span class="tsize">100 × 8</span></div>
 <pre class="tbody" tabindex="0" aria-label="Terminal: Trash and undo"><span class="r"><span class="f4">~/demo</span> (main*)                                                                                   <span class="f1">✘ 2</span></span>
 <span class="r t"><span class="p">❯ </span><span class="y"><span class="f2">undo</span></span></span>
 <span class="r"><span class="f3">╭─</span> Undo this? <span class="f3">─────────────────────────────────────────────────────────────────────────────────────</span></span>
@@ -127,7 +127,7 @@ ls build">
 </figure>
 <figure class="term" data-cols="100" data-rows="14" data-cmds="undo
 ls build | head -n 3">
-<div class="tbar"><span class="tdots"></span><span class="ttitle">Trash and undo</span><span class="tsize">100 × 14</span></div>
+<div class="tbar"><span class="ttitle">Trash and undo</span><span class="tsize">100 × 14</span></div>
 <pre class="tbody" tabindex="0" aria-label="Terminal: Trash and undo"><span class="r"><span class="f4">~/demo</span> (main*)                                                                                   <span class="f1">✘ 2</span></span>
 <span class="r t"><span class="p">❯ </span><span class="y"><span class="f2">undo</span></span></span>
 <span class="r">restored /home/user/demo/build</span>
@@ -175,7 +175,7 @@ ls build | head -n 3">
 </div>
 <footer class="foot">
 <div class="prefs" id="prefs"></div>
-<p class="promise">No tracking, no cookies, nothing loaded from another host. If you change them, the theme, the animations and the replay speed are remembered in this browser only (<code>localStorage</code>, the keys <code>omsh-theme</code>, <code>omsh-motion</code> and <code>omsh-speed</code>); nothing is sent anywhere. Without JavaScript every page and every terminal is shown in full.</p>
+<p class="promise" id="privacy">No tracking, no cookies, nothing loaded from another host. If you change them, the theme, the animations and the replay speed are remembered in this browser only (<code>localStorage</code>, the keys <code>omsh-theme</code>, <code>omsh-motion</code> and <code>omsh-speed</code>); nothing is sent anywhere. Without JavaScript every page and every terminal is shown in full.</p>
 <p class="promise">Typefaces: Omsh Serif (a subset of Source Serif 4 by Adobe, renamed as its license asks) and JetBrains Mono, served from this site under the SIL Open Font License (<a href="fonts/LICENSE-Omsh-Serif.txt">Omsh Serif</a>, <a href="fonts/LICENSE-JetBrains-Mono.txt">JetBrains Mono</a>). Oh My Shell is MIT-licensed; <a class="ext" href="https://github.com/imshaid/oh-my-shell">the source is on GitHub</a>.</p>
 </footer>
 <script src="assets/site.js" defer></script>

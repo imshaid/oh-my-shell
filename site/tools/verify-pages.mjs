@@ -221,7 +221,7 @@ console.log('mode: light, 1280, animations on');
     }
     const codes = await tab.ev(`document.querySelectorAll('pre.code').length`);
     for (let i = 0; i < codes; i++) {
-      const want = await tab.ev(`(() => { const pre = document.querySelectorAll('pre.code')[${i}]; const c = pre.cloneNode(true); c.querySelectorAll('button').forEach((b) => b.remove()); pre.querySelector('button.copy-code').click(); return c.textContent.replace(/\\n$/, ''); })()`);
+      const want = await tab.ev(`(() => { const pre = document.querySelectorAll('pre.code')[${i}]; const c = pre.cloneNode(true); c.querySelectorAll('button').forEach((b) => b.remove()); pre.parentElement.querySelector('button.copy-code').click(); return c.textContent.replace(/\\n$/, ''); })()`);
       await sleep(150);
       const got = await tab.ev('navigator.clipboard.readText()');
       if (got !== want) problem(where, `code block ${i + 1}: Copy gave ${JSON.stringify(got)}, expected ${JSON.stringify(want)}`);
@@ -266,9 +266,9 @@ console.log('mode: light, 1280, animations on');
   const themes = [];
   for (let i = 0; i < 3; i++) {
     await tab.key('t', 'KeyT', 't');
-    themes.push(`${await tab.ev(`document.documentElement.getAttribute('data-theme')`)}/${await tab.ev(`localStorage.getItem('omsh-theme')`)}/${await tab.ev(`document.getElementById('theme-toggle').textContent`)}`);
+    themes.push(`${await tab.ev(`document.documentElement.getAttribute('data-theme')`)}/${await tab.ev(`localStorage.getItem('omsh-theme')`)}/${await tab.ev(`document.getElementById('theme-toggle').getAttribute('aria-label')`)}`);
   }
-  if (themes.join(' ') !== 'light/light/Theme: Light dark/dark/Theme: Dark null/null/Theme: Auto') problem(where, `t cycles ${themes.join(' ')}`);
+  if (themes.join(' ') !== 'light/light/Theme: light. Switch to dark. dark/dark/Theme: dark. Switch to system. null/null/Theme: system. Switch to light.') problem(where, `t cycles ${themes.join(' ')}`);
   const y0 = await tab.ev('scrollY');
   await tab.key('j', 'KeyJ', 'j');
   await sleep(900);

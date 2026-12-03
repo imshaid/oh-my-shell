@@ -376,7 +376,7 @@ pub fn render(
         escape(&cmds)
     );
     html.push_str(&format!(
-        "<div class=\"tbar\"><span class=\"tdots\"></span><span class=\"ttitle\">{}</span><span class=\"tsize\">{} × {}</span></div>\n",
+        "<div class=\"tbar\"><span class=\"ttitle\">{}</span><span class=\"tsize\">{} × {}</span></div>\n",
         escape(&capture.title),
         capture.cols,
         rows.len()

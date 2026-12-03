@@ -11,6 +11,13 @@
   var SPEEDS = [0.5, 1, 2, 4];
   var THEMES = ['auto', 'light', 'dark'];
   var THEME_NAMES = { auto: 'Auto', light: 'Light', dark: 'Dark' };
+  // The header button shows one icon for each state (system, light, dark) and says in words what
+  // the state is and what a click does.
+  var THEME_LABELS = {
+    auto: 'Theme: system. Switch to light.',
+    light: 'Theme: light. Switch to dark.',
+    dark: 'Theme: dark. Switch to system.'
+  };
 
   /* ---- small helpers ---- */
   function $(selector, from) { return (from || doc).querySelector(selector); }
@@ -83,7 +90,11 @@
   var prefs = $('#prefs');
   var prefButtons = {};
   function refresh() {
-    if (themeButton) themeButton.textContent = 'Theme: ' + THEME_NAMES[theme()];
+    if (themeButton) {
+      themeButton.setAttribute('data-state', theme());
+      themeButton.setAttribute('aria-label', THEME_LABELS[theme()]);
+      themeButton.title = THEME_LABELS[theme()];
+    }
     if (prefButtons.theme) prefButtons.theme.textContent = 'Theme: ' + THEME_NAMES[theme()];
     if (prefButtons.motion) {
       prefButtons.motion.textContent = 'Animations: ' + (reduced.matches ? 'off (system)' : motionOn() ? 'on' : 'off');
@@ -298,7 +309,10 @@
 
   /* ---- copy buttons on code blocks ---- */
   $$('pre.code').forEach(function (pre) {
-    var text = pre.textContent.replace(/\n$/, ''); // read before the button adds its own label
+    var text = pre.textContent.replace(/\n$/, '');
+    var box = el('div', 'codebox');
+    pre.parentNode.insertBefore(box, pre);
+    box.appendChild(pre);
     var button = el('button', 'copy-code', 'Copy');
     button.type = 'button';
     button.setAttribute('aria-label', 'Copy this code');
@@ -308,32 +322,32 @@
         setTimeout(function () { button.textContent = 'Copy'; }, 1500);
       });
     });
-    pre.appendChild(button);
+    box.appendChild(button);
   });
 
   /* ---- the install box on the cover ---- */
   var copy = $('#copy');
   if (copy) {
-    var bar = $('#bar');
     var cmd = $('#cmd');
     copy.hidden = false;
     var flash = function (kind) {
-      copy.classList.remove('ok', 'fail'); bar.classList.remove('done');
+      copy.classList.remove('ok', 'fail');
       copy.classList.add(kind);
-      if (kind === 'ok') bar.classList.add('done');
-      setTimeout(function () { copy.classList.remove('ok', 'fail'); bar.classList.remove('done'); }, 1800);
+      setTimeout(function () { copy.classList.remove('ok', 'fail'); }, 1800);
     };
     copy.addEventListener('click', function () {
       var text = cmd.childNodes[0].nodeValue;
       Promise.resolve(copyText(text)).then(function (ok) { flash(ok ? 'ok' : 'fail'); });
     });
-    var wrap = $('#barwrap');
-    var spot = $('#spot');
-    wrap.addEventListener('pointermove', function (e) {
-      var r = wrap.getBoundingClientRect();
-      spot.style.setProperty('--mx', (e.clientX - r.left) + 'px');
-      spot.style.setProperty('--my', (e.clientY - r.top) + 'px');
-    });
+  }
+
+  /* ---- the side navigation opens with the current page in view ---- */
+  var here = $('#sidebar a[aria-current=page]');
+  if (here && here.scrollIntoView) {
+    var side = $('#sidebar');
+    if (side.scrollHeight > side.clientHeight) {
+      side.scrollTop = Math.max(0, here.offsetTop - side.clientHeight / 2 + here.offsetHeight / 2);
+    }
   }
 
   /* ---- menu on a phone ---- */
