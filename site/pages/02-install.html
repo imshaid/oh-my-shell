@@ -52,6 +52,22 @@ install -m 755 oh-my-shell-x86_64-unknown-linux-gnu/oh-my-shell ~/.local/bin/</c
 <pre class="code"><code>cargo install --locked --git {{repo}} omsh-cli</code></pre>
 <p>The package is called <code>omsh-cli</code> and the program it builds is <code>oh-my-shell</code>.</p>
 
+<h2>Where it was tried</h2>
+<p>The published {{version}} release was installed in fresh containers of these images on 3 December 2026, on x86_64, as root, after installing <code>curl</code> and <code>ca-certificates</code>. Each run used the install script from the release and, on Debian and Ubuntu, the <code>.deb</code> too. After each install the program printed its version, ran <code>-c 'echo hi'</code>, and <code>omsh status</code> answered. An interactive session was not started in these containers.</p>
+<div class="tablewrap"><table>
+<thead><tr><th>System</th><th>glibc</th><th>Install script</th><th>.deb</th></tr></thead>
+<tbody>
+<tr><td>Debian 12</td><td>2.36</td><td>installed</td><td>installed</td></tr>
+<tr><td>Debian 13</td><td>2.41</td><td>installed</td><td>installed</td></tr>
+<tr><td>Ubuntu 22.04</td><td>2.35</td><td>installed</td><td>installed</td></tr>
+<tr><td>Ubuntu 24.04</td><td>2.39</td><td>installed</td><td>installed</td></tr>
+<tr><td>Fedora 45</td><td>2.44</td><td>installed</td><td>not applicable</td></tr>
+<tr><td>Arch Linux</td><td>2.44</td><td>installed</td><td>not applicable</td></tr>
+<tr><td>Ubuntu 20.04</td><td>2.31</td><td>refused: needs glibc 2.35 or newer</td><td>refused by apt: needs libc6 2.34 or newer</td></tr>
+<tr><td>Alpine 3.24</td><td>none (musl)</td><td>refused: not glibc</td><td>not applicable</td></tr>
+</tbody></table></div>
+<p>A refusal is the intended result: apt refuses the package because it depends on <code>libc6 (&gt;= 2.34)</code>, and the installer reads <code>getconf GNU_LIBC_VERSION</code> and stops with the message and the <code>cargo install</code> command for building from source. Not tried: aarch64 hardware, Debian 11 (its package archive no longer serves <code>curl</code>, so the container could not be prepared), and any system with a proxy. The script that ran these, <code>site/tools/install-matrix.sh</code>, is in the repository.</p>
+
 <h2>What the checksum protects, and what it does not</h2>
 <p>The install script and <code>omsh update</code> compare every download with <code>sha256.sum</code> before anything is unpacked or run. <strong>That catches a corrupted or truncated download. It does not prove who made the file.</strong> <code>sha256.sum</code> is served from the same GitHub release as the archive, so what you trust is GitHub and the https connection to it. There are no signatures.</p>
 <p><code>install.sh</code> is not listed in <code>sha256.sum</code>. It is the program that does the checking, so a sum served next to it would prove nothing more than https already does. That is why the section above shows how to read it before you run it.</p>
