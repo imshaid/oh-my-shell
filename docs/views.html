@@ -1,0 +1,260 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Palette, settings and jobs · Oh My Shell</title>
+<meta name="description" content="The full-screen views of the shell: the command palette, the settings view and the jobs panel, with their keys.">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="fonts/omsh-serif-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/jetbrains-mono-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/site.css">
+<script src="assets/theme.js"></script>
+</head>
+<body class="doc">
+<a class="skip" href="#main">Skip to the content</a>
+<header class="top">
+<button type="button" class="btn icon" id="nav-toggle" aria-controls="sidebar" aria-expanded="false" aria-label="Open the menu" hidden>☰</button>
+<a class="brand" href="index.html"><span class="mark">❯</span><span class="name">Oh My Shell</span><span class="ver">1.1.2</span></a>
+<div class="top-actions">
+<button type="button" class="btn" id="search-open" aria-label="Search the documentation" hidden>Search <kbd>/</kbd></button>
+<button type="button" class="btn" id="theme-toggle" aria-label="Change the theme" hidden>Theme</button>
+<a class="btn" href="https://github.com/imshaid/oh-my-shell/releases">Releases</a>
+<a class="btn" href="https://github.com/imshaid/oh-my-shell">GitHub</a>
+</div>
+</header>
+<div class="progress" id="progress"></div>
+<div class="frame">
+<nav id="sidebar" class="side" aria-label="Documentation">
+<div class="side-group"><p class="side-title">Get started</p><ul>
+<li><a href="quick-start.html">Quick start</a></li>
+<li><a href="install.html">Install</a></li>
+<li><a href="start-modes.html">Start modes</a></li>
+<li><a href="update-and-uninstall.html">Update and uninstall</a></li>
+</ul></div>
+<div class="side-group"><p class="side-title">Using the shell</p><ul>
+<li><a href="language.html">The language</a></li>
+<li><a href="job-control.html">Job control</a></li>
+<li><a href="editor-and-prompt.html">Editor and prompt</a></li>
+<li><a href="history.html">History</a></li>
+<li><a href="views.html" aria-current="page">Palette, settings and jobs</a></li>
+<li><a href="notifications.html">Notifications</a></li>
+</ul></div>
+<div class="side-group"><p class="side-title">Help</p><ul>
+<li><a href="review.html">Capture review (temporary)</a></li>
+</ul></div>
+</nav>
+<main id="main" class="content">
+<article>
+<p class="eyebrow">Using the shell</p>
+<h1>Palette, settings and jobs</h1>
+<p class="lede">The full-screen views of the shell: the command palette, the settings view and the jobs panel, with their keys.</p>
+<p>Three views open on top of the prompt, take the terminal for a moment and give it back as it was. The history explorer (<kbd>Ctrl+R</kbd>) is the fourth; it is described on the <a href="history.html">History</a> page. None of these views ever runs a command: choosing something puts text in your line, or opens another view.</p>
+
+<h2 id="the-command-palette">The command palette<a class="anchor" href="#the-command-palette" aria-label="Link to this section">#</a></h2>
+<p><kbd>Ctrl+P</kbd> opens the palette, in emacs mode and in vi insert and normal mode. It lists the shell's actions, your aliases, abbreviations and functions, and the builtins with a one-line help for each. Type to filter by fuzzy match over the name and the description.</p>
+<figure class="term" data-cols="100" data-rows="22" data-cmds="">
+<div class="tbar"><span class="tdots"></span><span class="ttitle">Ctrl+P command palette</span><span class="tsize">100 × 22</span></div>
+<pre class="tbody" tabindex="0" aria-label="Terminal: Ctrl+P command palette"><span class="r"><span class="f4">Command palette</span>                                                                             54 of 54</span>
+<span class="r"><span class="fk b4">&gt; </span><span class="fk bk">action  Settings · Show the settings and change switches.</span></span>
+<span class="r"><span class="f4">  </span>action  History explorer<span class="fa"> · </span>Search every command that was run.                               <span class="f4">Ctrl+R</span></span>
+<span class="r">  action  Explain the last failure<span class="fa"> · </span>Ask the AI why the last command failed.                   <span class="f4">Alt+?</span></span>
+<span class="r">  action  Undo the last deletion<span class="fa"> · </span>Put back files that were moved to the trash.</span>
+<span class="r"><span class="f4">  </span>action  Jobs<span class="fa"> · </span>Show the jobs and act on them.</span>
+<span class="r"><span class="f4">  </span>action  AI status<span class="fa"> · </span>Show how the AI layer is set up.</span>
+<span class="r"><span class="f4">  </span>action  AI setup<span class="fa"> · </span>Choose a provider, a model and a key.</span>
+<span class="r"><span class="f4">  </span>action  Tour<span class="fa"> · </span>A one-minute walk through what the shell does.</span>
+<span class="r"><span class="f4">  </span>action  Edit config.toml<span class="fa"> · </span>Open the configuration file in your editor.</span>
+<span class="r"><span class="f4">  </span>func    diff<span class="fa"> · </span>a function of this shell</span>
+<span class="r"><span class="f4">  </span>func    egrep<span class="fa"> · </span>a function of this shell</span>
+<span class="r"><span class="f4">  </span>func    fgrep<span class="fa"> · </span>a function of this shell</span>
+<span class="r"><span class="f4">  </span>func    grep<span class="fa"> · </span>a function of this shell</span>
+<span class="r"><span class="f4">  </span>func    ls<span class="fa"> · </span>a function of this shell</span>
+<span class="r"><span class="f4">  </span>builtin .<span class="fa"> · </span>Run the commands of a file in this shell.</span>
+<span class="r"><span class="f4">  </span>builtin :<span class="fa"> · </span>Do nothing and succeed.</span>
+<span class="r"><span class="f4">  </span>builtin [<span class="fa"> · </span>Check a condition about files, text or numbers.</span>
+<span class="r"><span class="f4">  </span>builtin alias<span class="fa"> · </span>Define or list aliases.</span>
+<span class="r">Show the settings and change switches.</span>
+<span class="r"><span class="f4">&gt;</span></span>
+<span class="r">Enter use  <span class="f4">Esc</span> cancel  <span class="f4">↑↓</span> move</span></pre>
+<figcaption>With nothing typed: the actions first, then functions and builtins by name. The key on the right is the shortcut of that action.</figcaption>
+</figure>
+<figure class="term" data-cols="100" data-rows="22" data-cmds="">
+<div class="tbar"><span class="tdots"></span><span class="ttitle">Ctrl+P command palette</span><span class="tsize">100 × 22</span></div>
+<pre class="tbody" tabindex="0" aria-label="Terminal: Ctrl+P command palette"><span class="r"><span class="f4">Command palette</span>                                                                             13 of 54</span>
+<span class="r"><span class="fk b4">&gt; </span><span class="fk bk">builtin </span><span class="fk b4">hist</span><span class="fk bk">ory · List, search or delete stored commands.</span></span>
+<span class="r"><span class="f4">  </span>action  <span class="f4">Hist</span>ory explorer<span class="fa"> · </span>Search every command that was run.                               <span class="f4">Ctrl+R</span></span>
+<span class="r">  builtin omsh<span class="fa"> · </span>The shell&#39;s own commands, such as `omsh ai setup`.</span>
+<span class="r"><span class="f4">  </span>builtin shift<span class="fa"> · </span>Drop the first positional arguments.</span>
+<span class="r"><span class="f4">  </span>action  AI status<span class="fa"> · </span>Show how the AI layer is set up.</span>
+<span class="r"><span class="f4">  </span>action  Undo t<span class="f4">h</span>e last deletion<span class="fa"> · </span>Put back files that were moved to the trash.</span>
+<span class="r"><span class="f4">  </span>builtin set<span class="fa"> · </span>Set shell options and the positional arguments.</span>
+<span class="r"><span class="f4">  </span>builtin [<span class="fa"> · </span>Check a condition about files, text or numbers.</span>
+<span class="r"><span class="f4">  </span>builtin test<span class="fa"> · </span>Check a condition about files, text or numbers.</span>
+<span class="r"><span class="f4">  </span>builtin trap<span class="fa"> · </span>Run a command when a signal arrives or the shell exits.</span>
+<span class="r"><span class="f4">  </span>action  Explain t<span class="f4">h</span>e last fa<span class="f4">i</span>lure<span class="fa"> · </span>Ask the AI why the last command failed.                   <span class="f4">Alt+?</span></span>
+<span class="r">  action  Settings<span class="fa"> · </span>Show the settings and change switches.</span>
+<span class="r"><span class="f4">  </span>builtin disown<span class="fa"> · </span>Forget a job; the shell no longer waits for it.</span>
+<span class="r"></span>
+<span class="r"></span>
+<span class="r"></span>
+<span class="r"></span>
+<span class="r"></span>
+<span class="r">Puts “history ” in the line; nothing runs.</span>
+<span class="r"><span class="f4">&gt; </span>hist</span>
+<span class="r"><span class="f4">Enter</span> use  <span class="f4">Esc</span> cancel  <span class="f4">↑↓</span> move</span></pre>
+<figcaption>After typing hist. The line under the list says what Enter does.</figcaption>
+</figure>
+<p>The actions are: Settings, History explorer, Explain the last failure, Undo the last deletion, Jobs, AI status, AI setup, Tour and Edit <code>config.toml</code> (the last not under <code>--no-config</code>). Choosing an alias, abbreviation, function or builtin puts its name in the line, followed by a space (an abbreviation puts its text). Choosing an action opens the history explorer, the settings or the jobs panel, or explains the last failure; it never runs a command for you.</p>
+<div class="tablewrap"><table>
+<thead><tr><th>Key</th><th>What it does</th></tr></thead>
+<tbody>
+<tr><td>(typing)</td><td>Filters the list.</td></tr>
+<tr><td><kbd>Enter</kbd>, <kbd>Tab</kbd></td><td>Picks the entry.</td></tr>
+<tr><td><kbd>Up</kbd>, <kbd>Ctrl+P</kbd>, <kbd>Ctrl+K</kbd> and <kbd>Down</kbd>, <kbd>Ctrl+N</kbd>, <kbd>Ctrl+J</kbd></td><td>Move the choice.</td></tr>
+<tr><td><kbd>PageUp</kbd>, <kbd>PageDown</kbd>, <kbd>Home</kbd>, <kbd>End</kbd></td><td>Move by a page, or to the first or last row.</td></tr>
+<tr><td><kbd>Esc</kbd>, <kbd>Ctrl+C</kbd>, <kbd>Ctrl+G</kbd></td><td>Closes it.</td></tr>
+</tbody></table></div>
+
+<h2 id="the-settings-view">The settings view<a class="anchor" href="#the-settings-view" aria-label="Link to this section">#</a></h2>
+<p>From the palette, choose <strong>Settings</strong>. It shows every key of <code>config.toml</code> with its value, where the value comes from, and a mark when the value changes at the next start. Switches and fixed choices can be changed here and are written to <code>config.toml</code>; the rest are shown and marked <em>view only</em>. A change applies when a new shell starts.</p>
+<figure class="term" data-cols="100" data-rows="30" data-cmds="">
+<div class="tbar"><span class="tdots"></span><span class="ttitle">Settings view</span><span class="tsize">100 × 30</span></div>
+<pre class="tbody" tabindex="0" aria-label="Terminal: Settings view"><span class="r"><span class="f4">Settings</span>                                                                                    34 of 34</span>
+<span class="r"><span class="fk b4">&gt; </span><span class="fk bk">ui.theme                        nord                     default view only</span></span>
+<span class="r"><span class="f4">  </span>ui.motion                       automatic                default</span>
+<span class="r"><span class="f4">  </span>ui.icons                        auto                     default</span>
+<span class="r"><span class="f4">  </span>ui.style                        spaced                   default</span>
+<span class="r"><span class="f4">  </span>ui.greeting                     auto                     default</span>
+<span class="r"><span class="f4">  </span>ui.ls                           ls                       default</span>
+<span class="r"><span class="f4">  </span>editor.mode                     emacs                    default</span>
+<span class="r"><span class="f4">  </span>editor.hints                    true                     default</span>
+<span class="r"><span class="f4">  </span>editor.abbreviations            (none)                   default view only</span>
+<span class="r"><span class="f4">  </span>prompt.left                     cwd, git, venv           default view only</span>
+<span class="r"><span class="f4">  </span>prompt.right                    status, duration         default view only</span>
+<span class="r"><span class="f4">  </span>prompt.transient                false                    default</span>
+<span class="r"><span class="f4">  </span>history.size                    100000                   default view only</span>
+<span class="r"><span class="f4">  </span>history.ignore                   *                       default view only</span>
+<span class="r"><span class="f4">  </span>safety.confirm                  dangerous                default view only</span>
+<span class="r"><span class="f4">  </span>safety.trash_retention_days     8                        default view only</span>
+<span class="r"><span class="f4">  </span>safety.blast_radius_max_entries 50000                    default view only</span>
+<span class="r"><span class="f4">  </span>safety.blast_radius_max_ms      300                      default view only</span>
+<span class="r"><span class="f4">  </span>ai.enabled                      true                     default</span>
+<span class="r"><span class="f4">  </span>ai.provider                     (not set)                default view only</span>
+<span class="r"><span class="f4">  </span>ai.model                        (not set)                default view only</span>
+<span class="r"><span class="f4">  </span>ai.base_url                     (not set)                default view only</span>
+<span class="r"><span class="f4">  </span>ai.context_limit                (not set)                default view only</span>
+<span class="r"><span class="f4">  </span>ai.inline.fields                time, in, out            default view only</span>
+<span class="r"><span class="f4">  </span>ai.inline.thinking_warn         4                        default view only</span>
+<span class="r">The colors: &quot;nord&quot; or themes/&lt;name&gt;.toml. Edit config.toml to change it.</span>
+<span class="r">Changes are saved to config.toml and apply when a new shell starts.</span>
+<span class="r"><span class="f4">&gt;</span></span>
+<span class="r">Enter next  <span class="f4">Shift+Tab</span> previous  <span class="f4">Esc</span> close  <span class="f4">↑↓</span> move</span></pre>
+<figcaption>Every key, its value and its source. The line under the list describes the chosen key.</figcaption>
+</figure>
+<figure class="term" data-cols="100" data-rows="30" data-cmds="">
+<div class="tbar"><span class="tdots"></span><span class="ttitle">Settings view</span><span class="tsize">100 × 30</span></div>
+<pre class="tbody" tabindex="0" aria-label="Terminal: Settings view"><span class="r"><span class="f4">Settings</span>                                                                                    34 of 34</span>
+<span class="r"><span class="f4">  </span>ui.theme                        nord                     default view only</span>
+<span class="r"><span class="f4">  </span>ui.motion                       automatic                default</span>
+<span class="r"><span class="f4">  </span>ui.icons                        auto                     default</span>
+<span class="r"><span class="fk b4">&gt; </span><span class="fk bk">ui.style                        spaced                   default</span></span>
+<span class="r"><span class="f4">  </span>ui.greeting                     auto                     default</span>
+<span class="r"><span class="f4">  </span>ui.ls                           ls                       default</span>
+<span class="r"><span class="f4">  </span>editor.mode                     emacs                    default</span>
+<span class="r"><span class="f4">  </span>editor.hints                    true                     default</span>
+<span class="r"><span class="f4">  </span>editor.abbreviations            (none)                   default view only</span>
+<span class="r"><span class="f4">  </span>prompt.left                     cwd, git, venv           default view only</span>
+<span class="r"><span class="f4">  </span>prompt.right                    status, duration         default view only</span>
+<span class="r"><span class="f4">  </span>prompt.transient                false                    default</span>
+<span class="r"><span class="f4">  </span>history.size                    100000                   default view only</span>
+<span class="r"><span class="f4">  </span>history.ignore                   *                       default view only</span>
+<span class="r"><span class="f4">  </span>safety.confirm                  dangerous                default view only</span>
+<span class="r"><span class="f4">  </span>safety.trash_retention_days     8                        default view only</span>
+<span class="r"><span class="f4">  </span>safety.blast_radius_max_entries 50000                    default view only</span>
+<span class="r"><span class="f4">  </span>safety.blast_radius_max_ms      300                      default view only</span>
+<span class="r"><span class="f4">  </span>ai.enabled                      true                     default</span>
+<span class="r"><span class="f4">  </span>ai.provider                     (not set)                default view only</span>
+<span class="r"><span class="f4">  </span>ai.model                        (not set)                default view only</span>
+<span class="r"><span class="f4">  </span>ai.base_url                     (not set)                default view only</span>
+<span class="r"><span class="f4">  </span>ai.context_limit                (not set)                default view only</span>
+<span class="r"><span class="f4">  </span>ai.inline.fields                time, in, out            default view only</span>
+<span class="r"><span class="f4">  </span>ai.inline.thinking_warn         4                        default view only</span>
+<span class="r">Spaced: a rule between commands and the last status at the right. Plain: two lines. Enter changes i…</span>
+<span class="r">Changes are saved to config.toml and apply when a new shell starts.</span>
+<span class="r"><span class="f4">&gt;</span></span>
+<span class="r">Enter next  <span class="f4">Shift+Tab</span> previous  <span class="f4">Esc</span> close  <span class="f4">↑↓</span> move</span></pre>
+<figcaption>After the list moved to ui.style: Enter would change it to the next value.</figcaption>
+</figure>
+<p>The keys you can change here are the 15 switches and choices (<code>ui.motion</code>, <code>ui.icons</code>, <code>ui.style</code>, <code>ui.greeting</code>, <code>ui.ls</code>, <code>editor.mode</code>, <code>editor.hints</code>, <code>prompt.transient</code>, <code>ai.enabled</code>, the four <code>ai.context</code> switches, <code>update.check</code> and <code>notify.enabled</code>). <code>safety.confirm</code> is shown but is not changed here: selecting it shows how to edit the file. Only the one key that you change is written; the rest of the file, including your comments, is kept as it was. If the file has a syntax error, the view refuses to write and says so.</p>
+<div class="tablewrap"><table>
+<thead><tr><th>Key</th><th>What it does</th></tr></thead>
+<tbody>
+<tr><td><kbd>Enter</kbd>, <kbd>Tab</kbd></td><td>Changes the chosen switch or choice to its next value and writes it.</td></tr>
+<tr><td><kbd>Shift+Tab</kbd></td><td>Changes it to the previous value.</td></tr>
+<tr><td><kbd>Up</kbd>, <kbd>Down</kbd>, <kbd>Ctrl+P</kbd>, <kbd>Ctrl+N</kbd>, <kbd>Ctrl+K</kbd>, <kbd>Ctrl+J</kbd>, <kbd>PageUp</kbd>, <kbd>PageDown</kbd>, <kbd>Home</kbd>, <kbd>End</kbd></td><td>Move the choice.</td></tr>
+<tr><td><kbd>Esc</kbd>, <kbd>Ctrl+C</kbd>, <kbd>Ctrl+G</kbd></td><td>Closes it.</td></tr>
+</tbody></table></div>
+<p>With <code>--no-config</code> there is no file, so the view only shows. A second shell that is already running does not see a change made by the first until it is restarted.</p>
+
+<h2 id="the-jobs-panel">The jobs panel<a class="anchor" href="#the-jobs-panel" aria-label="Link to this section">#</a></h2>
+<p><code>jobs -i</code>, or <strong>Jobs</strong> in the palette, shows the running and stopped jobs as a panel. Each row has the job number with a mark (<code>+</code> current, <code>-</code> previous), the state in the words of <code>jobs</code>, the time since the job was made, and the command. Choose a job, then a button.</p>
+<figure class="term" data-cols="100" data-rows="19" data-cmds="sleep 300 &amp;
+sleep 500
+jobs -i">
+<div class="tbar"><span class="tdots"></span><span class="ttitle">jobs -i</span><span class="tsize">100 × 19</span></div>
+<pre class="tbody" tabindex="0" aria-label="Terminal: jobs -i"><span class="r"><span class="f4">~/demo</span> (main*)</span>
+<span class="r t"><span class="p">❯ </span><span class="y"><span class="f2">sleep</span> 300 <span class="f5">&amp;</span></span></span>
+<span class="r">[1] 82</span>
+<span class="r"></span>
+<span class="r"><span class="fa">───────────────────────────────────────────────────────────────────────────────────────────────────</span></span>
+<span class="r"><span class="f4">~/demo</span> (main*)                                                                               <span class="f2">✓ &lt;1 ms</span></span>
+<span class="r t"><span class="p">❯ </span><span class="y"><span class="f2">sleep</span> 500</span></span>
+<span class="r">^Z</span>
+<span class="r">[2]+  Stopped                    sleep 500</span>
+<span class="r"></span>
+<span class="r"><span class="fa">───────────────────────────────────────────────────────────────────────────────────────────────────</span></span>
+<span class="r"><span class="f4">~/demo</span> (main*)                                                                                 <span class="f1">✘ 148</span></span>
+<span class="r t"><span class="p">❯ </span><span class="y"><span class="f2">jobs</span> <span class="f6">-i</span></span></span>
+<span class="r"><span class="f4">╭─</span> Jobs <span class="f4">───────────────────────────────────────────────────────────────────────────────────────────</span></span>
+<span class="r">│ <span class="f6">❯ </span><span class="fk bk">%1-  </span><span class="fk b4">●</span><span class="fk bk"> </span><span class="fk b4">Running</span><span class="fk bk">   0:01  sleep 300</span></span>
+<span class="r"><span class="f4">│</span>   %2+  <span class="f3">◼</span> <span class="f3">Stopped</span>   0:01  sleep 500</span>
+<span class="r"><span class="f4">│</span></span>
+<span class="r"><span class="f4">│</span> <span class="fk bk"> </span><span class="fk bk ul">F</span><span class="fk bk">oreground </span>  (Background)  [<span class="ul">S</span>top]  [<span class="ul">K</span>ill]</span>
+<span class="r"><span class="f4">╰─</span> <span class="f6">↑↓</span> job<span class="fa"> · </span><span class="f6">←→</span> button<span class="fa"> · </span><span class="f6">Enter</span> do it<span class="fa"> · </span><span class="f6">Esc</span> close <span class="f4">───────────────────────────────────────────────────</span></span></pre>
+<figcaption>One running job (%1, chosen) and one stopped job (%2). Background is in parentheses because it applies to a stopped job, and %1 is already running. The chosen button is Foreground.</figcaption>
+</figure>
+<div class="tablewrap"><table>
+<thead><tr><th>Key</th><th>What it does</th></tr></thead>
+<tbody>
+<tr><td><kbd>↑</kbd> <kbd>↓</kbd></td><td>Choose a job.</td></tr>
+<tr><td><kbd>←</kbd> <kbd>→</kbd>, <kbd>Tab</kbd></td><td>Choose a button that fits the job.</td></tr>
+<tr><td><kbd>f</kbd></td><td>Foreground: continue the job in front and wait for it (<code>fg</code>). Closes the panel.</td></tr>
+<tr><td><kbd>b</kbd></td><td>Background: let a stopped job run without the terminal (<code>bg</code>).</td></tr>
+<tr><td><kbd>s</kbd></td><td>Stop: stop a running job.</td></tr>
+<tr><td><kbd>k</kbd></td><td>Kill: asks first, and Cancel is chosen. Sends <code>SIGTERM</code>, as <code>kill %1</code> does; a stopped job is continued so that it can end.</td></tr>
+<tr><td><kbd>Enter</kbd></td><td>Takes the chosen button.</td></tr>
+<tr><td><kbd>Esc</kbd>, <kbd>Ctrl+C</kbd></td><td>Closes the panel. Finished jobs that it showed are forgotten, as <code>jobs</code> forgets the ones it lists.</td></tr>
+</tbody></table></div>
+<p>The rows are read again once a second while the panel is open (with <code>ui.motion = "off"</code>, at each key). Where nobody can press arrow keys (<code>TERM=dumb</code>, no line editor) or standard output is not a terminal, <code>jobs -i</code> prints the same list as <code>jobs</code>.</p>
+</article>
+<nav class="pager" aria-label="Previous and next page">
+<a class="prev" rel="prev" href="history.html"><span>Previous</span>History</a>
+<a class="next" rel="next" href="notifications.html"><span>Next</span>Notifications</a>
+</nav>
+</main>
+<aside class="rail" aria-label="On this page"><p class="rail-title">On this page</p><ul>
+<li class="l2"><a href="#the-command-palette">The command palette</a></li>
+<li class="l2"><a href="#the-settings-view">The settings view</a></li>
+<li class="l2"><a href="#the-jobs-panel">The jobs panel</a></li>
+</ul></aside>
+</div>
+<footer class="foot">
+<div class="prefs" id="prefs"></div>
+<p class="promise">No tracking, no cookies, nothing loaded from another host. If you change them, the theme, the animations and the replay speed are remembered in this browser only (<code>localStorage</code>, the keys <code>omsh-theme</code>, <code>omsh-motion</code> and <code>omsh-speed</code>); nothing is sent anywhere. Without JavaScript every page and every terminal is shown in full.</p>
+<p class="promise">Typefaces: Omsh Serif (a subset of Source Serif 4 by Adobe, renamed as its license asks) and JetBrains Mono, served from this site under the SIL Open Font License (<a href="fonts/LICENSE-Omsh-Serif.txt">Omsh Serif</a>, <a href="fonts/LICENSE-JetBrains-Mono.txt">JetBrains Mono</a>). Oh My Shell is MIT-licensed; <a class="ext" href="https://github.com/imshaid/oh-my-shell">the source is on GitHub</a>.</p>
+</footer>
+<script src="assets/site.js" defer></script>
+</body>
+</html>

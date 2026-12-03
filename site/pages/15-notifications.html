@@ -1,0 +1,32 @@
+title: Notifications
+description: The desktop notification at the end of a long command: when it appears, what it says, when it stays quiet, and how to change it.
+group: Using the shell
+---
+<p>A command that ran for 10 seconds or more ends with a desktop notification, so you can start something long, switch to another window and be told when it is over. It uses <code>notify-send</code> (the package <code>libnotify-bin</code> on Debian and Ubuntu) and needs a desktop session. Nothing is sent over the network.</p>
+
+<h2>What it says</h2>
+<ul>
+<li>The title is <code>✓ Done in 12s</code> when the command succeeded, or <code>✗ Failed (status 2) after 12s</code> when it did not. Without Unicode the marks are left out. The time is in whole seconds, then minutes (<code>1m 05s</code>) and hours (<code>2h 03m</code>).</li>
+<li>The body is the line you typed, with secrets masked by the same rules the history uses, blanks and control characters made one blank, and cut to 120 characters.</li>
+</ul>
+<p>A notification shows on the desktop of your session. Depending on your desktop it can also appear on a lock screen or stay in a notification history, and the title and body are passed to <code>notify-send</code> as arguments, so for a moment another user of the machine can read them in the process list. <code>notify.enabled = false</code> turns it all off.</p>
+
+<h2>When it stays quiet</h2>
+<ul>
+<li>The command ran for less than <code>notify.min_seconds</code> (default 10).</li>
+<li>It was ended with <kbd>Ctrl+C</kbd> or stopped with <kbd>Ctrl+Z</kbd>.</li>
+<li>It was a <code>?</code> request to the AI.</li>
+<li>The line runs a program on the skip list. The default list is the editors (<code>vi</code>, <code>vim</code>, <code>nvim</code>, <code>nano</code>, <code>emacs</code>, <code>micro</code>, <code>hx</code>), the pagers and viewers (<code>less</code>, <code>more</code>, <code>most</code>, <code>man</code>, <code>info</code>), remote and monitoring programs (<code>ssh</code>, <code>mosh</code>, <code>top</code>, <code>htop</code>, <code>btop</code>, <code>watch</code>), the multiplexers (<code>tmux</code>, <code>screen</code>) and the shells (<code>sh</code>, <code>bash</code>, <code>zsh</code>, <code>fish</code>, <code>oh-my-shell</code>), because a long run there is a person working in them. The shell looks through an alias and through wrappers such as <code>sudo</code>, so <code>alias e=vim</code> makes <code>e file</code> quiet too. It does not look inside a function you wrote, or inside <code>$EDITOR</code> or a <code>-c</code> string.</li>
+<li>There is no way to show it: an ssh session, no desktop session (no <code>DISPLAY</code> or <code>WAYLAND_DISPLAY</code>), no session bus, or no <code>notify-send</code>. The shell says so once, as a one-line message at the prompt: <code>Desktop notification not shown: …</code> with the reason.</li>
+</ul>
+<p>Only one notification is shown at a time: one that arrives while another is still on the screen (up to two seconds) is dropped without a message.</p>
+
+<h2>Settings</h2>
+<div class="tablewrap"><table>
+<thead><tr><th>Key</th><th>Default</th><th>What it does</th></tr></thead>
+<tbody>
+<tr><td><code>notify.enabled</code></td><td><code>true</code></td><td>Switches notifications on or off. It can be changed in the settings view.</td></tr>
+<tr><td><code>notify.min_seconds</code></td><td><code>10</code></td><td>How long a command must run, from 1 to 86400.</td></tr>
+<tr><td><code>notify.ignore</code></td><td>the list above</td><td>Programs that never notify. Setting it replaces the list: <code>ignore = ["vim", "ssh"]</code>.</td></tr>
+</tbody></table></div>
+<p>The time that counts is the time from when you pressed <kbd>Enter</kbd>, so for a dangerous line that waited at the safety question it includes the time you spent thinking. For <code>fg</code> it is the time the job ran in the foreground.</p>

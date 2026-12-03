@@ -1,0 +1,42 @@
+title: Update and uninstall
+description: How omsh update checks and installs a release, the optional daily check, omsh status, and how omsh uninstall removes things.
+group: Get started
+---
+<h2>Update</h2>
+<p><code>omsh update</code> replaces the program with the newest release. In order, it:</p>
+<ol>
+<li>looks at where the running program is, before it uses the network (see "What it refuses" below);</li>
+<li>finds the newest release, from where GitHub's <code>releases/latest</code> address redirects (the GitHub API is not used), and stops with "is the newest release" when that is not newer than the one you run: it never downgrades;</li>
+<li>downloads the archive for your CPU and the release's <code>sha256.sum</code>, and compares the two before anything is unpacked (<a href="install.html#what-the-checksum-protects-and-what-it-does-not">what that protects</a>);</li>
+<li>unpacks the one program file and writes it next to the old one as <code>.oh-my-shell.update-&lt;number&gt;</code>, so you need the right to write in that folder (if you do not have it, the command says so and suggests running it with that right);</li>
+<li>runs the new file once with <code>--version</code> and requires it to name the new version; and only then</li>
+<li>renames it over the old one.</li>
+</ol>
+<p>If a step fails, the old file is left as it was and the temporary file is removed. A shell that is already running keeps the old file until you restart it, and the command ends by saying so. The progress lines go to standard error.</p>
+
+<h3>Only look: omsh update --check</h3>
+<p><code>omsh update --check</code> installs nothing and does not look at where the program is. It prints <code>Oh My Shell N is available (you have M). Run: omsh update</code>, or says that you have the newest release.</p>
+@term update-check | Recorded when 1.1.2 was the newest release. The time is one network round trip.
+@term update-offline | With no network: one line that names the cause, and exit status 1.
+<p><strong>Exit status.</strong> 0 when it updated, when you already have the newest release, and for <code>--check</code> whatever it found. 1 for any failure (no network, a bad checksum, a refused place). 2 for a wrong argument. 130 when you press <kbd>Ctrl+C</kbd>.</p>
+
+<h3>What it refuses</h3>
+<p>A copy that something else owns: one under <code>/usr</code> (but not <code>/usr/local</code>), <code>/bin</code> or <code>/sbin</code> (a package manager), one in the cargo bin folder (<code>$CARGO_HOME/bin</code> or <code>~/.cargo/bin</code>), and a build in a <code>target/debug</code> or <code>target/release</code> folder of a source tree. It says how to update that one instead: <code>sudo apt install ./new.deb</code>, the <code>cargo install</code> command again, or <code>install.sh</code>. Two updates running at the same moment are not guarded against each other.</p>
+
+<h2>The daily check</h2>
+<p>It is <strong>off by default</strong>, because it needs the network. Turn it on with <code>check = true</code> under <code>[update]</code> in <code>config.toml</code> (the first-start question sets it too). The shell then asks GitHub for the name of the latest release about once a day, a moment after the prompt, and keeps the answer in a stamp file in the state folder. Nothing is downloaded.</p>
+<p>The news is shown at the <strong>next start</strong>, not in the session that asked: one line where the hint bar goes, at most once in 24 hours. <code>OMSH_NO_UPDATE_CHECK</code> set to anything but empty or <code>0</code> turns the check and its line off, and the check never runs in CI or when standard error is not a terminal.</p>
+<p><strong>An old build with the check off.</strong> If a release build is more than 60 days old and the daily check is off, the first prompt of a session says once: <code>this build is N days old · check for a new one: omsh update --check</code>. No network is used to show it. A build made without a release date, such as a <code>cargo install</code>, says nothing, because its age would be a guess.</p>
+
+<h2>omsh status</h2>
+<p>One page about this installation: the version, the build date and age, whether the AI is set up (read from the settings only), whether the daily check is on and what it last found, the motion mode and what decided it, and what the terminal can do. It asks nothing and sends nothing. On a pipe it prints <code>label: value</code> lines with no escape codes.</p>
+@term status 1-4,6-21 | The Build row, which says how old the build is, is left out of this capture because its text changes every day. Recorded inside tmux, so the Terminal and Session rows say so.
+
+<h2>Uninstall</h2>
+<p>Run <code>omsh uninstall</code> from <em>another</em> shell. It is refused inside Oh My Shell, which has its history and undo journal open.</p>
+@term uninstall-refused | Inside Oh My Shell it refuses and says what to do.
+<p>It asks one question at a time: the program, your settings, your history, the trash with its undo journal, and the stored AI keys. Nothing is removed until every question is answered, and <kbd>Esc</kbd> or <kbd>Ctrl+C</kbd> stops with nothing removed.</p>
+@term uninstall-ask | The first question. The program waits for an answer.
+@term uninstall-done | Program removed, settings and history kept, and what is left is listed.
+<p>It refuses while Oh My Shell is your login shell (change that with <code>chsh</code> first). It never edits <code>/etc/shells</code>; it tells you what to remove there. A <code>.deb</code> is removed with <code>sudo apt remove oh-my-shell</code>, and a cargo install with <code>cargo uninstall omsh-cli</code>.</p>
+<div class="note"><p>Two limits are written down in the repository's <a href="{{repo}}/blob/main/docs/user-guide.md">user guide</a> under "Known limitations": <code>omsh uninstall</code> follows a symbolic link at the config folder and empties what it points to, and if the data or state folder is the same as, or inside, the config folder, removing the program can also remove data you said no to. Read its questions against your folder layout first.</p></div>

@@ -1,20 +1,42 @@
 title: Quick start
-description: Install Oh My Shell, start it once, and look at the commands it adds.
+description: Install Oh My Shell, start it, answer the first-start questions and take the one-minute tour.
 group: Get started
 ---
-<p>Oh My Shell is an interactive Linux shell written in Rust. This page is the shortest way to
-see it run: one command to install, one to start it.</p>
+<p>Oh My Shell is an interactive Linux shell written in Rust. It runs the familiar POSIX shell language, helps while you type, remembers your commands, asks before a dangerous command runs, and can optionally ask an AI for help. The AI layer is off until you set it up, and nothing on the normal command path uses the network.</p>
+<p>This page is the shortest way from nothing to a working prompt. This site describes version <strong>{{version}}</strong>.</p>
 
 <h2>Install</h2>
-<p>The installer downloads the release for your machine, checks it, and puts it in
-<code>~/.local/bin</code>.</p>
 <pre class="code"><code>{{install}}</code></pre>
-<p>Then check what was installed. The version of this site is <strong>{{version}}</strong>.</p>
+<p>The installer downloads the release for your CPU, checks it against the release's checksum file, starts the new program once to see that it runs, and puts it in <code>~/.local/bin</code>. It does not change your login shell and it does not edit your shell's startup files. The <a href="install.html">install page</a> lists the other ways to install, the options, and what the checksum does and does not prove.</p>
+@term install-run 1-10 | The installer in a Debian 12 container. The speeds and times are from that one run; yours will differ.
+
+<h2>Start it</h2>
+<p>Type <code>omsh</code> (or <code>oh-my-shell</code>) in any terminal. Your login shell is unchanged: leaving Oh My Shell takes you back to the shell you came from. <a href="start-modes.html">Start modes</a> explains how to use it from a terminal's profile and as a login shell.</p>
+
+<h2>The first start</h2>
+<p>The first start writes <code>~/.config/oh-my-shell/config.toml</code>, a file in which every setting is a commented line, and then asks up to three questions, once, on a terminal. Each question starts on the answer that changes nothing, and <kbd>Esc</kbd> is that answer.</p>
+@term firstrun-welcome | The welcome. The chosen button is highlighted; Esc skips.
+<p>The second question is about the daily update check. Yes means one request a day to GitHub for the name of the newest release. Nothing is downloaded or installed, and you see one line at the next start when there is news. The chosen answer is "No, I'll run omsh update --check myself".</p>
+@term firstrun-update | The second question. The check stays off unless you choose Yes.
+<p>A third question, "Use eza for ls?", appears only when <code>eza</code> is on your <code>PATH</code>. Oh My Shell does not read the aliases of fish or bash, so <code>ls</code> runs the system <code>ls</code> unless you say otherwise. Yes sets <code>ui.ls = "eza"</code>.</p>
+<p>Without a terminal that can answer (a pipe, <code>TERM=dumb</code>, CI), or with <code>OMSH_FIRST_RUN=plain</code>, nothing is asked. Three lines of text say where the settings are, which keys to know, and that <code>omsh tour</code> exists.</p>
+
+<h2>The first prompt</h2>
+@term first-prompt | The prompt: the folder in blue, the git branch, and a * when the work tree has changes.
+<p>The line above the <code>❯</code> shows the folder and, inside a git repository, the branch with a <code>*</code> when there are changes. The git part is read on a helper thread, so a slow repository never delays the prompt. After the first command, the right side of that line shows how the last command ended: <code>✓ 4 ms</code>, or <code>✘ 127</code> when it failed. <a href="editor-and-prompt.html">Editor and prompt</a> covers colors, hints and completion.</p>
+
+<h2>Take the tour</h2>
+<p><code>omsh tour</code> is a one-minute walk through the shell: six short pages. <kbd>Enter</kbd> goes to the next page, <kbd>b</kbd> goes back, <kbd>q</kbd> leaves.</p>
+@term tour-1 1-22 | The first two of the six tour pages.
 
 <h2>The commands it adds</h2>
-<p>The installer makes two names for one program. <code>oh-my-shell</code> is the shell.
-<code>omsh</code> runs the shell's own commands from any other shell, for example
-<code>omsh help</code>.</p>
-@term sample 2-16 | Run in a fresh Debian 12 container with the network off, in the shell's own prompt. The line under the output is the status chip: the time the last command took.
-<p>Every capture on this site is a real terminal, recorded from the released program. Use the
-buttons on a window to pause it, change its speed, replay it, or copy the commands that were typed.</p>
+<p>The installer makes two names for one program. <code>oh-my-shell</code> is the shell. <code>omsh</code> runs the shell's own commands from any other shell: <code>omsh help</code> lists them.</p>
+@term version-help | The version, and the list of the shell's own commands.
+
+<h2>Where to go next</h2>
+<ul>
+<li><a href="install.html">Install</a>: every way to install, and how to check what you download.</li>
+<li><a href="start-modes.html">Start modes</a>: login shell, scripts, <code>-c</code>, <code>init.omsh</code>, and the way back from a broken config.</li>
+<li><a href="language.html">The language</a>: what the shell runs and what it refuses.</li>
+<li><a href="editor-and-prompt.html">Editor and prompt</a>, <a href="history.html">history</a> and <a href="views.html">the palette, settings and jobs views</a>.</li>
+</ul>

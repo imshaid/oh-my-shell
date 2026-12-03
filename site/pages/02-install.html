@@ -1,0 +1,60 @@
+title: Install
+description: Every way to install Oh My Shell on Linux, the installer's options, and what the checksum protects.
+group: Get started
+---
+<p>Oh My Shell runs on Linux only. The release files are built for <strong>x86_64</strong> and <strong>aarch64</strong> and need <strong>glibc 2.35 or newer</strong>. <code>getconf GNU_LIBC_VERSION</code> prints yours, and the installer reads the same value. A system with musl (Alpine, for example) is not supported by the release files: build from source there.</p>
+
+<h2>The install script</h2>
+<pre class="code"><code>{{install}}</code></pre>
+<p>The script finds the newest release, downloads the archive for your CPU and the release's <code>sha256.sum</code>, compares them before anything is unpacked, runs the new program once with <code>--version</code>, and puts it in <code>~/.local/bin</code>. It also makes the short name <code>omsh</code> beside it, when that name is free. Another file called <code>omsh</code> is left alone, with a warning.</p>
+@term install-run | The installer in a Debian 12 container. The speeds, times and glibc version are from that one run.
+<p>The script never runs <code>chsh</code>, never edits your shell's startup files, and touches <code>/etc/shells</code> only when you pass <code>--add-to-shells</code>. Without that option it prints the line you would run yourself.</p>
+
+<h3>Options</h3>
+<p>Pass options after <code>sh -s --</code>, for example <code>curl -fsSL … | sh -s -- --version 1.1.1</code>.</p>
+<div class="tablewrap"><table>
+<thead><tr><th>Option</th><th>What it does</th></tr></thead>
+<tbody>
+<tr><td><code>--version X.Y.Z</code></td><td>Install that release instead of the latest.</td></tr>
+<tr><td><code>--system</code></td><td>Install to <code>/usr/local/bin</code> (uses <code>sudo</code> when it needs to).</td></tr>
+<tr><td><code>--bin-dir DIR</code></td><td>Install to <code>DIR</code>.</td></tr>
+<tr><td><code>--add-to-shells</code></td><td>Add the shell to <code>/etc/shells</code> (uses <code>sudo</code> when not root).</td></tr>
+<tr><td><code>--archive FILE --sums FILE</code></td><td>Use local files and download nothing (meant for tests).</td></tr>
+<tr><td><code>--base-url URL</code></td><td>The folder that holds the release files (meant for tests). The address must start with <code>https://</code>, or with <code>http://</code> and then <code>127.0.0.1</code>, <code>localhost</code> or <code>[::1]</code>.</td></tr>
+<tr><td><code>-h</code>, <code>--help</code></td><td>Print the options.</td></tr>
+</tbody></table></div>
+@term install-help | The script's own help, read from the release with the same curl.
+
+<h3>What the installer shows</h3>
+<p>On a terminal the installer shows a header, a spinner for each step that settles into <code>✓</code>, a real download line (percent and speed, only when the server says how big the file is) and, at the end, the time the new program took for <code>--version</code>, measured by running it ten times. A pipe, a file or <code>TERM=dumb</code> gets one plain line for each step and no escape codes. A failed step is settled into <code>✘</code> with its label on its own line, and the message follows. <code>NO_COLOR</code> removes the colors, a locale that is not UTF-8 gives ASCII symbols, and <code>OMSH_MOTION=off</code> removes the spinner.</p>
+
+<h3>A stricter download, or reading the script first</h3>
+<p>Add <code>--proto '=https' --tlsv1.2</code> after <code>curl</code>: the first lets curl start only with an https address, the second refuses TLS older than 1.2. To read the script before it runs, download it as a file and run that:</p>
+<pre class="code"><code>curl -fsSLO {{repo}}/releases/latest/download/install.sh
+sh install.sh</code></pre>
+
+<h3>The PATH note</h3>
+<p>If <code>~/.local/bin</code> is not in your <code>PATH</code>, the installer prints the line to add for your shell: <code>fish_add_path ~/.local/bin</code> for fish, an <code>export PATH=…</code> line and the name of the startup file for bash and zsh, and the generic <code>export</code> line for any other shell. It only prints it. It never edits a startup file for you.</p>
+
+<h2>A .deb package</h2>
+<p>For Debian and Ubuntu, download <code>oh-my-shell_&lt;version&gt;-1_amd64.deb</code> (or <code>_arm64.deb</code>) from the <a href="{{repo}}/releases">releases page</a> and install it:</p>
+<pre class="code"><code>sudo apt install ./oh-my-shell_*.deb</code></pre>
+<p>It installs <code>/usr/bin/oh-my-shell</code> and <code>/usr/bin/omsh</code>, adds the shell to <code>/etc/shells</code>, and depends on <code>ca-certificates</code>. It never runs <code>chsh</code>. Remove it with <code>sudo apt remove oh-my-shell</code>. <code>omsh update</code> refuses to replace a copy that apt owns; see <a href="update-and-uninstall.html">Update and uninstall</a>.</p>
+
+<h2>The release archive</h2>
+<p>Each release has one archive for each CPU, <code>oh-my-shell-x86_64-unknown-linux-gnu.tar.gz</code> and <code>oh-my-shell-aarch64-unknown-linux-gnu.tar.gz</code>, and a file <code>sha256.sum</code> with the SHA-256 of every archive and package. An archive holds the program, the license, the README and the third-party license list. To install it by hand, download the archive and <code>sha256.sum</code> from the <a href="{{repo}}/releases">releases page</a>, check the sum, and copy the program to a folder in your <code>PATH</code>:</p>
+<pre class="code"><code>sha256sum --check --ignore-missing sha256.sum
+tar -xzf oh-my-shell-x86_64-unknown-linux-gnu.tar.gz
+install -m 755 oh-my-shell-x86_64-unknown-linux-gnu/oh-my-shell ~/.local/bin/</code></pre>
+
+<h2>From source</h2>
+<p>Oh My Shell is <strong>not on crates.io</strong>. Install it from the repository; this needs a recent stable Rust toolchain:</p>
+<pre class="code"><code>cargo install --locked --git {{repo}} omsh-cli</code></pre>
+<p>The package is called <code>omsh-cli</code> and the program it builds is <code>oh-my-shell</code>.</p>
+
+<h2>What the checksum protects, and what it does not</h2>
+<p>The install script and <code>omsh update</code> compare every download with <code>sha256.sum</code> before anything is unpacked or run. <strong>That catches a corrupted or truncated download. It does not prove who made the file.</strong> <code>sha256.sum</code> is served from the same GitHub release as the archive, so what you trust is GitHub and the https connection to it. There are no signatures.</p>
+<p><code>install.sh</code> is not listed in <code>sha256.sum</code>. It is the program that does the checking, so a sum served next to it would prove nothing more than https already does. That is why the section above shows how to read it before you run it.</p>
+
+<h2>Using it as your shell</h2>
+<p>Start it from a terminal profile first, and use it for a while before you run <code>chsh</code>. <a href="start-modes.html">Start modes</a> explains why <code>ssh host command</code> and <code>scp</code> keep working when it is your login shell.</p>

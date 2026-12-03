@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Notifications · Oh My Shell</title>
+<meta name="description" content="The desktop notification at the end of a long command: when it appears, what it says, when it stays quiet, and how to change it.">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="fonts/omsh-serif-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/jetbrains-mono-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/site.css">
+<script src="assets/theme.js"></script>
+</head>
+<body class="doc">
+<a class="skip" href="#main">Skip to the content</a>
+<header class="top">
+<button type="button" class="btn icon" id="nav-toggle" aria-controls="sidebar" aria-expanded="false" aria-label="Open the menu" hidden>☰</button>
+<a class="brand" href="index.html"><span class="mark">❯</span><span class="name">Oh My Shell</span><span class="ver">1.1.2</span></a>
+<div class="top-actions">
+<button type="button" class="btn" id="search-open" aria-label="Search the documentation" hidden>Search <kbd>/</kbd></button>
+<button type="button" class="btn" id="theme-toggle" aria-label="Change the theme" hidden>Theme</button>
+<a class="btn" href="https://github.com/imshaid/oh-my-shell/releases">Releases</a>
+<a class="btn" href="https://github.com/imshaid/oh-my-shell">GitHub</a>
+</div>
+</header>
+<div class="progress" id="progress"></div>
+<div class="frame">
+<nav id="sidebar" class="side" aria-label="Documentation">
+<div class="side-group"><p class="side-title">Get started</p><ul>
+<li><a href="quick-start.html">Quick start</a></li>
+<li><a href="install.html">Install</a></li>
+<li><a href="start-modes.html">Start modes</a></li>
+<li><a href="update-and-uninstall.html">Update and uninstall</a></li>
+</ul></div>
+<div class="side-group"><p class="side-title">Using the shell</p><ul>
+<li><a href="language.html">The language</a></li>
+<li><a href="job-control.html">Job control</a></li>
+<li><a href="editor-and-prompt.html">Editor and prompt</a></li>
+<li><a href="history.html">History</a></li>
+<li><a href="views.html">Palette, settings and jobs</a></li>
+<li><a href="notifications.html" aria-current="page">Notifications</a></li>
+</ul></div>
+<div class="side-group"><p class="side-title">Help</p><ul>
+<li><a href="review.html">Capture review (temporary)</a></li>
+</ul></div>
+</nav>
+<main id="main" class="content">
+<article>
+<p class="eyebrow">Using the shell</p>
+<h1>Notifications</h1>
+<p class="lede">The desktop notification at the end of a long command: when it appears, what it says, when it stays quiet, and how to change it.</p>
+<p>A command that ran for 10 seconds or more ends with a desktop notification, so you can start something long, switch to another window and be told when it is over. It uses <code>notify-send</code> (the package <code>libnotify-bin</code> on Debian and Ubuntu) and needs a desktop session. Nothing is sent over the network.</p>
+
+<h2 id="what-it-says">What it says<a class="anchor" href="#what-it-says" aria-label="Link to this section">#</a></h2>
+<ul>
+<li>The title is <code>✓ Done in 12s</code> when the command succeeded, or <code>✗ Failed (status 2) after 12s</code> when it did not. Without Unicode the marks are left out. The time is in whole seconds, then minutes (<code>1m 05s</code>) and hours (<code>2h 03m</code>).</li>
+<li>The body is the line you typed, with secrets masked by the same rules the history uses, blanks and control characters made one blank, and cut to 120 characters.</li>
+</ul>
+<p>A notification shows on the desktop of your session. Depending on your desktop it can also appear on a lock screen or stay in a notification history, and the title and body are passed to <code>notify-send</code> as arguments, so for a moment another user of the machine can read them in the process list. <code>notify.enabled = false</code> turns it all off.</p>
+
+<h2 id="when-it-stays-quiet">When it stays quiet<a class="anchor" href="#when-it-stays-quiet" aria-label="Link to this section">#</a></h2>
+<ul>
+<li>The command ran for less than <code>notify.min_seconds</code> (default 10).</li>
+<li>It was ended with <kbd>Ctrl+C</kbd> or stopped with <kbd>Ctrl+Z</kbd>.</li>
+<li>It was a <code>?</code> request to the AI.</li>
+<li>The line runs a program on the skip list. The default list is the editors (<code>vi</code>, <code>vim</code>, <code>nvim</code>, <code>nano</code>, <code>emacs</code>, <code>micro</code>, <code>hx</code>), the pagers and viewers (<code>less</code>, <code>more</code>, <code>most</code>, <code>man</code>, <code>info</code>), remote and monitoring programs (<code>ssh</code>, <code>mosh</code>, <code>top</code>, <code>htop</code>, <code>btop</code>, <code>watch</code>), the multiplexers (<code>tmux</code>, <code>screen</code>) and the shells (<code>sh</code>, <code>bash</code>, <code>zsh</code>, <code>fish</code>, <code>oh-my-shell</code>), because a long run there is a person working in them. The shell looks through an alias and through wrappers such as <code>sudo</code>, so <code>alias e=vim</code> makes <code>e file</code> quiet too. It does not look inside a function you wrote, or inside <code>$EDITOR</code> or a <code>-c</code> string.</li>
+<li>There is no way to show it: an ssh session, no desktop session (no <code>DISPLAY</code> or <code>WAYLAND_DISPLAY</code>), no session bus, or no <code>notify-send</code>. The shell says so once, as a one-line message at the prompt: <code>Desktop notification not shown: …</code> with the reason.</li>
+</ul>
+<p>Only one notification is shown at a time: one that arrives while another is still on the screen (up to two seconds) is dropped without a message.</p>
+
+<h2 id="settings">Settings<a class="anchor" href="#settings" aria-label="Link to this section">#</a></h2>
+<div class="tablewrap"><table>
+<thead><tr><th>Key</th><th>Default</th><th>What it does</th></tr></thead>
+<tbody>
+<tr><td><code>notify.enabled</code></td><td><code>true</code></td><td>Switches notifications on or off. It can be changed in the settings view.</td></tr>
+<tr><td><code>notify.min_seconds</code></td><td><code>10</code></td><td>How long a command must run, from 1 to 86400.</td></tr>
+<tr><td><code>notify.ignore</code></td><td>the list above</td><td>Programs that never notify. Setting it replaces the list: <code>ignore = ["vim", "ssh"]</code>.</td></tr>
+</tbody></table></div>
+<p>The time that counts is the time from when you pressed <kbd>Enter</kbd>, so for a dangerous line that waited at the safety question it includes the time you spent thinking. For <code>fg</code> it is the time the job ran in the foreground.</p>
+</article>
+<nav class="pager" aria-label="Previous and next page">
+<a class="prev" rel="prev" href="views.html"><span>Previous</span>Palette, settings and jobs</a>
+<a class="next" rel="next" href="review.html"><span>Next</span>Capture review (temporary)</a>
+</nav>
+</main>
+<aside class="rail" aria-label="On this page"><p class="rail-title">On this page</p><ul>
+<li class="l2"><a href="#what-it-says">What it says</a></li>
+<li class="l2"><a href="#when-it-stays-quiet">When it stays quiet</a></li>
+<li class="l2"><a href="#settings">Settings</a></li>
+</ul></aside>
+</div>
+<footer class="foot">
+<div class="prefs" id="prefs"></div>
+<p class="promise">No tracking, no cookies, nothing loaded from another host. If you change them, the theme, the animations and the replay speed are remembered in this browser only (<code>localStorage</code>, the keys <code>omsh-theme</code>, <code>omsh-motion</code> and <code>omsh-speed</code>); nothing is sent anywhere. Without JavaScript every page and every terminal is shown in full.</p>
+<p class="promise">Typefaces: Omsh Serif (a subset of Source Serif 4 by Adobe, renamed as its license asks) and JetBrains Mono, served from this site under the SIL Open Font License (<a href="fonts/LICENSE-Omsh-Serif.txt">Omsh Serif</a>, <a href="fonts/LICENSE-JetBrains-Mono.txt">JetBrains Mono</a>). Oh My Shell is MIT-licensed; <a class="ext" href="https://github.com/imshaid/oh-my-shell">the source is on GitHub</a>.</p>
+</footer>
+<script src="assets/site.js" defer></script>
+</body>
+</html>

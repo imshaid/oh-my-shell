@@ -1,0 +1,40 @@
+title: The language
+description: The POSIX shell language Oh My Shell runs, what it refuses on purpose, and how errors and exit statuses look.
+group: Using the shell
+---
+<p>The interactive language is a POSIX-compatible subset. The project's test suite runs the same input through this shell and through <code>/bin/sh</code> (<code>dash</code> on Debian and Ubuntu) and compares the output and the exit status; in a few places it follows bash on purpose. What the shell does not support, it says so, and runs nothing from that line.</p>
+
+<h2>What is supported</h2>
+<ul>
+<li><strong>Commands:</strong> simple commands and assignment prefixes (<code>FOO=1 cmd</code>), quoting (<code>'…'</code>, <code>"…"</code>, backslash), <code>|</code>, <code>;</code>, <code>&amp;&amp;</code>, <code>||</code>, <code>&amp;</code>, <code>!</code>, <code>( … )</code> and <code>{ …; }</code>.</li>
+<li><strong>Redirections:</strong> <code>&lt;</code>, <code>&gt;</code>, <code>&gt;&gt;</code>, <code>n&gt;</code>, <code>n&lt;</code>, <code>2&gt;&amp;1</code>, <code>&gt;&amp;2</code>, <code>n&gt;&amp;-</code>, <code>&lt;&gt;</code>, <code>&gt;|</code>, <code>&amp;&gt;</code>, <code>&amp;&gt;&gt;</code>, here-documents (<code>&lt;&lt;EOF</code>, quoted or not) and here-strings (<code>&lt;&lt;&lt;</code>).</li>
+<li><strong>Expansions:</strong> <code>~</code>, <code>$var</code>, <code>${var}</code> with <code>:-</code>, <code>:=</code>, <code>:?</code>, <code>:+</code>, <code>#</code>, <code>##</code>, <code>%</code>, <code>%%</code>, <code>${#var}</code>, the special parameters (<code>$? $$ $! $0 $# $@ $* $1 …</code>), <code>$(…)</code> and backticks, <code>$((…))</code> with integers, field splitting on <code>IFS</code>, globbing (<code>*</code>, <code>?</code>, <code>[…]</code>) and quote removal.</li>
+<li><strong>Control flow:</strong> <code>if</code>, <code>while</code>, <code>until</code>, <code>for</code>, <code>case</code>, functions, aliases and comments.</li>
+</ul>
+<p>The builtins are listed in the <a href="{{repo}}/blob/main/docs/commands.md#builtins">command reference</a>.</p>
+
+<h2>Pipes and redirections</h2>
+@term lang-pipes 1-17 | A pipeline into a redirection, a file as input, and stderr joined to stdout.
+
+<h2>Expansions</h2>
+@term lang-expand | Defaults and string operators, arithmetic and substitution, a glob, and the positional parameters.
+
+<h2>Here-documents</h2>
+<p>Lines of a here-document are read under the continuation prompt <code>&gt;</code>. The delimiter can be quoted to stop expansion.</p>
+@term lang-heredoc
+
+<h2>Loops, functions and case</h2>
+<p>An unfinished command makes <kbd>Enter</kbd> wait for more instead of running: an open quote, <code>if</code> without <code>fi</code>, an open brace.</p>
+@term lang-compound
+
+<h2>What is not supported</h2>
+<p>Arrays, <code>[[ ]]</code>, process substitution <code>&lt;( )</code>, brace expansion <code>{a,b}</code>, <code>select</code>, coprocesses, <code>shopt</code>, and bash-only parameter forms such as <code>${var//a/b}</code>. When you type one, the shell points at the place in the line, says what it is, gives a hint, and runs nothing. The exit status is 2.</p>
+@term unsupported-array
+@term unsupported-other 2-28 | Brace expansion and [[ ]] get the same treatment. The hints say what to use instead.
+<p>Run a script that needs these with <code>bash script.sh</code>.</p>
+
+<h2>Errors and exit statuses</h2>
+<p>A command that is not found has status 127 and, when a similar name exists, a suggestion. A file that cannot be run has status 126. Otherwise the status is the one the command returned. The header of the next prompt shows the last status at the right, and <code>$?</code> holds it.</p>
+@term errors
+<p>The suggestion comes from the programs on your <code>PATH</code> and the shell's builtins. It is computed locally, and only for lines you typed at the prompt.</p>
+<p>A program ended by a signal is reported with the signal's name and has status 128 plus the signal number: 130 for <kbd>Ctrl+C</kbd>, 148 for <kbd>Ctrl+Z</kbd>. <a href="job-control.html">Job control</a> shows both.</p>

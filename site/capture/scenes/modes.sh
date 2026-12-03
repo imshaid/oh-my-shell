@@ -1,6 +1,6 @@
 # The ways to start the shell without a prompt: -c, a script, input from a pipe, --no-ai.
 TITLE="Start modes"
-ROWS=24
+ROWS=32
 fixture
 boot
 run "oh-my-shell -c 'echo \"command: \$0, argument: \$1\"' demo one"

@@ -1,0 +1,179 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Install · Oh My Shell</title>
+<meta name="description" content="Every way to install Oh My Shell on Linux, the installer&#39;s options, and what the checksum protects.">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="fonts/omsh-serif-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/jetbrains-mono-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/site.css">
+<script src="assets/theme.js"></script>
+</head>
+<body class="doc">
+<a class="skip" href="#main">Skip to the content</a>
+<header class="top">
+<button type="button" class="btn icon" id="nav-toggle" aria-controls="sidebar" aria-expanded="false" aria-label="Open the menu" hidden>☰</button>
+<a class="brand" href="index.html"><span class="mark">❯</span><span class="name">Oh My Shell</span><span class="ver">1.1.2</span></a>
+<div class="top-actions">
+<button type="button" class="btn" id="search-open" aria-label="Search the documentation" hidden>Search <kbd>/</kbd></button>
+<button type="button" class="btn" id="theme-toggle" aria-label="Change the theme" hidden>Theme</button>
+<a class="btn" href="https://github.com/imshaid/oh-my-shell/releases">Releases</a>
+<a class="btn" href="https://github.com/imshaid/oh-my-shell">GitHub</a>
+</div>
+</header>
+<div class="progress" id="progress"></div>
+<div class="frame">
+<nav id="sidebar" class="side" aria-label="Documentation">
+<div class="side-group"><p class="side-title">Get started</p><ul>
+<li><a href="quick-start.html">Quick start</a></li>
+<li><a href="install.html" aria-current="page">Install</a></li>
+<li><a href="start-modes.html">Start modes</a></li>
+<li><a href="update-and-uninstall.html">Update and uninstall</a></li>
+</ul></div>
+<div class="side-group"><p class="side-title">Using the shell</p><ul>
+<li><a href="language.html">The language</a></li>
+<li><a href="job-control.html">Job control</a></li>
+<li><a href="editor-and-prompt.html">Editor and prompt</a></li>
+<li><a href="history.html">History</a></li>
+<li><a href="views.html">Palette, settings and jobs</a></li>
+<li><a href="notifications.html">Notifications</a></li>
+</ul></div>
+<div class="side-group"><p class="side-title">Help</p><ul>
+<li><a href="review.html">Capture review (temporary)</a></li>
+</ul></div>
+</nav>
+<main id="main" class="content">
+<article>
+<p class="eyebrow">Get started</p>
+<h1>Install</h1>
+<p class="lede">Every way to install Oh My Shell on Linux, the installer&#39;s options, and what the checksum protects.</p>
+<p>Oh My Shell runs on Linux only. The release files are built for <strong>x86_64</strong> and <strong>aarch64</strong> and need <strong>glibc 2.35 or newer</strong>. <code>getconf GNU_LIBC_VERSION</code> prints yours, and the installer reads the same value. A system with musl (Alpine, for example) is not supported by the release files: build from source there.</p>
+
+<h2 id="the-install-script">The install script<a class="anchor" href="#the-install-script" aria-label="Link to this section">#</a></h2>
+<pre class="code"><code>curl -fsSL https://github.com/imshaid/oh-my-shell/releases/latest/download/install.sh | sh</code></pre>
+<p>The script finds the newest release, downloads the archive for your CPU and the release's <code>sha256.sum</code>, compares them before anything is unpacked, runs the new program once with <code>--version</code>, and puts it in <code>~/.local/bin</code>. It also makes the short name <code>omsh</code> beside it, when that name is free. Another file called <code>omsh</code> is left alone, with a warning.</p>
+<figure class="term" data-cols="100" data-rows="20" data-cmds="curl -fsSL https://github.com/imshaid/oh-my-shell/releases/latest/download/install.sh | sh">
+<div class="tbar"><span class="tdots"></span><span class="ttitle">The installer</span><span class="tsize">100 × 20</span></div>
+<pre class="tbody" tabindex="0" aria-label="Terminal: The installer"><span class="r t"><span class="p">❯ </span><span class="y">curl -fsSL https://github.com/imshaid/oh-my-shell/releases/latest/download/install.sh | sh</span></span>
+<span class="r"></span>
+<span class="r">  <span class="f6">Oh My Shell</span> · installer</span>
+<span class="r"></span>
+<span class="r">  <span class="f2">✓</span> <span class="fa">platform    </span> linux x86_64, glibc 2.36</span>
+<span class="r">  <span class="f2">✓</span> <span class="fa">release     </span> v1.1.2</span>
+<span class="r">  <span class="f2">✓</span> <span class="fa">downloaded  </span> 6.6 MB in 1.5 s (4.3 MB/s)</span>
+<span class="r">  <span class="f2">✓</span> <span class="fa">checksum    </span> sha256 OK</span>
+<span class="r">  <span class="f2">✓</span> <span class="fa">installed   </span> /home/user/.local/bin/oh-my-shell</span>
+<span class="r">  <span class="f2">✓</span> <span class="fa">verified    </span> starts in 1.1 ms (mean of 10 runs)</span>
+<span class="r">To list it as a login shell (needed for chsh), run:</span>
+<span class="r">  echo /home/user/.local/bin/oh-my-shell | sudo tee -a /etc/shells</span>
+<span class="r"></span>
+<span class="r">  <span class="fa">╭─ Next ─────────────────────────────────────────────────────╮</span></span>
+<span class="r">  <span class="fa">│</span> <span class="f6">omsh          </span> try it now (your login shell is unchanged)  <span class="fa">│</span></span>
+<span class="r">  <span class="fa">│</span> <span class="f6">omsh tour     </span> a one-minute walk through what it does      <span class="fa">│</span></span>
+<span class="r">  <span class="fa">│</span> <span class="f6">omsh ai setup </span> optional: connect an AI model               <span class="fa">│</span></span>
+<span class="r">  <span class="fa">│</span> <span class="f6">omsh update   </span> install a newer release, checked first      <span class="fa">│</span></span>
+<span class="r">  <span class="fa">╰────────────────────────────────────────────────────────────╯</span></span>
+<span class="r">❯</span></pre>
+<figcaption>The installer in a Debian 12 container. The speeds, times and glibc version are from that one run.</figcaption>
+</figure>
+<p>The script never runs <code>chsh</code>, never edits your shell's startup files, and touches <code>/etc/shells</code> only when you pass <code>--add-to-shells</code>. Without that option it prints the line you would run yourself.</p>
+
+<h3 id="options">Options<a class="anchor" href="#options" aria-label="Link to this section">#</a></h3>
+<p>Pass options after <code>sh -s --</code>, for example <code>curl -fsSL … | sh -s -- --version 1.1.1</code>.</p>
+<div class="tablewrap"><table>
+<thead><tr><th>Option</th><th>What it does</th></tr></thead>
+<tbody>
+<tr><td><code>--version X.Y.Z</code></td><td>Install that release instead of the latest.</td></tr>
+<tr><td><code>--system</code></td><td>Install to <code>/usr/local/bin</code> (uses <code>sudo</code> when it needs to).</td></tr>
+<tr><td><code>--bin-dir DIR</code></td><td>Install to <code>DIR</code>.</td></tr>
+<tr><td><code>--add-to-shells</code></td><td>Add the shell to <code>/etc/shells</code> (uses <code>sudo</code> when not root).</td></tr>
+<tr><td><code>--archive FILE --sums FILE</code></td><td>Use local files and download nothing (meant for tests).</td></tr>
+<tr><td><code>--base-url URL</code></td><td>The folder that holds the release files (meant for tests). The address must start with <code>https://</code>, or with <code>http://</code> and then <code>127.0.0.1</code>, <code>localhost</code> or <code>[::1]</code>.</td></tr>
+<tr><td><code>-h</code>, <code>--help</code></td><td>Print the options.</td></tr>
+</tbody></table></div>
+<figure class="term" data-cols="100" data-rows="17" data-cmds="u=https://github.com/imshaid/oh-my-shell/releases/latest/download
+curl -fsSL $u/install.sh | sh -s -- --help">
+<div class="tbar"><span class="tdots"></span><span class="ttitle">The installer&#39;s options</span><span class="tsize">100 × 17</span></div>
+<pre class="tbody" tabindex="0" aria-label="Terminal: The installer&#39;s options"><span class="r t"><span class="p">❯ </span><span class="y">u=https://github.com/imshaid/oh-my-shell/releases/latest/download</span></span>
+<span class="r t"><span class="p">❯ </span><span class="y">curl -fsSL $u/install.sh | sh -s -- --help</span></span>
+<span class="r">usage: install.sh [options]</span>
+<span class="r"></span>
+<span class="r">Installs Oh My Shell from the latest GitHub release into ~/.local/bin.</span>
+<span class="r"></span>
+<span class="r">  --version X.Y.Z     install that release instead of the latest</span>
+<span class="r">  --system            install to /usr/local/bin (uses sudo when not root)</span>
+<span class="r">  --bin-dir DIR       install to DIR</span>
+<span class="r">  --add-to-shells     add the shell to /etc/shells (uses sudo when not root)</span>
+<span class="r">  --archive FILE --sums FILE   use local files, no download (for tests)</span>
+<span class="r">  --base-url URL      directory that holds the assets (https, or http on this computer)</span>
+<span class="r">  -h, --help          this text</span>
+<span class="r"></span>
+<span class="r">It checks the download against the release&#39;s sha256.sum, runs the new binary once, and</span>
+<span class="r">makes an `omsh` link. It never runs chsh and never edits your shell&#39;s startup files.</span>
+<span class="r">❯</span></pre>
+<figcaption>The script&#39;s own help, read from the release with the same curl.</figcaption>
+</figure>
+
+<h3 id="what-the-installer-shows">What the installer shows<a class="anchor" href="#what-the-installer-shows" aria-label="Link to this section">#</a></h3>
+<p>On a terminal the installer shows a header, a spinner for each step that settles into <code>✓</code>, a real download line (percent and speed, only when the server says how big the file is) and, at the end, the time the new program took for <code>--version</code>, measured by running it ten times. A pipe, a file or <code>TERM=dumb</code> gets one plain line for each step and no escape codes. A failed step is settled into <code>✘</code> with its label on its own line, and the message follows. <code>NO_COLOR</code> removes the colors, a locale that is not UTF-8 gives ASCII symbols, and <code>OMSH_MOTION=off</code> removes the spinner.</p>
+
+<h3 id="a-stricter-download-or-reading-the-script-first">A stricter download, or reading the script first<a class="anchor" href="#a-stricter-download-or-reading-the-script-first" aria-label="Link to this section">#</a></h3>
+<p>Add <code>--proto '=https' --tlsv1.2</code> after <code>curl</code>: the first lets curl start only with an https address, the second refuses TLS older than 1.2. To read the script before it runs, download it as a file and run that:</p>
+<pre class="code"><code>curl -fsSLO https://github.com/imshaid/oh-my-shell/releases/latest/download/install.sh
+sh install.sh</code></pre>
+
+<h3 id="the-path-note">The PATH note<a class="anchor" href="#the-path-note" aria-label="Link to this section">#</a></h3>
+<p>If <code>~/.local/bin</code> is not in your <code>PATH</code>, the installer prints the line to add for your shell: <code>fish_add_path ~/.local/bin</code> for fish, an <code>export PATH=…</code> line and the name of the startup file for bash and zsh, and the generic <code>export</code> line for any other shell. It only prints it. It never edits a startup file for you.</p>
+
+<h2 id="a-deb-package">A .deb package<a class="anchor" href="#a-deb-package" aria-label="Link to this section">#</a></h2>
+<p>For Debian and Ubuntu, download <code>oh-my-shell_&lt;version&gt;-1_amd64.deb</code> (or <code>_arm64.deb</code>) from the <a href="https://github.com/imshaid/oh-my-shell/releases">releases page</a> and install it:</p>
+<pre class="code"><code>sudo apt install ./oh-my-shell_*.deb</code></pre>
+<p>It installs <code>/usr/bin/oh-my-shell</code> and <code>/usr/bin/omsh</code>, adds the shell to <code>/etc/shells</code>, and depends on <code>ca-certificates</code>. It never runs <code>chsh</code>. Remove it with <code>sudo apt remove oh-my-shell</code>. <code>omsh update</code> refuses to replace a copy that apt owns; see <a href="update-and-uninstall.html">Update and uninstall</a>.</p>
+
+<h2 id="the-release-archive">The release archive<a class="anchor" href="#the-release-archive" aria-label="Link to this section">#</a></h2>
+<p>Each release has one archive for each CPU, <code>oh-my-shell-x86_64-unknown-linux-gnu.tar.gz</code> and <code>oh-my-shell-aarch64-unknown-linux-gnu.tar.gz</code>, and a file <code>sha256.sum</code> with the SHA-256 of every archive and package. An archive holds the program, the license, the README and the third-party license list. To install it by hand, download the archive and <code>sha256.sum</code> from the <a href="https://github.com/imshaid/oh-my-shell/releases">releases page</a>, check the sum, and copy the program to a folder in your <code>PATH</code>:</p>
+<pre class="code"><code>sha256sum --check --ignore-missing sha256.sum
+tar -xzf oh-my-shell-x86_64-unknown-linux-gnu.tar.gz
+install -m 755 oh-my-shell-x86_64-unknown-linux-gnu/oh-my-shell ~/.local/bin/</code></pre>
+
+<h2 id="from-source">From source<a class="anchor" href="#from-source" aria-label="Link to this section">#</a></h2>
+<p>Oh My Shell is <strong>not on crates.io</strong>. Install it from the repository; this needs a recent stable Rust toolchain:</p>
+<pre class="code"><code>cargo install --locked --git https://github.com/imshaid/oh-my-shell omsh-cli</code></pre>
+<p>The package is called <code>omsh-cli</code> and the program it builds is <code>oh-my-shell</code>.</p>
+
+<h2 id="what-the-checksum-protects-and-what-it-does-not">What the checksum protects, and what it does not<a class="anchor" href="#what-the-checksum-protects-and-what-it-does-not" aria-label="Link to this section">#</a></h2>
+<p>The install script and <code>omsh update</code> compare every download with <code>sha256.sum</code> before anything is unpacked or run. <strong>That catches a corrupted or truncated download. It does not prove who made the file.</strong> <code>sha256.sum</code> is served from the same GitHub release as the archive, so what you trust is GitHub and the https connection to it. There are no signatures.</p>
+<p><code>install.sh</code> is not listed in <code>sha256.sum</code>. It is the program that does the checking, so a sum served next to it would prove nothing more than https already does. That is why the section above shows how to read it before you run it.</p>
+
+<h2 id="using-it-as-your-shell">Using it as your shell<a class="anchor" href="#using-it-as-your-shell" aria-label="Link to this section">#</a></h2>
+<p>Start it from a terminal profile first, and use it for a while before you run <code>chsh</code>. <a href="start-modes.html">Start modes</a> explains why <code>ssh host command</code> and <code>scp</code> keep working when it is your login shell.</p>
+</article>
+<nav class="pager" aria-label="Previous and next page">
+<a class="prev" rel="prev" href="quick-start.html"><span>Previous</span>Quick start</a>
+<a class="next" rel="next" href="start-modes.html"><span>Next</span>Start modes</a>
+</nav>
+</main>
+<aside class="rail" aria-label="On this page"><p class="rail-title">On this page</p><ul>
+<li class="l2"><a href="#the-install-script">The install script</a></li>
+<li class="l3"><a href="#options">Options</a></li>
+<li class="l3"><a href="#what-the-installer-shows">What the installer shows</a></li>
+<li class="l3"><a href="#a-stricter-download-or-reading-the-script-first">A stricter download, or reading the script first</a></li>
+<li class="l3"><a href="#the-path-note">The PATH note</a></li>
+<li class="l2"><a href="#a-deb-package">A .deb package</a></li>
+<li class="l2"><a href="#the-release-archive">The release archive</a></li>
+<li class="l2"><a href="#from-source">From source</a></li>
+<li class="l2"><a href="#what-the-checksum-protects-and-what-it-does-not">What the checksum protects, and what it does not</a></li>
+<li class="l2"><a href="#using-it-as-your-shell">Using it as your shell</a></li>
+</ul></aside>
+</div>
+<footer class="foot">
+<div class="prefs" id="prefs"></div>
+<p class="promise">No tracking, no cookies, nothing loaded from another host. If you change them, the theme, the animations and the replay speed are remembered in this browser only (<code>localStorage</code>, the keys <code>omsh-theme</code>, <code>omsh-motion</code> and <code>omsh-speed</code>); nothing is sent anywhere. Without JavaScript every page and every terminal is shown in full.</p>
+<p class="promise">Typefaces: Omsh Serif (a subset of Source Serif 4 by Adobe, renamed as its license asks) and JetBrains Mono, served from this site under the SIL Open Font License (<a href="fonts/LICENSE-Omsh-Serif.txt">Omsh Serif</a>, <a href="fonts/LICENSE-JetBrains-Mono.txt">JetBrains Mono</a>). Oh My Shell is MIT-licensed; <a class="ext" href="https://github.com/imshaid/oh-my-shell">the source is on GitHub</a>.</p>
+</footer>
+<script src="assets/site.js" defer></script>
+</body>
+</html>

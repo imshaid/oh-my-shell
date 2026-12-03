@@ -293,25 +293,40 @@ fn split_at_cell(row: &Row, cells: usize) -> (Vec<Span>, Vec<Span>) {
     (before, after)
 }
 
-/// The rows `range` (1-based, inclusive) of `capture`, or all of them.
+/// The rows of `capture` named by `ranges` (1-based, inclusive, in order, not overlapping), or
+/// all of them when `ranges` is empty. Rows between two ranges are left out, so a panel can lose
+/// a row from its middle and keep its border.
 ///
 /// # Errors
-/// A range outside the capture.
-pub fn select(capture: &Capture, range: Option<(usize, usize)>) -> Result<&[Row], String> {
-    let (from, to) = range.unwrap_or((1, capture.rows.len()));
-    if from == 0 || from > to || to > capture.rows.len() {
-        return Err(format!(
-            "rows {from}-{to} are outside the capture ({} rows)",
-            capture.rows.len()
-        ));
+/// A range outside the capture, out of order or overlapping another.
+pub fn select<'a>(capture: &'a Capture, ranges: &[(usize, usize)]) -> Result<Vec<&'a Row>, String> {
+    let all = [(1, capture.rows.len())];
+    let ranges = if ranges.is_empty() { &all[..] } else { ranges };
+    let mut rows = Vec::new();
+    let mut last = 0;
+    for &(from, to) in ranges {
+        if from == 0 || from > to || to > capture.rows.len() {
+            return Err(format!(
+                "rows {from}-{to} are outside the capture ({} rows)",
+                capture.rows.len()
+            ));
+        }
+        if from <= last {
+            return Err(format!(
+                "rows {from}-{to}: ranges must be in order and must not overlap"
+            ));
+        }
+        rows.extend(&capture.rows[from - 1..to]);
+        last = to;
     }
-    Ok(&capture.rows[from - 1..to])
+    Ok(rows)
 }
 
 /// The commands a person typed in the rows, in order (what the copy button copies).
 #[must_use]
-pub fn commands(rows: &[Row]) -> Vec<String> {
+pub fn commands(rows: &[&Row]) -> Vec<String> {
     rows.iter()
+        .copied()
         .filter_map(|row| row.typed.map(|cells| (row, cells)))
         .map(|(row, cells)| {
             let (_, typed) = split_at_cell(row, cells);
@@ -326,18 +341,18 @@ pub fn commands(rows: &[Row]) -> Vec<String> {
         .collect()
 }
 
-/// The HTML of a terminal window for the rows `range` of `capture`.
+/// The HTML of a terminal window for the rows `ranges` of `capture` (see [`select`]).
 ///
 /// # Errors
 /// A range outside the capture.
 pub fn render(
     capture: &Capture,
-    range: Option<(usize, usize)>,
+    ranges: &[(usize, usize)],
     caption: &str,
 ) -> Result<String, String> {
-    let rows = select(capture, range)?;
+    let rows = select(capture, ranges)?;
     let mut body = Vec::new();
-    for row in rows {
+    for row in &rows {
         match row.typed {
             Some(cells) => {
                 let (prompt, typed) = split_at_cell(row, cells);
@@ -353,7 +368,7 @@ pub fn render(
             )),
         }
     }
-    let cmds = commands(rows).join("\n");
+    let cmds = commands(&rows).join("\n");
     let mut html = format!(
         "<figure class=\"term\" data-cols=\"{}\" data-rows=\"{}\" data-cmds=\"{}\">\n",
         capture.cols,
@@ -393,7 +408,10 @@ mod tests {
         assert_eq!(capture.rows[0].plain(), "❯ ls -l");
         assert_eq!(capture.rows[1].spans[0].style.fg, Some(4));
         assert!(capture.rows[1].spans[0].style.bold);
-        assert_eq!(commands(&capture.rows), ["ls -l"]);
+        assert_eq!(
+            commands(&capture.rows.iter().collect::<Vec<_>>()),
+            ["ls -l"]
+        );
     }
 
     #[test]
@@ -426,14 +444,14 @@ mod tests {
         let capture =
             parse("%title t\n%cols 9\n.|\u{1b}[7mab\u{1b}[0m\n.|\u{1b}[31;7mcd\u{1b}[0m\n")
                 .unwrap();
-        let html = render(&capture, None, "").unwrap();
+        let html = render(&capture, &[], "").unwrap();
         assert!(html.contains("<span class=\"fk bk\">ab</span>"), "{html}");
         assert!(html.contains("<span class=\"fk b1\">cd</span>"), "{html}");
     }
 
     #[test]
     fn typed_rows_split_the_prompt_from_the_typed_text() {
-        let html = render(&parse(SAMPLE).unwrap(), None, "cap").unwrap();
+        let html = render(&parse(SAMPLE).unwrap(), &[], "cap").unwrap();
         assert!(html.contains("<span class=\"p\"><span class=\"f2\">❯</span> </span><span class=\"y\">ls -l</span>"), "{html}");
         assert!(html.contains("data-cmds=\"ls -l\""));
         assert!(html.contains("<figcaption>cap</figcaption>"));
@@ -442,17 +460,35 @@ mod tests {
     #[test]
     fn a_range_cuts_rows_and_must_fit() {
         let capture = parse(SAMPLE).unwrap();
-        assert_eq!(select(&capture, Some((2, 2))).unwrap().len(), 1);
-        assert!(select(&capture, Some((0, 1))).is_err());
-        assert!(select(&capture, Some((2, 3))).is_err());
-        assert!(select(&capture, Some((2, 1))).is_err());
-        assert!(commands(select(&capture, Some((2, 2))).unwrap()).is_empty());
+        assert_eq!(select(&capture, &[(2, 2)]).unwrap().len(), 1);
+        assert_eq!(select(&capture, &[]).unwrap().len(), 2);
+        assert!(select(&capture, &[(0, 1)]).is_err());
+        assert!(select(&capture, &[(2, 3)]).is_err());
+        assert!(select(&capture, &[(2, 1)]).is_err());
+        assert!(commands(&select(&capture, &[(2, 2)]).unwrap()).is_empty());
+    }
+
+    #[test]
+    fn several_ranges_leave_out_the_rows_between_them() {
+        let capture = parse("%title t\n%cols 9\n.|a\n.|b\n.|c\n.|d\n").unwrap();
+        let rows = select(&capture, &[(1, 1), (3, 4)]).unwrap();
+        let text: Vec<String> = rows.iter().map(|row| row.plain()).collect();
+        assert_eq!(text, ["a", "c", "d"]);
+        let html = render(&capture, &[(1, 1), (3, 4)], "").unwrap();
+        assert!(
+            html.contains("data-rows=\"3\"") && !html.contains(">b<"),
+            "{html}"
+        );
+        // Out of order, overlapping and touching ranges are mistakes.
+        assert!(select(&capture, &[(3, 4), (1, 1)]).is_err());
+        assert!(select(&capture, &[(1, 2), (2, 3)]).is_err());
+        assert!(select(&capture, &[(1, 2), (2, 2)]).is_err());
     }
 
     #[test]
     fn text_is_escaped() {
         let capture = parse("%title <t>\n%cols 20\n.|a < b & c\n").unwrap();
-        let html = render(&capture, None, "").unwrap();
+        let html = render(&capture, &[], "").unwrap();
         assert!(html.contains("a &lt; b &amp; c"));
         assert!(html.contains("&lt;t&gt;"));
     }

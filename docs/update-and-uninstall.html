@@ -1,0 +1,196 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Update and uninstall · Oh My Shell</title>
+<meta name="description" content="How omsh update checks and installs a release, the optional daily check, omsh status, and how omsh uninstall removes things.">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="fonts/omsh-serif-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/jetbrains-mono-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/site.css">
+<script src="assets/theme.js"></script>
+</head>
+<body class="doc">
+<a class="skip" href="#main">Skip to the content</a>
+<header class="top">
+<button type="button" class="btn icon" id="nav-toggle" aria-controls="sidebar" aria-expanded="false" aria-label="Open the menu" hidden>☰</button>
+<a class="brand" href="index.html"><span class="mark">❯</span><span class="name">Oh My Shell</span><span class="ver">1.1.2</span></a>
+<div class="top-actions">
+<button type="button" class="btn" id="search-open" aria-label="Search the documentation" hidden>Search <kbd>/</kbd></button>
+<button type="button" class="btn" id="theme-toggle" aria-label="Change the theme" hidden>Theme</button>
+<a class="btn" href="https://github.com/imshaid/oh-my-shell/releases">Releases</a>
+<a class="btn" href="https://github.com/imshaid/oh-my-shell">GitHub</a>
+</div>
+</header>
+<div class="progress" id="progress"></div>
+<div class="frame">
+<nav id="sidebar" class="side" aria-label="Documentation">
+<div class="side-group"><p class="side-title">Get started</p><ul>
+<li><a href="quick-start.html">Quick start</a></li>
+<li><a href="install.html">Install</a></li>
+<li><a href="start-modes.html">Start modes</a></li>
+<li><a href="update-and-uninstall.html" aria-current="page">Update and uninstall</a></li>
+</ul></div>
+<div class="side-group"><p class="side-title">Using the shell</p><ul>
+<li><a href="language.html">The language</a></li>
+<li><a href="job-control.html">Job control</a></li>
+<li><a href="editor-and-prompt.html">Editor and prompt</a></li>
+<li><a href="history.html">History</a></li>
+<li><a href="views.html">Palette, settings and jobs</a></li>
+<li><a href="notifications.html">Notifications</a></li>
+</ul></div>
+<div class="side-group"><p class="side-title">Help</p><ul>
+<li><a href="review.html">Capture review (temporary)</a></li>
+</ul></div>
+</nav>
+<main id="main" class="content">
+<article>
+<p class="eyebrow">Get started</p>
+<h1>Update and uninstall</h1>
+<p class="lede">How omsh update checks and installs a release, the optional daily check, omsh status, and how omsh uninstall removes things.</p>
+<h2 id="update">Update<a class="anchor" href="#update" aria-label="Link to this section">#</a></h2>
+<p><code>omsh update</code> replaces the program with the newest release. In order, it:</p>
+<ol>
+<li>looks at where the running program is, before it uses the network (see "What it refuses" below);</li>
+<li>finds the newest release, from where GitHub's <code>releases/latest</code> address redirects (the GitHub API is not used), and stops with "is the newest release" when that is not newer than the one you run: it never downgrades;</li>
+<li>downloads the archive for your CPU and the release's <code>sha256.sum</code>, and compares the two before anything is unpacked (<a href="install.html#what-the-checksum-protects-and-what-it-does-not">what that protects</a>);</li>
+<li>unpacks the one program file and writes it next to the old one as <code>.oh-my-shell.update-&lt;number&gt;</code>, so you need the right to write in that folder (if you do not have it, the command says so and suggests running it with that right);</li>
+<li>runs the new file once with <code>--version</code> and requires it to name the new version; and only then</li>
+<li>renames it over the old one.</li>
+</ol>
+<p>If a step fails, the old file is left as it was and the temporary file is removed. A shell that is already running keeps the old file until you restart it, and the command ends by saying so. The progress lines go to standard error.</p>
+
+<h3 id="only-look-omsh-update-check">Only look: omsh update --check<a class="anchor" href="#only-look-omsh-update-check" aria-label="Link to this section">#</a></h3>
+<p><code>omsh update --check</code> installs nothing and does not look at where the program is. It prints <code>Oh My Shell N is available (you have M). Run: omsh update</code>, or says that you have the newest release.</p>
+<figure class="term" data-cols="100" data-rows="8" data-cmds="omsh update --check">
+<div class="tbar"><span class="tdots"></span><span class="ttitle">omsh update --check</span><span class="tsize">100 × 8</span></div>
+<pre class="tbody" tabindex="0" aria-label="Terminal: omsh update --check"><span class="r"><span class="f4">~/demo</span> (main*)</span>
+<span class="r t"><span class="p">❯ </span><span class="y"><span class="f2">omsh</span> update <span class="f6">--check</span></span></span>
+<span class="r">Looking for the latest release...</span>
+<span class="r">Oh My Shell 1.1.2 is the newest release.</span>
+<span class="r"></span>
+<span class="r"><span class="fa">───────────────────────────────────────────────────────────────────────────────────────────────────</span></span>
+<span class="r"><span class="f4">~/demo</span> (main*)                                                                              <span class="f2">✓ 370 ms</span></span>
+<span class="r">❯</span></pre>
+<figcaption>Recorded when 1.1.2 was the newest release. The time is one network round trip.</figcaption>
+</figure>
+<figure class="term" data-cols="100" data-rows="8" data-cmds="omsh update --check">
+<div class="tbar"><span class="tdots"></span><span class="ttitle">omsh update --check, offline</span><span class="tsize">100 × 8</span></div>
+<pre class="tbody" tabindex="0" aria-label="Terminal: omsh update --check, offline"><span class="r"><span class="f4">~/demo</span> (main*)</span>
+<span class="r t"><span class="p">❯ </span><span class="y"><span class="f2">omsh</span> update <span class="f6">--check</span></span></span>
+<span class="r">Looking for the latest release...</span>
+<span class="r">omsh: update: cannot reach the release server (the name could not be resolved); check the network</span>
+<span class="r"></span>
+<span class="r"><span class="fa">───────────────────────────────────────────────────────────────────────────────────────────────────</span></span>
+<span class="r"><span class="f4">~/demo</span> (main*)                                                                                   <span class="f1">✘ 1</span></span>
+<span class="r">❯</span></pre>
+<figcaption>With no network: one line that names the cause, and exit status 1.</figcaption>
+</figure>
+<p><strong>Exit status.</strong> 0 when it updated, when you already have the newest release, and for <code>--check</code> whatever it found. 1 for any failure (no network, a bad checksum, a refused place). 2 for a wrong argument. 130 when you press <kbd>Ctrl+C</kbd>.</p>
+
+<h3 id="what-it-refuses">What it refuses<a class="anchor" href="#what-it-refuses" aria-label="Link to this section">#</a></h3>
+<p>A copy that something else owns: one under <code>/usr</code> (but not <code>/usr/local</code>), <code>/bin</code> or <code>/sbin</code> (a package manager), one in the cargo bin folder (<code>$CARGO_HOME/bin</code> or <code>~/.cargo/bin</code>), and a build in a <code>target/debug</code> or <code>target/release</code> folder of a source tree. It says how to update that one instead: <code>sudo apt install ./new.deb</code>, the <code>cargo install</code> command again, or <code>install.sh</code>. Two updates running at the same moment are not guarded against each other.</p>
+
+<h2 id="the-daily-check">The daily check<a class="anchor" href="#the-daily-check" aria-label="Link to this section">#</a></h2>
+<p>It is <strong>off by default</strong>, because it needs the network. Turn it on with <code>check = true</code> under <code>[update]</code> in <code>config.toml</code> (the first-start question sets it too). The shell then asks GitHub for the name of the latest release about once a day, a moment after the prompt, and keeps the answer in a stamp file in the state folder. Nothing is downloaded.</p>
+<p>The news is shown at the <strong>next start</strong>, not in the session that asked: one line where the hint bar goes, at most once in 24 hours. <code>OMSH_NO_UPDATE_CHECK</code> set to anything but empty or <code>0</code> turns the check and its line off, and the check never runs in CI or when standard error is not a terminal.</p>
+<p><strong>An old build with the check off.</strong> If a release build is more than 60 days old and the daily check is off, the first prompt of a session says once: <code>this build is N days old · check for a new one: omsh update --check</code>. No network is used to show it. A build made without a release date, such as a <code>cargo install</code>, says nothing, because its age would be a guess.</p>
+
+<h2 id="omsh-status">omsh status<a class="anchor" href="#omsh-status" aria-label="Link to this section">#</a></h2>
+<p>One page about this installation: the version, the build date and age, whether the AI is set up (read from the settings only), whether the daily check is on and what it last found, the motion mode and what decided it, and what the terminal can do. It asks nothing and sends nothing. On a pipe it prints <code>label: value</code> lines with no escape codes.</p>
+<figure class="term" data-cols="100" data-rows="20" data-cmds="omsh status">
+<div class="tbar"><span class="tdots"></span><span class="ttitle">omsh status</span><span class="tsize">100 × 20</span></div>
+<pre class="tbody" tabindex="0" aria-label="Terminal: omsh status"><span class="r"><span class="f4">~/demo</span> (main*)</span>
+<span class="r t"><span class="p">❯ </span><span class="y"><span class="f2">omsh</span> status</span></span>
+<span class="r"><span class="f4">╭─</span> Oh My Shell status <span class="f4">─────────────────────────────────────────────────────────────────────────────</span></span>
+<span class="r">│ Version       1.1.2</span>
+<span class="r"><span class="f4">│</span> AI            not set up (omsh ai setup)</span>
+<span class="r"><span class="f4">│</span> Update check  off (omsh update --check looks once)</span>
+<span class="r"><span class="f4">│</span> Last look     never</span>
+<span class="r"><span class="f4">│</span> Motion        full (automatic)</span>
+<span class="r"><span class="f4">│</span> Terminal      tmux-256color, 100x22</span>
+<span class="r"><span class="f4">│</span> Streams       stdin tty, stdout tty, stderr tty</span>
+<span class="r"><span class="f4">│</span> Display       unicode yes, color yes</span>
+<span class="r"><span class="f4">│</span> Sync output   no</span>
+<span class="r"><span class="f4">│</span> Session       ssh no, tmux yes, CI no</span>
+<span class="r"><span class="f4">│</span> Config file   <span class="f6">/home/user/.config/oh-my-shell/config.toml</span></span>
+<span class="r"><span class="f4">│</span> State folder  <span class="f6">/home/user/.local/state/oh-my-shell</span></span>
+<span class="r"><span class="f4">╰──────────────────────────────────────────────────────────────────────────────────────────────────</span></span>
+<span class="r"></span>
+<span class="r"><span class="fa">───────────────────────────────────────────────────────────────────────────────────────────────────</span></span>
+<span class="r"><span class="f4">~/demo</span> (main*)                                                                               <span class="f2">✓ &lt;1 ms</span></span>
+<span class="r">❯</span></pre>
+<figcaption>The Build row, which says how old the build is, is left out of this capture because its text changes every day. Recorded inside tmux, so the Terminal and Session rows say so.</figcaption>
+</figure>
+
+<h2 id="uninstall">Uninstall<a class="anchor" href="#uninstall" aria-label="Link to this section">#</a></h2>
+<p>Run <code>omsh uninstall</code> from <em>another</em> shell. It is refused inside Oh My Shell, which has its history and undo journal open.</p>
+<figure class="term" data-cols="100" data-rows="8" data-cmds="omsh uninstall">
+<div class="tbar"><span class="tdots"></span><span class="ttitle">omsh uninstall</span><span class="tsize">100 × 8</span></div>
+<pre class="tbody" tabindex="0" aria-label="Terminal: omsh uninstall"><span class="r"><span class="f4">~/demo</span> (main*)</span>
+<span class="r t"><span class="p">❯ </span><span class="y"><span class="f2">omsh</span> uninstall</span></span>
+<span class="r">omsh: uninstall: it cannot run inside Oh My Shell, which has its history and undo journal open. Exit</span>
+<span class="r"> this shell and run `omsh uninstall` from another shell (bash, fish, ...)</span>
+<span class="r"></span>
+<span class="r"><span class="fa">───────────────────────────────────────────────────────────────────────────────────────────────────</span></span>
+<span class="r"><span class="f4">~/demo</span> (main*)                                                                                   <span class="f1">✘ 1</span></span>
+<span class="r">❯</span></pre>
+<figcaption>Inside Oh My Shell it refuses and says what to do.</figcaption>
+</figure>
+<p>It asks one question at a time: the program, your settings, your history, the trash with its undo journal, and the stored AI keys. Nothing is removed until every question is answered, and <kbd>Esc</kbd> or <kbd>Ctrl+C</kbd> stops with nothing removed.</p>
+<figure class="term" data-cols="100" data-rows="5" data-cmds="">
+<div class="tbar"><span class="tdots"></span><span class="ttitle">omsh uninstall</span><span class="tsize">100 × 5</span></div>
+<pre class="tbody" tabindex="0" aria-label="Terminal: omsh uninstall"><span class="r">❯ omsh uninstall</span>
+<span class="r">Oh My Shell uninstall. Nothing is removed until every question is answered; Esc or Ctrl+C stops with</span>
+<span class="r"> nothing removed.</span>
+<span class="r"></span>
+<span class="r">Remove the program /home/user/.local/bin/oh-my-shell and the link /home/user/.local/bin/omsh? [y/N]</span></pre>
+<figcaption>The first question. The program waits for an answer.</figcaption>
+</figure>
+<figure class="term" data-cols="100" data-rows="16" data-cmds="omsh uninstall">
+<div class="tbar"><span class="tdots"></span><span class="ttitle">omsh uninstall</span><span class="tsize">100 × 16</span></div>
+<pre class="tbody" tabindex="0" aria-label="Terminal: omsh uninstall"><span class="r t"><span class="p">❯ </span><span class="y">omsh uninstall</span></span>
+<span class="r">Oh My Shell uninstall. Nothing is removed until every question is answered; Esc or Ctrl+C stops with</span>
+<span class="r"> nothing removed.</span>
+<span class="r"></span>
+<span class="r">Remove the program /home/user/.local/bin/oh-my-shell and the link /home/user/.local/bin/omsh? [y/N]</span>
+<span class="r">y</span>
+<span class="r">yes</span>
+<span class="r">Remove your settings (config.toml, init.omsh, themes) in /home/user/.config/oh-my-shell? [y/N] n</span>
+<span class="r">no</span>
+<span class="r">Remove your command history (/home/user/.local/share/oh-my-shell/history.db)? [y/N] n</span>
+<span class="r">no</span>
+<span class="r">Removed /home/user/.local/bin/omsh</span>
+<span class="r">Removed /home/user/.local/bin/oh-my-shell</span>
+<span class="r">Kept: /home/user/.config/oh-my-shell, /home/user/.local/share/oh-my-shell/history.db</span>
+<span class="r">If a terminal profile still starts oh-my-shell, change it.</span>
+<span class="r">❯</span></pre>
+<figcaption>Program removed, settings and history kept, and what is left is listed.</figcaption>
+</figure>
+<p>It refuses while Oh My Shell is your login shell (change that with <code>chsh</code> first). It never edits <code>/etc/shells</code>; it tells you what to remove there. A <code>.deb</code> is removed with <code>sudo apt remove oh-my-shell</code>, and a cargo install with <code>cargo uninstall omsh-cli</code>.</p>
+<div class="note"><p>Two limits are written down in the repository's <a href="https://github.com/imshaid/oh-my-shell/blob/main/docs/user-guide.md">user guide</a> under "Known limitations": <code>omsh uninstall</code> follows a symbolic link at the config folder and empties what it points to, and if the data or state folder is the same as, or inside, the config folder, removing the program can also remove data you said no to. Read its questions against your folder layout first.</p></div>
+</article>
+<nav class="pager" aria-label="Previous and next page">
+<a class="prev" rel="prev" href="start-modes.html"><span>Previous</span>Start modes</a>
+<a class="next" rel="next" href="language.html"><span>Next</span>The language</a>
+</nav>
+</main>
+<aside class="rail" aria-label="On this page"><p class="rail-title">On this page</p><ul>
+<li class="l2"><a href="#update">Update</a></li>
+<li class="l3"><a href="#only-look-omsh-update-check">Only look: omsh update --check</a></li>
+<li class="l3"><a href="#what-it-refuses">What it refuses</a></li>
+<li class="l2"><a href="#the-daily-check">The daily check</a></li>
+<li class="l2"><a href="#omsh-status">omsh status</a></li>
+<li class="l2"><a href="#uninstall">Uninstall</a></li>
+</ul></aside>
+</div>
+<footer class="foot">
+<div class="prefs" id="prefs"></div>
+<p class="promise">No tracking, no cookies, nothing loaded from another host. If you change them, the theme, the animations and the replay speed are remembered in this browser only (<code>localStorage</code>, the keys <code>omsh-theme</code>, <code>omsh-motion</code> and <code>omsh-speed</code>); nothing is sent anywhere. Without JavaScript every page and every terminal is shown in full.</p>
+<p class="promise">Typefaces: Omsh Serif (a subset of Source Serif 4 by Adobe, renamed as its license asks) and JetBrains Mono, served from this site under the SIL Open Font License (<a href="fonts/LICENSE-Omsh-Serif.txt">Omsh Serif</a>, <a href="fonts/LICENSE-JetBrains-Mono.txt">JetBrains Mono</a>). Oh My Shell is MIT-licensed; <a class="ext" href="https://github.com/imshaid/oh-my-shell">the source is on GitHub</a>.</p>
+</footer>
+<script src="assets/site.js" defer></script>
+</body>
+</html>

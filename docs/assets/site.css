@@ -111,7 +111,7 @@ li>p{margin:.3em 0}
 strong{font-weight:600}
 hr{border:0;border-top:1px solid var(--border);margin:2.2em 0}
 :not(pre)>code{padding:.08em .38em;border-radius:5px;background:var(--code-bg);font-size:.84em;word-break:break-word}
-pre.code{position:relative;overflow-x:auto;padding:14px 16px;border:1px solid var(--border);border-radius:8px;background:var(--code-bg);font-size:.84rem;line-height:1.55}
+pre.code{position:relative;overflow-x:auto;white-space:pre-wrap;overflow-wrap:anywhere;padding:14px 76px 14px 16px;border:1px solid var(--border);border-radius:8px;background:var(--code-bg);font-size:.84rem;line-height:1.55}
 pre.code code{background:none;padding:0;font-size:inherit}
 .copy-code{position:absolute;right:8px;top:8px;min-height:28px;padding:0 9px;border:1px solid var(--border);border-radius:6px;background:var(--surface);font-family:var(--serif);font-size:13px;cursor:pointer;opacity:0;transition:opacity .15s}
 pre.code:hover .copy-code,.copy-code:focus-visible{opacity:1}

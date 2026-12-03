@@ -1,0 +1,211 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Editor and prompt · Oh My Shell</title>
+<meta name="description" content="Colors while you type, history hints, completion, abbreviations, the prompt and its look, and the hint bar.">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="fonts/omsh-serif-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/jetbrains-mono-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/site.css">
+<script src="assets/theme.js"></script>
+</head>
+<body class="doc">
+<a class="skip" href="#main">Skip to the content</a>
+<header class="top">
+<button type="button" class="btn icon" id="nav-toggle" aria-controls="sidebar" aria-expanded="false" aria-label="Open the menu" hidden>☰</button>
+<a class="brand" href="index.html"><span class="mark">❯</span><span class="name">Oh My Shell</span><span class="ver">1.1.2</span></a>
+<div class="top-actions">
+<button type="button" class="btn" id="search-open" aria-label="Search the documentation" hidden>Search <kbd>/</kbd></button>
+<button type="button" class="btn" id="theme-toggle" aria-label="Change the theme" hidden>Theme</button>
+<a class="btn" href="https://github.com/imshaid/oh-my-shell/releases">Releases</a>
+<a class="btn" href="https://github.com/imshaid/oh-my-shell">GitHub</a>
+</div>
+</header>
+<div class="progress" id="progress"></div>
+<div class="frame">
+<nav id="sidebar" class="side" aria-label="Documentation">
+<div class="side-group"><p class="side-title">Get started</p><ul>
+<li><a href="quick-start.html">Quick start</a></li>
+<li><a href="install.html">Install</a></li>
+<li><a href="start-modes.html">Start modes</a></li>
+<li><a href="update-and-uninstall.html">Update and uninstall</a></li>
+</ul></div>
+<div class="side-group"><p class="side-title">Using the shell</p><ul>
+<li><a href="language.html">The language</a></li>
+<li><a href="job-control.html">Job control</a></li>
+<li><a href="editor-and-prompt.html" aria-current="page">Editor and prompt</a></li>
+<li><a href="history.html">History</a></li>
+<li><a href="views.html">Palette, settings and jobs</a></li>
+<li><a href="notifications.html">Notifications</a></li>
+</ul></div>
+<div class="side-group"><p class="side-title">Help</p><ul>
+<li><a href="review.html">Capture review (temporary)</a></li>
+</ul></div>
+</nav>
+<main id="main" class="content">
+<article>
+<p class="eyebrow">Using the shell</p>
+<h1>Editor and prompt</h1>
+<p class="lede">Colors while you type, history hints, completion, abbreviations, the prompt and its look, and the hint bar.</p>
+<p>At a terminal, Oh My Shell reads your line with its own editor. It uses the usual emacs keys (<kbd>Ctrl+A</kbd>, <kbd>Ctrl+E</kbd>, <kbd>Ctrl+W</kbd> and the rest of the defaults of the <code>reedline</code> library); <code>editor.mode = "vi"</code> switches to vi keys.</p>
+
+<h2 id="colors-as-you-type">Colors as you type<a class="anchor" href="#colors-as-you-type" aria-label="Link to this section">#</a></h2>
+<p>While you type, the line is colored from how the shell would read it. Only the 16 ANSI colors are used, so your terminal's theme decides how they look.</p>
+<figure class="term" data-cols="100" data-rows="2" data-cmds="">
+<div class="tbar"><span class="tdots"></span><span class="ttitle">Highlighting as you type</span><span class="tsize">100 × 2</span></div>
+<pre class="tbody" tabindex="0" aria-label="Terminal: Highlighting as you type"><span class="r"><span class="f4">~/demo</span> (main*)</span>
+<span class="r">❯ <span class="f2">cat</span> <span class="ul">notes.txt</span> <span class="f5">|</span> <span class="f2">grep</span> <span class="f6">-i</span> <span class="f3">&quot;todo&quot;</span> <span class="f5">&gt;</span> out.txt<span class="f5">;</span> <span class="f1">gti</span> status <span class="f1 fa"># a comment</span></span></pre>
+<figcaption>A found command is green, an option cyan, a quote yellow, an existing file underlined, and what joins commands or redirects magenta. gti is not a command, so it is red, and the comment is dim red.</figcaption>
+</figure>
+<div class="tablewrap"><table>
+<thead><tr><th>What</th><th>How it looks</th></tr></thead>
+<tbody>
+<tr><td>A command that exists (also after <code>|</code>, <code>&amp;&amp;</code>, <code>||</code>, <code>;</code> and <code>&amp;</code>)</td><td>green</td></tr>
+<tr><td>A command that does not exist</td><td>red</td></tr>
+<tr><td>Options</td><td>cyan</td></tr>
+<tr><td>Quoted text</td><td>yellow</td></tr>
+<tr><td>A file that exists</td><td>underlined</td></tr>
+<tr><td><code>|</code>, <code>&amp;&amp;</code>, <code>||</code>, <code>;</code>, <code>&amp;</code> and redirections</td><td>magenta</td></tr>
+<tr><td>A comment</td><td>dim red</td></tr>
+<tr><td>Plain arguments</td><td>your terminal's own text color</td></tr>
+</tbody></table></div>
+<p>A word that holds an expansion (<code>ls$x</code>) cannot be checked before it runs, so it is neither green nor red. <code>NO_COLOR</code> set to anything but empty removes every color; bold, dim, reverse and underline stay.</p>
+<figure class="term" data-cols="100" data-rows="17" data-cmds="ls src
+gti
+false">
+<div class="tbar"><span class="tdots"></span><span class="ttitle">NO_COLOR=1</span><span class="tsize">100 × 17</span></div>
+<pre class="tbody" tabindex="0" aria-label="Terminal: NO_COLOR=1"><span class="r">~/demo (main*)</span>
+<span class="r t"><span class="p">❯ </span><span class="y">ls <span class="ul">src</span></span></span>
+<span class="r">app.sh  util.sh</span>
+<span class="r"></span>
+<span class="r"><span class="fa">───────────────────────────────────────────────────────────────────────────────────────────────────</span></span>
+<span class="r">~/demo (main*)                                                                                ✓ 1 ms</span>
+<span class="r t"><span class="p">❯ </span><span class="y">gti</span></span>
+<span class="r">oh-my-shell: gti: not found</span>
+<span class="r">oh-my-shell: did you mean git?</span>
+<span class="r"></span>
+<span class="r"><span class="fa">───────────────────────────────────────────────────────────────────────────────────────────────────</span></span>
+<span class="r">~/demo (main*)                                                                                 ✘ 127</span>
+<span class="r t"><span class="p">❯ </span><span class="y">false</span></span>
+<span class="r"></span>
+<span class="r"><span class="fa">───────────────────────────────────────────────────────────────────────────────────────────────────</span></span>
+<span class="r">~/demo (main*)                                                                                   ✘ 1</span>
+<span class="r">❯</span></pre>
+<figcaption>With NO_COLOR=1 the prompt keeps its shape and loses its colors; the status is still ✓ or ✘ with the number.</figcaption>
+</figure>
+
+<h2 id="hints-from-your-history">Hints from your history<a class="anchor" href="#hints-from-your-history" aria-label="Link to this section">#</a></h2>
+<p>Faint text after the cursor suggests the rest of a command from your history, with the commands you ran in the current folder first. <kbd>Right</kbd> or <kbd>End</kbd> takes all of it, <kbd>Alt+F</kbd> takes one word. <code>editor.hints = false</code> turns hints off.</p>
+<figure class="term" data-cols="100" data-rows="2" data-cmds="">
+<div class="tbar"><span class="tdots"></span><span class="ttitle">A hint from your history</span><span class="tsize">100 × 2</span></div>
+<pre class="tbody" tabindex="0" aria-label="Terminal: A hint from your history"><span class="r"><span class="f4">~/demo</span> (main*)</span>
+<span class="r">❯ <span class="f2">grep</span> <span class="f6">-n</span><span class="fa"> todo notes.txt</span></span></pre>
+<figcaption>After typing grep -n, the faint rest comes from a command run earlier in this folder.</figcaption>
+</figure>
+
+<h2 id="completion">Completion<a class="anchor" href="#completion" aria-label="Link to this section">#</a></h2>
+<p><kbd>Tab</kbd> completes commands (programs, builtins, functions, aliases), paths, variables and git branches, and the options of programs when fish completion files are installed on the system. Press <kbd>Tab</kbd> again to move through the choices, <kbd>Shift+Tab</kbd> to go back. The menu is filled on a helper thread and can be cancelled.</p>
+<figure class="term" data-cols="100" data-rows="3" data-cmds="">
+<div class="tbar"><span class="tdots"></span><span class="ttitle">Tab completion</span><span class="tsize">100 × 3</span></div>
+<pre class="tbody" tabindex="0" aria-label="Terminal: Tab completion"><span class="r"><span class="f4">~/demo</span> (main*)</span>
+<span class="r">| <span class="f2">cat</span> <span class="ul">src/</span></span>
+<span class="r"><span class="fk bk">app.sh</span>                   util.sh</span></pre>
+</figure>
+<figure class="term" data-cols="100" data-rows="3" data-cmds="">
+<div class="tbar"><span class="tdots"></span><span class="ttitle">Tab completion</span><span class="tsize">100 × 3</span></div>
+<pre class="tbody" tabindex="0" aria-label="Terminal: Tab completion"><span class="r"><span class="f4">~/demo</span> (main*)</span>
+<span class="r">| <span class="f2">git</span> che</span>
+<span class="r"><span class="fk bk">checkout</span>                 cherry                   cherry-pick</span></pre>
+</figure>
+
+<h2 id="abbreviations">Abbreviations<a class="anchor" href="#abbreviations" aria-label="Link to this section">#</a></h2>
+<p>An abbreviation is a short word that turns into longer text. In <code>config.toml</code>:</p>
+<pre class="code"><code>[editor.abbreviations]
+gst = "git status"</code></pre>
+<p>Typing <code>gst</code> and then a space (or Enter) where a command name goes replaces it with <code>git status</code>. The history stores the long form.</p>
+<figure class="term" data-cols="100" data-rows="2" data-cmds="">
+<div class="tbar"><span class="tdots"></span><span class="ttitle">Abbreviations</span><span class="tsize">100 × 2</span></div>
+<pre class="tbody" tabindex="0" aria-label="Terminal: Abbreviations"><span class="r"><span class="f4">~/demo</span> (main*)</span>
+<span class="r">❯ <span class="f2">git</span> status</span></pre>
+<figcaption>After gst and a space, the line says git status.</figcaption>
+</figure>
+<figure class="term" data-cols="100" data-rows="13" data-cmds="git status">
+<div class="tbar"><span class="tdots"></span><span class="ttitle">Abbreviations</span><span class="tsize">100 × 13</span></div>
+<pre class="tbody" tabindex="0" aria-label="Terminal: Abbreviations"><span class="r"><span class="f4">~/demo</span> (main*)</span>
+<span class="r t"><span class="p">❯ </span><span class="y"><span class="f2">git</span> status</span></span>
+<span class="r">On branch main</span>
+<span class="r">Changes not staged for commit:</span>
+<span class="r">  (use &quot;git add &lt;file&gt;...&quot; to update what will be committed)</span>
+<span class="r">  (use &quot;git restore &lt;file&gt;...&quot; to discard changes in working directory)</span>
+<span class="r">        <span class="f1">modified:   notes.txt</span></span>
+<span class="r"></span>
+<span class="r">no changes added to commit (use &quot;git add&quot; and/or &quot;git commit -a&quot;)</span>
+<span class="r"></span>
+<span class="r"><span class="fa">───────────────────────────────────────────────────────────────────────────────────────────────────</span></span>
+<span class="r"><span class="f4">~/demo</span> (main*)                                                                                <span class="f2">✓ 1 ms</span></span>
+<span class="r">❯</span></pre>
+</figure>
+
+<h2 id="pasting-and-unfinished-lines">Pasting, and unfinished lines<a class="anchor" href="#pasting-and-unfinished-lines" aria-label="Link to this section">#</a></h2>
+<p>Pasting several lines inserts them; nothing runs until you press <kbd>Enter</kbd>. <kbd>Enter</kbd> on an unfinished command (an open quote, <code>if</code> without <code>fi</code>) waits for more instead of running it.</p>
+
+<h2 id="the-prompt">The prompt<a class="anchor" href="#the-prompt" aria-label="Link to this section">#</a></h2>
+<p>The prompt has two lines. The first shows the folder in blue, the git branch with a dirty marker, and a virtual environment when one is active. At the right it shows how the last command ended: <code>✓ 4 ms</code> in green, or <code>✘ 127</code> in red, with the time added when the command took over two seconds. Before the first command there is no such mark. If a command is not found, a line suggests a similar name. <code>prompt.left</code> and <code>prompt.right</code> choose the segments (<code>cwd</code>, <code>git</code>, <code>venv</code>, <code>status</code>, <code>duration</code>, <code>time</code>).</p>
+<p>The git branch and the dirty marker are read on a helper thread with a 150 ms limit, so a slow or hung <code>git</code> never delays the prompt. The shell runs <code>git</code> with no hooks and no network, and skips the marker in a repository that you do not own.</p>
+
+<h3 id="the-two-looks">The two looks<a class="anchor" href="#the-two-looks" aria-label="Link to this section">#</a></h3>
+<p><code>ui.style</code> chooses between <code>"spaced"</code> (the default) and <code>"plain"</code>. Spaced prints a blank line and a thin rule above the prompt of every command after the first (not after <kbd>Ctrl+C</kbd> or an empty line). Plain is the two-line prompt of version 1.0, with no rule and a status only after a failure.</p>
+<figure class="term" data-cols="100" data-rows="7" data-cmds="echo first
+ls src
+false">
+<div class="tbar"><span class="tdots"></span><span class="ttitle">The plain style and the transient prompt</span><span class="tsize">100 × 7</span></div>
+<pre class="tbody" tabindex="0" aria-label="Terminal: The plain style and the transient prompt"><span class="r t"><span class="p">❯ </span><span class="y"><span class="f2">echo</span> first</span></span>
+<span class="r">first</span>
+<span class="r t"><span class="p">❯ </span><span class="y"><span class="f2">ls</span> <span class="ul">src</span></span></span>
+<span class="r"><span class="f2 bo">app.sh</span>  util.sh</span>
+<span class="r t"><span class="p">❯ </span><span class="y"><span class="f2">false</span></span></span>
+<span class="r"><span class="bo">~/demo</span> (main*)                                                                                   ✘ 1</span>
+<span class="r"><span class="f1">❯</span></span></pre>
+<figcaption>The plain style. Without Unicode the marks are ok and x and the rule is made of -.</figcaption>
+</figure>
+<p><code>prompt.transient = true</code> collapses the prompts of finished lines to a short one.</p>
+
+<h3 id="while-you-type-a-request-to-the-ai">While you type a request to the AI<a class="anchor" href="#while-you-type-a-request-to-the-ai" aria-label="Link to this section">#</a></h3>
+<p>When the line you type is a request to the AI (<code>?</code>, <code>??</code> or <code>| ?</code>), the tag <code>ask AI</code> shows in magenta at the right. It is not shown when the AI is switched off.</p>
+
+<h2 id="the-hint-bar">The hint bar<a class="anchor" href="#the-hint-bar" aria-label="Link to this section">#</a></h2>
+<p>One line above the first prompt of a session names the keys worth knowing: <code>? ask AI · Ctrl+P palette · Ctrl+R history · omsh tour</code>, with <code>omsh ai setup</code> added while the AI is not set up. With <code>ui.greeting = "auto"</code>, the default, it is shown for the first five sessions after the welcome and then never. <code>"always"</code> shows it at every start and <code>"never"</code> not at all. It is not shown without the line editor or with <code>--no-config</code>. You can see it above the prompt in the capture on <a href="start-modes.html#when-a-startup-file-is-broken">Start modes</a>.</p>
+
+<h2 id="themes-and-terminal-marks">Themes and terminal marks<a class="anchor" href="#themes-and-terminal-marks" aria-label="Link to this section">#</a></h2>
+<p><code>ui.theme</code> names the built-in theme (<code>nord</code>) or a file <code>themes/&lt;name&gt;.toml</code> next to <code>config.toml</code>. A theme file lists only the colors you change: nine tokens (<code>accent</code>, <code>key</code>, <code>path</code>, <code>ai</code>, <code>success</code>, <code>warning</code>, <code>danger</code>, <code>muted</code>, <code>dim</code>) and the command-line roles (<code>command</code>, <code>error</code>, <code>quote</code> and others), each one of the 16 ANSI color names. <code>muted</code> is the secondary text that carries information and is your terminal's own text color; <code>dim</code> is faint and used only for decoration such as rules, because faint text is hard to read on some terminal themes.</p>
+<p>On a terminal the shell also writes the OSC 133 marks (where each prompt starts, and where a command's output starts and ends with its status). Kitty, WezTerm and iTerm2 use them to jump between prompts and to copy the last output. They are not written for <code>-c</code>, scripts, pipes, <code>TERM=dumb</code> or <code>TERM=linux</code>.</p>
+</article>
+<nav class="pager" aria-label="Previous and next page">
+<a class="prev" rel="prev" href="job-control.html"><span>Previous</span>Job control</a>
+<a class="next" rel="next" href="history.html"><span>Next</span>History</a>
+</nav>
+</main>
+<aside class="rail" aria-label="On this page"><p class="rail-title">On this page</p><ul>
+<li class="l2"><a href="#colors-as-you-type">Colors as you type</a></li>
+<li class="l2"><a href="#hints-from-your-history">Hints from your history</a></li>
+<li class="l2"><a href="#completion">Completion</a></li>
+<li class="l2"><a href="#abbreviations">Abbreviations</a></li>
+<li class="l2"><a href="#pasting-and-unfinished-lines">Pasting, and unfinished lines</a></li>
+<li class="l2"><a href="#the-prompt">The prompt</a></li>
+<li class="l3"><a href="#the-two-looks">The two looks</a></li>
+<li class="l3"><a href="#while-you-type-a-request-to-the-ai">While you type a request to the AI</a></li>
+<li class="l2"><a href="#the-hint-bar">The hint bar</a></li>
+<li class="l2"><a href="#themes-and-terminal-marks">Themes and terminal marks</a></li>
+</ul></aside>
+</div>
+<footer class="foot">
+<div class="prefs" id="prefs"></div>
+<p class="promise">No tracking, no cookies, nothing loaded from another host. If you change them, the theme, the animations and the replay speed are remembered in this browser only (<code>localStorage</code>, the keys <code>omsh-theme</code>, <code>omsh-motion</code> and <code>omsh-speed</code>); nothing is sent anywhere. Without JavaScript every page and every terminal is shown in full.</p>
+<p class="promise">Typefaces: Omsh Serif (a subset of Source Serif 4 by Adobe, renamed as its license asks) and JetBrains Mono, served from this site under the SIL Open Font License (<a href="fonts/LICENSE-Omsh-Serif.txt">Omsh Serif</a>, <a href="fonts/LICENSE-JetBrains-Mono.txt">JetBrains Mono</a>). Oh My Shell is MIT-licensed; <a class="ext" href="https://github.com/imshaid/oh-my-shell">the source is on GitHub</a>.</p>
+</footer>
+<script src="assets/site.js" defer></script>
+</body>
+</html>

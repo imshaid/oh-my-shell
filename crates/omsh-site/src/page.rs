@@ -18,8 +18,8 @@
 //! @term first-run 3-9 | A caption.
 //! ```
 //!
-//! (`first-run` is `site/captures/first-run.ansi`; the rows `3-9` are optional; the caption is
-//! optional.) `{{version}}`, `{{repo}}` and `{{install}}` are replaced by the version of the
+//! (`first-run` is `site/captures/first-run.ansi`; the rows `3-9` are optional, and `1-4,6-9`
+//! leaves row 5 out; the caption is optional.) `{{version}}`, `{{repo}}` and `{{install}}` are replaced by the version of the
 //! workspace, the address of the repository and the install command. Every `<h2>` and `<h3>`
 //! gets an `id` made from its text and a link to itself.
 
@@ -166,11 +166,13 @@ fn expand(
             let name = words
                 .next()
                 .ok_or_else(|| format!("{file}: @term has no name"))?;
-            let range = match words.next() {
-                None => None,
-                Some(range) => Some(parse_range(range).ok_or_else(|| {
-                    format!("{file}: @term {name}: {range:?} is not a row range such as 3-9")
-                })?),
+            let ranges = match words.next() {
+                None => Vec::new(),
+                Some(ranges) => parse_ranges(ranges).ok_or_else(|| {
+                    format!(
+                        "{file}: @term {name}: {ranges:?} is not row ranges such as 3-9 or 1-4,6-17"
+                    )
+                })?,
             };
             if words.next().is_some() {
                 return Err(format!("{file}: @term {name}: too many words before the |"));
@@ -179,7 +181,7 @@ fn expand(
                 .get(name)
                 .ok_or_else(|| format!("{file}: there is no capture {name}"))?;
             out.push_str(
-                &term::render(capture, range, caption.trim())
+                &term::render(capture, &ranges, caption.trim())
                     .map_err(|error| format!("{file}: @term {name}: {error}"))?,
             );
             used.push(name.to_owned());
@@ -196,9 +198,13 @@ fn expand(
     Ok(out)
 }
 
-fn parse_range(text: &str) -> Option<(usize, usize)> {
-    let (from, to) = text.split_once('-')?;
-    Some((from.parse().ok()?, to.parse().ok()?))
+fn parse_ranges(text: &str) -> Option<Vec<(usize, usize)>> {
+    text.split(',')
+        .map(|part| {
+            let (from, to) = part.split_once('-')?;
+            Some((from.parse().ok()?, to.parse().ok()?))
+        })
+        .collect()
 }
 
 /// Gives every `<h2>` and `<h3>` an id and a link to itself, and lists them.

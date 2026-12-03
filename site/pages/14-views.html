@@ -1,0 +1,52 @@
+title: Palette, settings and jobs
+description: The full-screen views of the shell: the command palette, the settings view and the jobs panel, with their keys.
+group: Using the shell
+---
+<p>Three views open on top of the prompt, take the terminal for a moment and give it back as it was. The history explorer (<kbd>Ctrl+R</kbd>) is the fourth; it is described on the <a href="history.html">History</a> page. None of these views ever runs a command: choosing something puts text in your line, or opens another view.</p>
+
+<h2>The command palette</h2>
+<p><kbd>Ctrl+P</kbd> opens the palette, in emacs mode and in vi insert and normal mode. It lists the shell's actions, your aliases, abbreviations and functions, and the builtins with a one-line help for each. Type to filter by fuzzy match over the name and the description.</p>
+@term palette | With nothing typed: the actions first, then functions and builtins by name. The key on the right is the shortcut of that action.
+@term palette-query | After typing hist. The line under the list says what Enter does.
+<p>The actions are: Settings, History explorer, Explain the last failure, Undo the last deletion, Jobs, AI status, AI setup, Tour and Edit <code>config.toml</code> (the last not under <code>--no-config</code>). Choosing an alias, abbreviation, function or builtin puts its name in the line, followed by a space (an abbreviation puts its text). Choosing an action opens the history explorer, the settings or the jobs panel, or explains the last failure; it never runs a command for you.</p>
+<div class="tablewrap"><table>
+<thead><tr><th>Key</th><th>What it does</th></tr></thead>
+<tbody>
+<tr><td>(typing)</td><td>Filters the list.</td></tr>
+<tr><td><kbd>Enter</kbd>, <kbd>Tab</kbd></td><td>Picks the entry.</td></tr>
+<tr><td><kbd>Up</kbd>, <kbd>Ctrl+P</kbd>, <kbd>Ctrl+K</kbd> and <kbd>Down</kbd>, <kbd>Ctrl+N</kbd>, <kbd>Ctrl+J</kbd></td><td>Move the choice.</td></tr>
+<tr><td><kbd>PageUp</kbd>, <kbd>PageDown</kbd>, <kbd>Home</kbd>, <kbd>End</kbd></td><td>Move by a page, or to the first or last row.</td></tr>
+<tr><td><kbd>Esc</kbd>, <kbd>Ctrl+C</kbd>, <kbd>Ctrl+G</kbd></td><td>Closes it.</td></tr>
+</tbody></table></div>
+
+<h2>The settings view</h2>
+<p>From the palette, choose <strong>Settings</strong>. It shows every key of <code>config.toml</code> with its value, where the value comes from, and a mark when the value changes at the next start. Switches and fixed choices can be changed here and are written to <code>config.toml</code>; the rest are shown and marked <em>view only</em>. A change applies when a new shell starts.</p>
+@term settings | Every key, its value and its source. The line under the list describes the chosen key.
+@term settings-moved | After the list moved to ui.style: Enter would change it to the next value.
+<p>The keys you can change here are the 15 switches and choices (<code>ui.motion</code>, <code>ui.icons</code>, <code>ui.style</code>, <code>ui.greeting</code>, <code>ui.ls</code>, <code>editor.mode</code>, <code>editor.hints</code>, <code>prompt.transient</code>, <code>ai.enabled</code>, the four <code>ai.context</code> switches, <code>update.check</code> and <code>notify.enabled</code>). <code>safety.confirm</code> is shown but is not changed here: selecting it shows how to edit the file. Only the one key that you change is written; the rest of the file, including your comments, is kept as it was. If the file has a syntax error, the view refuses to write and says so.</p>
+<div class="tablewrap"><table>
+<thead><tr><th>Key</th><th>What it does</th></tr></thead>
+<tbody>
+<tr><td><kbd>Enter</kbd>, <kbd>Tab</kbd></td><td>Changes the chosen switch or choice to its next value and writes it.</td></tr>
+<tr><td><kbd>Shift+Tab</kbd></td><td>Changes it to the previous value.</td></tr>
+<tr><td><kbd>Up</kbd>, <kbd>Down</kbd>, <kbd>Ctrl+P</kbd>, <kbd>Ctrl+N</kbd>, <kbd>Ctrl+K</kbd>, <kbd>Ctrl+J</kbd>, <kbd>PageUp</kbd>, <kbd>PageDown</kbd>, <kbd>Home</kbd>, <kbd>End</kbd></td><td>Move the choice.</td></tr>
+<tr><td><kbd>Esc</kbd>, <kbd>Ctrl+C</kbd>, <kbd>Ctrl+G</kbd></td><td>Closes it.</td></tr>
+</tbody></table></div>
+<p>With <code>--no-config</code> there is no file, so the view only shows. A second shell that is already running does not see a change made by the first until it is restarted.</p>
+
+<h2>The jobs panel</h2>
+<p><code>jobs -i</code>, or <strong>Jobs</strong> in the palette, shows the running and stopped jobs as a panel. Each row has the job number with a mark (<code>+</code> current, <code>-</code> previous), the state in the words of <code>jobs</code>, the time since the job was made, and the command. Choose a job, then a button.</p>
+@term jobs-panel | One running job (%1, chosen) and one stopped job (%2). Background is in parentheses because it applies to a stopped job, and %1 is already running. The chosen button is Foreground.
+<div class="tablewrap"><table>
+<thead><tr><th>Key</th><th>What it does</th></tr></thead>
+<tbody>
+<tr><td><kbd>↑</kbd> <kbd>↓</kbd></td><td>Choose a job.</td></tr>
+<tr><td><kbd>←</kbd> <kbd>→</kbd>, <kbd>Tab</kbd></td><td>Choose a button that fits the job.</td></tr>
+<tr><td><kbd>f</kbd></td><td>Foreground: continue the job in front and wait for it (<code>fg</code>). Closes the panel.</td></tr>
+<tr><td><kbd>b</kbd></td><td>Background: let a stopped job run without the terminal (<code>bg</code>).</td></tr>
+<tr><td><kbd>s</kbd></td><td>Stop: stop a running job.</td></tr>
+<tr><td><kbd>k</kbd></td><td>Kill: asks first, and Cancel is chosen. Sends <code>SIGTERM</code>, as <code>kill %1</code> does; a stopped job is continued so that it can end.</td></tr>
+<tr><td><kbd>Enter</kbd></td><td>Takes the chosen button.</td></tr>
+<tr><td><kbd>Esc</kbd>, <kbd>Ctrl+C</kbd></td><td>Closes the panel. Finished jobs that it showed are forgotten, as <code>jobs</code> forgets the ones it lists.</td></tr>
+</tbody></table></div>
+<p>The rows are read again once a second while the panel is open (with <code>ui.motion = "off"</code>, at each key). Where nobody can press arrow keys (<code>TERM=dumb</code>, no line editor) or standard output is not a terminal, <code>jobs -i</code> prints the same list as <code>jobs</code>.</p>

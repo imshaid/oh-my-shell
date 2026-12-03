@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Quick start · Oh My Shell</title>
-<meta name="description" content="Install Oh My Shell, start it once, and look at the commands it adds.">
+<meta name="description" content="Install Oh My Shell, start it, answer the first-start questions and take the one-minute tour.">
 <meta name="color-scheme" content="light dark">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 <link rel="preload" href="fonts/omsh-serif-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
@@ -29,6 +29,17 @@
 <nav id="sidebar" class="side" aria-label="Documentation">
 <div class="side-group"><p class="side-title">Get started</p><ul>
 <li><a href="quick-start.html" aria-current="page">Quick start</a></li>
+<li><a href="install.html">Install</a></li>
+<li><a href="start-modes.html">Start modes</a></li>
+<li><a href="update-and-uninstall.html">Update and uninstall</a></li>
+</ul></div>
+<div class="side-group"><p class="side-title">Using the shell</p><ul>
+<li><a href="language.html">The language</a></li>
+<li><a href="job-control.html">Job control</a></li>
+<li><a href="editor-and-prompt.html">Editor and prompt</a></li>
+<li><a href="history.html">History</a></li>
+<li><a href="views.html">Palette, settings and jobs</a></li>
+<li><a href="notifications.html">Notifications</a></li>
 </ul></div>
 <div class="side-group"><p class="side-title">Help</p><ul>
 <li><a href="review.html">Capture review (temporary)</a></li>
@@ -38,28 +49,111 @@
 <article>
 <p class="eyebrow">Get started</p>
 <h1>Quick start</h1>
-<p class="lede">Install Oh My Shell, start it once, and look at the commands it adds.</p>
-<p>Oh My Shell is an interactive Linux shell written in Rust. This page is the shortest way to
-see it run: one command to install, one to start it.</p>
+<p class="lede">Install Oh My Shell, start it, answer the first-start questions and take the one-minute tour.</p>
+<p>Oh My Shell is an interactive Linux shell written in Rust. It runs the familiar POSIX shell language, helps while you type, remembers your commands, asks before a dangerous command runs, and can optionally ask an AI for help. The AI layer is off until you set it up, and nothing on the normal command path uses the network.</p>
+<p>This page is the shortest way from nothing to a working prompt. This site describes version <strong>1.1.2</strong>.</p>
 
 <h2 id="install">Install<a class="anchor" href="#install" aria-label="Link to this section">#</a></h2>
-<p>The installer downloads the release for your machine, checks it, and puts it in
-<code>~/.local/bin</code>.</p>
 <pre class="code"><code>curl -fsSL https://github.com/imshaid/oh-my-shell/releases/latest/download/install.sh | sh</code></pre>
-<p>Then check what was installed. The version of this site is <strong>1.1.2</strong>.</p>
+<p>The installer downloads the release for your CPU, checks it against the release's checksum file, starts the new program once to see that it runs, and puts it in <code>~/.local/bin</code>. It does not change your login shell and it does not edit your shell's startup files. The <a href="install.html">install page</a> lists the other ways to install, the options, and what the checksum does and does not prove.</p>
+<figure class="term" data-cols="100" data-rows="10" data-cmds="curl -fsSL https://github.com/imshaid/oh-my-shell/releases/latest/download/install.sh | sh">
+<div class="tbar"><span class="tdots"></span><span class="ttitle">The installer</span><span class="tsize">100 × 10</span></div>
+<pre class="tbody" tabindex="0" aria-label="Terminal: The installer"><span class="r t"><span class="p">❯ </span><span class="y">curl -fsSL https://github.com/imshaid/oh-my-shell/releases/latest/download/install.sh | sh</span></span>
+<span class="r"></span>
+<span class="r">  <span class="f6">Oh My Shell</span> · installer</span>
+<span class="r"></span>
+<span class="r">  <span class="f2">✓</span> <span class="fa">platform    </span> linux x86_64, glibc 2.36</span>
+<span class="r">  <span class="f2">✓</span> <span class="fa">release     </span> v1.1.2</span>
+<span class="r">  <span class="f2">✓</span> <span class="fa">downloaded  </span> 6.6 MB in 1.5 s (4.3 MB/s)</span>
+<span class="r">  <span class="f2">✓</span> <span class="fa">checksum    </span> sha256 OK</span>
+<span class="r">  <span class="f2">✓</span> <span class="fa">installed   </span> /home/user/.local/bin/oh-my-shell</span>
+<span class="r">  <span class="f2">✓</span> <span class="fa">verified    </span> starts in 1.1 ms (mean of 10 runs)</span></pre>
+<figcaption>The installer in a Debian 12 container. The speeds and times are from that one run; yours will differ.</figcaption>
+</figure>
+
+<h2 id="start-it">Start it<a class="anchor" href="#start-it" aria-label="Link to this section">#</a></h2>
+<p>Type <code>omsh</code> (or <code>oh-my-shell</code>) in any terminal. Your login shell is unchanged: leaving Oh My Shell takes you back to the shell you came from. <a href="start-modes.html">Start modes</a> explains how to use it from a terminal's profile and as a login shell.</p>
+
+<h2 id="the-first-start">The first start<a class="anchor" href="#the-first-start" aria-label="Link to this section">#</a></h2>
+<p>The first start writes <code>~/.config/oh-my-shell/config.toml</code>, a file in which every setting is a commented line, and then asks up to three questions, once, on a terminal. Each question starts on the answer that changes nothing, and <kbd>Esc</kbd> is that answer.</p>
+<figure class="term" data-cols="100" data-rows="8" data-cmds="">
+<div class="tbar"><span class="tdots"></span><span class="ttitle">First start</span><span class="tsize">100 × 8</span></div>
+<pre class="tbody" tabindex="0" aria-label="Terminal: First start"><span class="r"><span class="f4">╭─</span> Welcome to Oh My Shell <span class="f4">────────────────────────────────────────────────────────────────────────╮</span></span>
+<span class="r">│ Ctrl+R searches history, Ctrl+P opens the palette, and `undo` restores deletions.               <span class="f4">│</span></span>
+<span class="r">│ Nothing is sent anywhere unless you set up AI or turn on the update check.                      <span class="f4">│</span></span>
+<span class="r">│ This is shown once.                                                                             <span class="f4">│</span></span>
+<span class="r">│                                                                                                 <span class="f4">│</span></span>
+<span class="r">│ [<span class="ul">T</span>ake the tour]  [Set up <span class="ul">A</span>I now]  <span class="fk bk"> </span><span class="fk bk ul">S</span><span class="fk bk">kip </span>                                                        <span class="f4">│</span></span>
+<span class="r">╰─ <span class="f6">←→</span> move<span class="fa"> · </span><span class="f6">Enter</span> choose<span class="fa"> · </span><span class="f6">Esc</span> skip <span class="f4">─────────────────────────────────────────────────────────────╯</span></span>
+<span class="r">Settings: <span class="f6">~/.config/oh-my-shell/config.toml</span></span></pre>
+<figcaption>The welcome. The chosen button is highlighted; Esc skips.</figcaption>
+</figure>
+<p>The second question is about the daily update check. Yes means one request a day to GitHub for the name of the newest release. Nothing is downloaded or installed, and you see one line at the next start when there is news. The chosen answer is "No, I'll run omsh update --check myself".</p>
+<figure class="term" data-cols="100" data-rows="9" data-cmds="">
+<div class="tbar"><span class="tdots"></span><span class="ttitle">First start: the second question</span><span class="tsize">100 × 9</span></div>
+<pre class="tbody" tabindex="0" aria-label="Terminal: First start: the second question"><span class="r"><span class="f4">╭─</span> Stay up to date? <span class="f4">──────────────────────────────────────────────────────────────────────────────╮</span></span>
+<span class="r">│ Once a day, a moment after the prompt, Oh My Shell can ask GitHub which release is the newest.  <span class="f4">│</span></span>
+<span class="r">│ That is one request for a release name.                                                         <span class="f4">│</span></span>
+<span class="r">│ Nothing is downloaded or installed, and you see one line when there is news. `omsh update`      <span class="f4">│</span></span>
+<span class="r">│ installs it, and checks the file first.                                                         <span class="f4">│</span></span>
+<span class="r">│ You can change this later: Ctrl+P, Settings, update.check.                                      <span class="f4">│</span></span>
+<span class="r">│                                                                                                 <span class="f4">│</span></span>
+<span class="r">│ [<span class="ul">Y</span>es, check daily]  <span class="fk bk"> </span><span class="fk bk ul">N</span><span class="fk bk">o, I&#39;ll run omsh update --check myself </span>                                   <span class="f4">│</span></span>
+<span class="r">╰─ <span class="f6">←→</span> move<span class="fa"> · </span><span class="f6">Enter</span> choose<span class="fa"> · </span><span class="f6">Esc</span> no <span class="f4">───────────────────────────────────────────────────────────────╯</span></span></pre>
+<figcaption>The second question. The check stays off unless you choose Yes.</figcaption>
+</figure>
+<p>A third question, "Use eza for ls?", appears only when <code>eza</code> is on your <code>PATH</code>. Oh My Shell does not read the aliases of fish or bash, so <code>ls</code> runs the system <code>ls</code> unless you say otherwise. Yes sets <code>ui.ls = "eza"</code>.</p>
+<p>Without a terminal that can answer (a pipe, <code>TERM=dumb</code>, CI), or with <code>OMSH_FIRST_RUN=plain</code>, nothing is asked. Three lines of text say where the settings are, which keys to know, and that <code>omsh tour</code> exists.</p>
+
+<h2 id="the-first-prompt">The first prompt<a class="anchor" href="#the-first-prompt" aria-label="Link to this section">#</a></h2>
+<figure class="term" data-cols="100" data-rows="2" data-cmds="">
+<div class="tbar"><span class="tdots"></span><span class="ttitle">The first prompt</span><span class="tsize">100 × 2</span></div>
+<pre class="tbody" tabindex="0" aria-label="Terminal: The first prompt"><span class="r"><span class="f4">~/demo</span> (main*)</span>
+<span class="r">❯</span></pre>
+<figcaption>The prompt: the folder in blue, the git branch, and a * when the work tree has changes.</figcaption>
+</figure>
+<p>The line above the <code>❯</code> shows the folder and, inside a git repository, the branch with a <code>*</code> when there are changes. The git part is read on a helper thread, so a slow repository never delays the prompt. After the first command, the right side of that line shows how the last command ended: <code>✓ 4 ms</code>, or <code>✘ 127</code> when it failed. <a href="editor-and-prompt.html">Editor and prompt</a> covers colors, hints and completion.</p>
+
+<h2 id="take-the-tour">Take the tour<a class="anchor" href="#take-the-tour" aria-label="Link to this section">#</a></h2>
+<p><code>omsh tour</code> is a one-minute walk through the shell: six short pages. <kbd>Enter</kbd> goes to the next page, <kbd>b</kbd> goes back, <kbd>q</kbd> leaves.</p>
+<figure class="term" data-cols="100" data-rows="22" data-cmds="omsh tour">
+<div class="tbar"><span class="tdots"></span><span class="ttitle">omsh tour</span><span class="tsize">100 × 22</span></div>
+<pre class="tbody" tabindex="0" aria-label="Terminal: omsh tour"><span class="r"><span class="f4">~/demo</span> (main*)</span>
+<span class="r t"><span class="p">❯ </span><span class="y"><span class="f2">omsh</span> tour</span></span>
+<span class="r">Oh My Shell tour (1 of 6): Typing</span>
+<span class="r"></span>
+<span class="r">  Commands are colored as you type: a command that is not found turns red.</span>
+<span class="r">  Gray text after the cursor is a hint from your history. Right or End takes</span>
+<span class="r">  all of it, Alt+F takes one word.</span>
+<span class="r">  Tab completes commands, paths, variables and git names, and lists choices.</span>
+<span class="r">  An abbreviation from [editor.abbreviations] expands when you press space.</span>
+<span class="r"></span>
+<span class="r">[Enter] next   [b] back   [q] quit</span>
+<span class="r"></span>
+<span class="r"></span>
+<span class="r">Oh My Shell tour (2 of 6): History and folders</span>
+<span class="r"></span>
+<span class="r">  Ctrl+R opens the history explorer: type to search, Enter puts the command in</span>
+<span class="r">  the line (it does not run it). Ctrl+R again switches between all commands,</span>
+<span class="r">  this folder and failed ones.</span>
+<span class="r">  `history search WORDS` lists older commands. `j proj` jumps to the folder</span>
+<span class="r">  that best matches the words, and `j -` goes back.</span>
+<span class="r"></span>
+<span class="r">[Enter] next   [b] back   [q] quit</span></pre>
+<figcaption>The first two of the six tour pages.</figcaption>
+</figure>
 
 <h2 id="the-commands-it-adds">The commands it adds<a class="anchor" href="#the-commands-it-adds" aria-label="Link to this section">#</a></h2>
-<p>The installer makes two names for one program. <code>oh-my-shell</code> is the shell.
-<code>omsh</code> runs the shell's own commands from any other shell, for example
-<code>omsh help</code>.</p>
-<figure class="term" data-cols="100" data-rows="15" data-cmds="oh-my-shell --version
+<p>The installer makes two names for one program. <code>oh-my-shell</code> is the shell. <code>omsh</code> runs the shell's own commands from any other shell: <code>omsh help</code> lists them.</p>
+<figure class="term" data-cols="100" data-rows="17" data-cmds="oh-my-shell --version
 omsh help">
-<div class="tbar"><span class="tdots"></span><span class="ttitle">Oh My Shell: version and commands</span><span class="tsize">100 × 15</span></div>
-<pre class="tbody" tabindex="0" aria-label="Terminal: Oh My Shell: version and commands"><span class="r t"><span class="p">❯ </span><span class="y"><span class="f2">oh-my-shell</span> <span class="f6">--version</span></span></span>
+<div class="tbar"><span class="tdots"></span><span class="ttitle">omsh help and the version</span><span class="tsize">100 × 17</span></div>
+<pre class="tbody" tabindex="0" aria-label="Terminal: omsh help and the version"><span class="r"><span class="f4">~/demo</span> (main*)                                                                               <span class="f2">✓ &lt;1 ms</span></span>
+<span class="r t"><span class="p">❯ </span><span class="y"><span class="f2">oh-my-shell</span> <span class="f6">--version</span></span></span>
 <span class="r">oh-my-shell 1.1.2</span>
 <span class="r"></span>
 <span class="r"><span class="fa">───────────────────────────────────────────────────────────────────────────────────────────────────</span></span>
-<span class="r"><span class="f4">~</span>                                                                                             <span class="f2">✓ 1 ms</span></span>
+<span class="r"><span class="f4">~/demo</span> (main*)                                                                                <span class="f2">✓ 1 ms</span></span>
 <span class="r t"><span class="p">❯ </span><span class="y"><span class="f2">omsh</span> help</span></span>
 <span class="r">usage: omsh &lt;command&gt;</span>
 <span class="r">  ai       set up and check the AI layer (omsh ai for the list)</span>
@@ -69,20 +163,32 @@ omsh help">
 <span class="r">  uninstall  remove the program, and your files if you say so (from another shell)</span>
 <span class="r"></span>
 <span class="r"><span class="fa">───────────────────────────────────────────────────────────────────────────────────────────────────</span></span>
-<span class="r"><span class="f4">~</span>                                                                                            <span class="f2">✓ &lt;1 ms</span></span></pre>
-<figcaption>Run in a fresh Debian 12 container with the network off, in the shell&#39;s own prompt. The line under the output is the status chip: the time the last command took.</figcaption>
+<span class="r"><span class="f4">~/demo</span> (main*)                                                                               <span class="f2">✓ &lt;1 ms</span></span>
+<span class="r">❯</span></pre>
+<figcaption>The version, and the list of the shell&#39;s own commands.</figcaption>
 </figure>
-<p>Every capture on this site is a real terminal, recorded from the released program. Use the
-buttons on a window to pause it, change its speed, replay it, or copy the commands that were typed.</p>
+
+<h2 id="where-to-go-next">Where to go next<a class="anchor" href="#where-to-go-next" aria-label="Link to this section">#</a></h2>
+<ul>
+<li><a href="install.html">Install</a>: every way to install, and how to check what you download.</li>
+<li><a href="start-modes.html">Start modes</a>: login shell, scripts, <code>-c</code>, <code>init.omsh</code>, and the way back from a broken config.</li>
+<li><a href="language.html">The language</a>: what the shell runs and what it refuses.</li>
+<li><a href="editor-and-prompt.html">Editor and prompt</a>, <a href="history.html">history</a> and <a href="views.html">the palette, settings and jobs views</a>.</li>
+</ul>
 </article>
 <nav class="pager" aria-label="Previous and next page">
 <span></span>
-<a class="next" rel="next" href="review.html"><span>Next</span>Capture review (temporary)</a>
+<a class="next" rel="next" href="install.html"><span>Next</span>Install</a>
 </nav>
 </main>
 <aside class="rail" aria-label="On this page"><p class="rail-title">On this page</p><ul>
 <li class="l2"><a href="#install">Install</a></li>
+<li class="l2"><a href="#start-it">Start it</a></li>
+<li class="l2"><a href="#the-first-start">The first start</a></li>
+<li class="l2"><a href="#the-first-prompt">The first prompt</a></li>
+<li class="l2"><a href="#take-the-tour">Take the tour</a></li>
 <li class="l2"><a href="#the-commands-it-adds">The commands it adds</a></li>
+<li class="l2"><a href="#where-to-go-next">Where to go next</a></li>
 </ul></aside>
 </div>
 <footer class="foot">

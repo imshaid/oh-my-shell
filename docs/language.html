@@ -1,0 +1,304 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The language · Oh My Shell</title>
+<meta name="description" content="The POSIX shell language Oh My Shell runs, what it refuses on purpose, and how errors and exit statuses look.">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="fonts/omsh-serif-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/jetbrains-mono-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/site.css">
+<script src="assets/theme.js"></script>
+</head>
+<body class="doc">
+<a class="skip" href="#main">Skip to the content</a>
+<header class="top">
+<button type="button" class="btn icon" id="nav-toggle" aria-controls="sidebar" aria-expanded="false" aria-label="Open the menu" hidden>☰</button>
+<a class="brand" href="index.html"><span class="mark">❯</span><span class="name">Oh My Shell</span><span class="ver">1.1.2</span></a>
+<div class="top-actions">
+<button type="button" class="btn" id="search-open" aria-label="Search the documentation" hidden>Search <kbd>/</kbd></button>
+<button type="button" class="btn" id="theme-toggle" aria-label="Change the theme" hidden>Theme</button>
+<a class="btn" href="https://github.com/imshaid/oh-my-shell/releases">Releases</a>
+<a class="btn" href="https://github.com/imshaid/oh-my-shell">GitHub</a>
+</div>
+</header>
+<div class="progress" id="progress"></div>
+<div class="frame">
+<nav id="sidebar" class="side" aria-label="Documentation">
+<div class="side-group"><p class="side-title">Get started</p><ul>
+<li><a href="quick-start.html">Quick start</a></li>
+<li><a href="install.html">Install</a></li>
+<li><a href="start-modes.html">Start modes</a></li>
+<li><a href="update-and-uninstall.html">Update and uninstall</a></li>
+</ul></div>
+<div class="side-group"><p class="side-title">Using the shell</p><ul>
+<li><a href="language.html" aria-current="page">The language</a></li>
+<li><a href="job-control.html">Job control</a></li>
+<li><a href="editor-and-prompt.html">Editor and prompt</a></li>
+<li><a href="history.html">History</a></li>
+<li><a href="views.html">Palette, settings and jobs</a></li>
+<li><a href="notifications.html">Notifications</a></li>
+</ul></div>
+<div class="side-group"><p class="side-title">Help</p><ul>
+<li><a href="review.html">Capture review (temporary)</a></li>
+</ul></div>
+</nav>
+<main id="main" class="content">
+<article>
+<p class="eyebrow">Using the shell</p>
+<h1>The language</h1>
+<p class="lede">The POSIX shell language Oh My Shell runs, what it refuses on purpose, and how errors and exit statuses look.</p>
+<p>The interactive language is a POSIX-compatible subset. The project's test suite runs the same input through this shell and through <code>/bin/sh</code> (<code>dash</code> on Debian and Ubuntu) and compares the output and the exit status; in a few places it follows bash on purpose. What the shell does not support, it says so, and runs nothing from that line.</p>
+
+<h2 id="what-is-supported">What is supported<a class="anchor" href="#what-is-supported" aria-label="Link to this section">#</a></h2>
+<ul>
+<li><strong>Commands:</strong> simple commands and assignment prefixes (<code>FOO=1 cmd</code>), quoting (<code>'…'</code>, <code>"…"</code>, backslash), <code>|</code>, <code>;</code>, <code>&amp;&amp;</code>, <code>||</code>, <code>&amp;</code>, <code>!</code>, <code>( … )</code> and <code>{ …; }</code>.</li>
+<li><strong>Redirections:</strong> <code>&lt;</code>, <code>&gt;</code>, <code>&gt;&gt;</code>, <code>n&gt;</code>, <code>n&lt;</code>, <code>2&gt;&amp;1</code>, <code>&gt;&amp;2</code>, <code>n&gt;&amp;-</code>, <code>&lt;&gt;</code>, <code>&gt;|</code>, <code>&amp;&gt;</code>, <code>&amp;&gt;&gt;</code>, here-documents (<code>&lt;&lt;EOF</code>, quoted or not) and here-strings (<code>&lt;&lt;&lt;</code>).</li>
+<li><strong>Expansions:</strong> <code>~</code>, <code>$var</code>, <code>${var}</code> with <code>:-</code>, <code>:=</code>, <code>:?</code>, <code>:+</code>, <code>#</code>, <code>##</code>, <code>%</code>, <code>%%</code>, <code>${#var}</code>, the special parameters (<code>$? $$ $! $0 $# $@ $* $1 …</code>), <code>$(…)</code> and backticks, <code>$((…))</code> with integers, field splitting on <code>IFS</code>, globbing (<code>*</code>, <code>?</code>, <code>[…]</code>) and quote removal.</li>
+<li><strong>Control flow:</strong> <code>if</code>, <code>while</code>, <code>until</code>, <code>for</code>, <code>case</code>, functions, aliases and comments.</li>
+</ul>
+<p>The builtins are listed in the <a href="https://github.com/imshaid/oh-my-shell/blob/main/docs/commands.md#builtins">command reference</a>.</p>
+
+<h2 id="pipes-and-redirections">Pipes and redirections<a class="anchor" href="#pipes-and-redirections" aria-label="Link to this section">#</a></h2>
+<figure class="term" data-cols="100" data-rows="17" data-cmds="sort -t, -k3 -nr data.csv | head -n 2 &gt; top.txt &amp;&amp; cat top.txt
+wc -l &lt; data.csv
+ls /nonexistent 2&gt;&amp;1 | wc -c">
+<div class="tbar"><span class="tdots"></span><span class="ttitle">Pipes and redirections</span><span class="tsize">100 × 17</span></div>
+<pre class="tbody" tabindex="0" aria-label="Terminal: Pipes and redirections"><span class="r"><span class="f4">~/demo</span> (main*)</span>
+<span class="r t"><span class="p">❯ </span><span class="y"><span class="f2">sort</span> <span class="f6">-t,</span> <span class="f6">-k3</span> <span class="f6">-nr</span> <span class="ul">data.csv</span> <span class="f5">|</span> <span class="f2">head</span> <span class="f6">-n</span> 2 <span class="f5">&gt;</span> top.txt <span class="f5">&amp;&amp;</span> <span class="f2">cat</span> top.txt</span></span>
+<span class="r">1,ada,91</span>
+<span class="r">2,grace,88</span>
+<span class="r"></span>
+<span class="r"><span class="fa">───────────────────────────────────────────────────────────────────────────────────────────────────</span></span>
+<span class="r"><span class="f4">~/demo</span> (main*)                                                                                <span class="f2">✓ 2 ms</span></span>
+<span class="r t"><span class="p">❯ </span><span class="y"><span class="f2">wc</span> <span class="f6">-l</span> <span class="f5">&lt;</span> <span class="ul">data.csv</span></span></span>
+<span class="r">4</span>
+<span class="r"></span>
+<span class="r"><span class="fa">───────────────────────────────────────────────────────────────────────────────────────────────────</span></span>
+<span class="r"><span class="f4">~/demo</span> (main*)                                                                                <span class="f2">✓ 1 ms</span></span>
+<span class="r t"><span class="p">❯ </span><span class="y"><span class="f2">ls</span> /nonexistent <span class="f5">2&gt;&amp;</span>1 <span class="f5">|</span> <span class="f2">wc</span> <span class="f6">-c</span></span></span>
+<span class="r">60</span>
+<span class="r"></span>
+<span class="r"><span class="fa">───────────────────────────────────────────────────────────────────────────────────────────────────</span></span>
+<span class="r"><span class="f4">~/demo</span> (main*)                                                                                <span class="f2">✓ 2 ms</span></span></pre>
+<figcaption>A pipeline into a redirection, a file as input, and stderr joined to stdout.</figcaption>
+</figure>
+
+<h2 id="expansions">Expansions<a class="anchor" href="#expansions" aria-label="Link to this section">#</a></h2>
+<figure class="term" data-cols="100" data-rows="22" data-cmds="echo &quot;${name:-none} ${missing:-fallback} ${#name} ${name%sh}&quot;
+echo $((6 * 7)) $(echo nested) ~
+echo src/*.sh docs/*.md
+set -- a b c; echo $# &quot;$@&quot;">
+<div class="tbar"><span class="tdots"></span><span class="ttitle">Expansions</span><span class="tsize">100 × 22</span></div>
+<pre class="tbody" tabindex="0" aria-label="Terminal: Expansions"><span class="r"><span class="f4">~/demo</span> (main*)                                                                               <span class="f2">✓ &lt;1 ms</span></span>
+<span class="r t"><span class="p">❯ </span><span class="y"><span class="f2">echo</span> <span class="f3">&quot;</span><span class="f6">${name:-none}</span><span class="f3"> </span><span class="f6">${missing:-fallback}</span><span class="f3"> </span><span class="f6">${#name}</span><span class="f3"> </span><span class="f6">${name%sh}</span><span class="f3">&quot;</span></span></span>
+<span class="r">omsh fallback 4 om</span>
+<span class="r"></span>
+<span class="r"><span class="fa">───────────────────────────────────────────────────────────────────────────────────────────────────</span></span>
+<span class="r"><span class="f4">~/demo</span> (main*)                                                                               <span class="f2">✓ &lt;1 ms</span></span>
+<span class="r t"><span class="p">❯ </span><span class="y"><span class="f2">echo</span> <span class="f6">$((6 * 7))</span> <span class="f6">$(</span><span class="f2">echo</span><span class="f6"> </span>nested<span class="f6">)</span> <span class="ul">~</span></span></span>
+<span class="r">42 nested /home/user</span>
+<span class="r"></span>
+<span class="r"><span class="fa">───────────────────────────────────────────────────────────────────────────────────────────────────</span></span>
+<span class="r"><span class="f4">~/demo</span> (main*)                                                                               <span class="f2">✓ &lt;1 ms</span></span>
+<span class="r t"><span class="p">❯ </span><span class="y"><span class="f2">echo</span> src/*.sh docs/*.md</span></span>
+<span class="r">src/app.sh src/util.sh docs/usage.md</span>
+<span class="r"></span>
+<span class="r"><span class="fa">───────────────────────────────────────────────────────────────────────────────────────────────────</span></span>
+<span class="r"><span class="f4">~/demo</span> (main*)                                                                               <span class="f2">✓ &lt;1 ms</span></span>
+<span class="r t"><span class="p">❯ </span><span class="y"><span class="f2">set</span> <span class="f6">--</span> a b c<span class="f5">;</span> <span class="f2">echo</span> <span class="f6">$#</span> <span class="f3">&quot;</span><span class="f6">$@</span><span class="f3">&quot;</span></span></span>
+<span class="r">3 a b c</span>
+<span class="r"></span>
+<span class="r"><span class="fa">───────────────────────────────────────────────────────────────────────────────────────────────────</span></span>
+<span class="r"><span class="f4">~/demo</span> (main*)                                                                               <span class="f2">✓ &lt;1 ms</span></span>
+<span class="r">❯</span></pre>
+<figcaption>Defaults and string operators, arithmetic and substitution, a glob, and the positional parameters.</figcaption>
+</figure>
+
+<h2 id="here-documents">Here-documents<a class="anchor" href="#here-documents" aria-label="Link to this section">#</a></h2>
+<p>Lines of a here-document are read under the continuation prompt <code>&gt;</code>. The delimiter can be quoted to stop expansion.</p>
+<figure class="term" data-cols="100" data-rows="20" data-cmds="name=omsh
+cat &lt;&lt;EOF
+tr a-z A-Z &lt;&lt;&lt; &quot;shout&quot;">
+<div class="tbar"><span class="tdots"></span><span class="ttitle">Here-documents</span><span class="tsize">100 × 20</span></div>
+<pre class="tbody" tabindex="0" aria-label="Terminal: Here-documents"><span class="r"><span class="f4">~/demo</span> (main*)</span>
+<span class="r t"><span class="p">❯ </span><span class="y">name=omsh</span></span>
+<span class="r"></span>
+<span class="r"><span class="fa">───────────────────────────────────────────────────────────────────────────────────────────────────</span></span>
+<span class="r"><span class="f4">~/demo</span> (main*)                                                                               <span class="f2">✓ &lt;1 ms</span></span>
+<span class="r t"><span class="p">❯ </span><span class="y"><span class="f2">cat</span> <span class="f5">&lt;&lt;EOF</span></span></span>
+<span class="r">&gt; <span class="f3">hello </span><span class="f6">$name</span><span class="f3">,</span></span>
+<span class="r">&gt; <span class="f3">this is a here-document</span></span>
+<span class="r">&gt; <span class="f5">EOF</span></span>
+<span class="r">hello omsh,</span>
+<span class="r">this is a here-document</span>
+<span class="r"></span>
+<span class="r"><span class="fa">───────────────────────────────────────────────────────────────────────────────────────────────────</span></span>
+<span class="r"><span class="f4">~/demo</span> (main*)                                                                                <span class="f2">✓ 1 ms</span></span>
+<span class="r t"><span class="p">❯ </span><span class="y"><span class="f2">tr</span> a-z A-Z <span class="f5">&lt;&lt;&lt;</span> <span class="f3">&quot;shout&quot;</span></span></span>
+<span class="r">SHOUT</span>
+<span class="r"></span>
+<span class="r"><span class="fa">───────────────────────────────────────────────────────────────────────────────────────────────────</span></span>
+<span class="r"><span class="f4">~/demo</span> (main*)                                                                               <span class="f2">✓ &lt;1 ms</span></span>
+<span class="r">❯</span></pre>
+</figure>
+
+<h2 id="loops-functions-and-case">Loops, functions and case<a class="anchor" href="#loops-functions-and-case" aria-label="Link to this section">#</a></h2>
+<p>An unfinished command makes <kbd>Enter</kbd> wait for more instead of running: an open quote, <code>if</code> without <code>fi</code>, an open brace.</p>
+<figure class="term" data-cols="100" data-rows="31" data-cmds="for f in src/*.sh; do
+greet() {
+greet ada
+if [ -f notes.txt ]; then echo present; else echo missing; fi
+case &quot;$PWD&quot; in */demo) echo in the demo folder;; *) echo elsewhere;; esac">
+<div class="tbar"><span class="tdots"></span><span class="ttitle">Loops, functions and case</span><span class="tsize">100 × 31</span></div>
+<pre class="tbody" tabindex="0" aria-label="Terminal: Loops, functions and case"><span class="r"><span class="f4">~/demo</span> (main*)</span>
+<span class="r t"><span class="p">❯ </span><span class="y">for f in src/*.sh<span class="f5">;</span> do</span></span>
+<span class="r">&gt;   <span class="f2">echo</span> <span class="f3">&quot;found </span><span class="f6">$f</span><span class="f3">&quot;</span></span>
+<span class="r">&gt; done</span>
+<span class="r">found src/app.sh</span>
+<span class="r">found src/util.sh</span>
+<span class="r"></span>
+<span class="r"><span class="fa">───────────────────────────────────────────────────────────────────────────────────────────────────</span></span>
+<span class="r"><span class="f4">~/demo</span> (main*)                                                                               <span class="f2">✓ &lt;1 ms</span></span>
+<span class="r t"><span class="p">❯ </span><span class="y"><span class="f1">greet</span><span class="f5">()</span> {</span></span>
+<span class="r">&gt;   <span class="f2">echo</span> <span class="f3">&quot;hi </span><span class="f6">$1</span><span class="f3">&quot;</span></span>
+<span class="r">&gt; }</span>
+<span class="r"></span>
+<span class="r"><span class="fa">───────────────────────────────────────────────────────────────────────────────────────────────────</span></span>
+<span class="r"><span class="f4">~/demo</span> (main*)                                                                               <span class="f2">✓ &lt;1 ms</span></span>
+<span class="r t"><span class="p">❯ </span><span class="y"><span class="f2">greet</span> ada</span></span>
+<span class="r">hi ada</span>
+<span class="r"></span>
+<span class="r"><span class="fa">───────────────────────────────────────────────────────────────────────────────────────────────────</span></span>
+<span class="r"><span class="f4">~/demo</span> (main*)                                                                               <span class="f2">✓ &lt;1 ms</span></span>
+<span class="r t"><span class="p">❯ </span><span class="y">if <span class="f2">[</span> <span class="f6">-f</span> <span class="ul">notes.txt</span> ]<span class="f5">;</span> then <span class="f2">echo</span> present<span class="f5">;</span> else <span class="f2">echo</span> missing<span class="f5">;</span> fi</span></span>
+<span class="r">present</span>
+<span class="r"></span>
+<span class="r"><span class="fa">───────────────────────────────────────────────────────────────────────────────────────────────────</span></span>
+<span class="r"><span class="f4">~/demo</span> (main*)                                                                               <span class="f2">✓ &lt;1 ms</span></span>
+<span class="r t"><span class="p">❯ </span><span class="y">case <span class="f3">&quot;</span><span class="f6">$PWD</span><span class="f3">&quot;</span> in */demo<span class="f5">)</span> <span class="f2">echo</span> in the demo folder<span class="f5">;;</span> *<span class="f5">)</span> <span class="f2">echo</span> elsewhere<span class="f5">;;</span> esac</span></span>
+<span class="r">in the demo folder</span>
+<span class="r"></span>
+<span class="r"><span class="fa">───────────────────────────────────────────────────────────────────────────────────────────────────</span></span>
+<span class="r"><span class="f4">~/demo</span> (main*)                                                                               <span class="f2">✓ &lt;1 ms</span></span>
+<span class="r">❯</span></pre>
+</figure>
+
+<h2 id="what-is-not-supported">What is not supported<a class="anchor" href="#what-is-not-supported" aria-label="Link to this section">#</a></h2>
+<p>Arrays, <code>[[ ]]</code>, process substitution <code>&lt;( )</code>, brace expansion <code>{a,b}</code>, <code>select</code>, coprocesses, <code>shopt</code>, and bash-only parameter forms such as <code>${var//a/b}</code>. When you type one, the shell points at the place in the line, says what it is, gives a hint, and runs nothing. The exit status is 2.</p>
+<figure class="term" data-cols="100" data-rows="15" data-cmds="x=(1 2)">
+<div class="tbar"><span class="tdots"></span><span class="ttitle">Unsupported syntax</span><span class="tsize">100 × 15</span></div>
+<pre class="tbody" tabindex="0" aria-label="Terminal: Unsupported syntax"><span class="r"><span class="f4">~/demo</span> (main*)</span>
+<span class="r t"><span class="p">❯ </span><span class="y">x=<span class="f5">(</span><span class="f1">1</span> 2<span class="f5">)</span></span></span>
+<span class="r"><span class="f1">omsh::syntax::unsupported</span></span>
+<span class="r"></span>
+<span class="r">  <span class="f1">×</span> array syntax is not supported in Oh My Shell</span>
+<span class="r">   ╭────</span>
+<span class="r"> <span class="fa">1</span> │ x=(1 2)</span>
+<span class="r">   · <span class="f5 bo">─┬─</span></span>
+<span class="r">   ·  <span class="f5 bo">╰── not supported</span></span>
+<span class="r">   ╰────</span>
+<span class="r"><span class="f6">  help: </span>use separate variables, or the positional parameters with `set --`</span>
+<span class="r"></span>
+<span class="r"><span class="fa">───────────────────────────────────────────────────────────────────────────────────────────────────</span></span>
+<span class="r"><span class="f4">~/demo</span> (main*)                                                                                   <span class="f1">✘ 2</span></span>
+<span class="r">❯</span></pre>
+</figure>
+<figure class="term" data-cols="100" data-rows="27" data-cmds="echo {a,b}
+[[ -f notes.txt ]] &amp;&amp; echo yes">
+<div class="tbar"><span class="tdots"></span><span class="ttitle">Unsupported syntax</span><span class="tsize">100 × 27</span></div>
+<pre class="tbody" tabindex="0" aria-label="Terminal: Unsupported syntax"><span class="r t"><span class="p">❯ </span><span class="y"><span class="f2">echo</span> {a,b}</span></span>
+<span class="r"><span class="f1">omsh::syntax::unsupported</span></span>
+<span class="r"></span>
+<span class="r">  <span class="f1">×</span> brace expansion is not supported in Oh My Shell</span>
+<span class="r">   ╭────</span>
+<span class="r"> <span class="fa">1</span> │ echo {a,b}</span>
+<span class="r">   · <span class="f5 bo">     ──┬──</span></span>
+<span class="r">   ·        <span class="f5 bo">╰── not supported</span></span>
+<span class="r">   ╰────</span>
+<span class="r"><span class="f6">  help: </span>write the words out, or use a `for` loop; quote the braces to keep them as text</span>
+<span class="r"></span>
+<span class="r"><span class="fa">───────────────────────────────────────────────────────────────────────────────────────────────────</span></span>
+<span class="r"><span class="f4">~/demo</span> (main*)                                                                                   <span class="f1">✘ 2</span></span>
+<span class="r t"><span class="p">❯ </span><span class="y">[[ <span class="f6">-f</span> <span class="ul">notes.txt</span> ]] <span class="f5">&amp;&amp;</span> <span class="f2">echo</span> yes</span></span>
+<span class="r"><span class="f1">omsh::syntax::unsupported</span></span>
+<span class="r"></span>
+<span class="r">  <span class="f1">×</span> the `[[ ... ]]` test is not supported in Oh My Shell</span>
+<span class="r">   ╭────</span>
+<span class="r"> <span class="fa">1</span> │ [[ -f notes.txt ]] &amp;&amp; echo yes</span>
+<span class="r">   · <span class="f5 bo">─┬</span></span>
+<span class="r">   ·  <span class="f5 bo">╰── not supported</span></span>
+<span class="r">   ╰────</span>
+<span class="r"><span class="f6">  help: </span>use `[ ... ]` or `test`, and `case` for patterns</span>
+<span class="r"></span>
+<span class="r"><span class="fa">───────────────────────────────────────────────────────────────────────────────────────────────────</span></span>
+<span class="r"><span class="f4">~/demo</span> (main*)                                                                                   <span class="f1">✘ 2</span></span>
+<span class="r">❯</span></pre>
+<figcaption>Brace expansion and [[ ]] get the same treatment. The hints say what to use instead.</figcaption>
+</figure>
+<p>Run a script that needs these with <code>bash script.sh</code>.</p>
+
+<h2 id="errors-and-exit-statuses">Errors and exit statuses<a class="anchor" href="#errors-and-exit-statuses" aria-label="Link to this section">#</a></h2>
+<p>A command that is not found has status 127 and, when a similar name exists, a suggestion. A file that cannot be run has status 126. Otherwise the status is the one the command returned. The header of the next prompt shows the last status at the right, and <code>$?</code> holds it.</p>
+<figure class="term" data-cols="100" data-rows="27" data-cmds="gti status
+./notes.txt
+ls /nonexistent
+false
+echo &quot;status was $?&quot;">
+<div class="tbar"><span class="tdots"></span><span class="ttitle">Errors and exit status</span><span class="tsize">100 × 27</span></div>
+<pre class="tbody" tabindex="0" aria-label="Terminal: Errors and exit status"><span class="r"><span class="f4">~/demo</span> (main*)</span>
+<span class="r t"><span class="p">❯ </span><span class="y"><span class="f1">gti</span> status</span></span>
+<span class="r">oh-my-shell: gti: not found</span>
+<span class="r">oh-my-shell: did you mean git?</span>
+<span class="r"></span>
+<span class="r"><span class="fa">───────────────────────────────────────────────────────────────────────────────────────────────────</span></span>
+<span class="r"><span class="f4">~/demo</span> (main*)                                                                                 <span class="f1">✘ 127</span></span>
+<span class="r t"><span class="p">❯ </span><span class="y">./notes.txt</span></span>
+<span class="r">oh-my-shell: ./notes.txt: permission denied</span>
+<span class="r"></span>
+<span class="r"><span class="fa">───────────────────────────────────────────────────────────────────────────────────────────────────</span></span>
+<span class="r"><span class="f4">~/demo</span> (main*)                                                                                 <span class="f1">✘ 126</span></span>
+<span class="r t"><span class="p">❯ </span><span class="y"><span class="f2">ls</span> /nonexistent</span></span>
+<span class="r">ls: cannot access &#39;/nonexistent&#39;: No such file or directory</span>
+<span class="r"></span>
+<span class="r"><span class="fa">───────────────────────────────────────────────────────────────────────────────────────────────────</span></span>
+<span class="r"><span class="f4">~/demo</span> (main*)                                                                                   <span class="f1">✘ 2</span></span>
+<span class="r t"><span class="p">❯ </span><span class="y"><span class="f2">false</span></span></span>
+<span class="r"></span>
+<span class="r"><span class="fa">───────────────────────────────────────────────────────────────────────────────────────────────────</span></span>
+<span class="r"><span class="f4">~/demo</span> (main*)                                                                                   <span class="f1">✘ 1</span></span>
+<span class="r t"><span class="p">❯ </span><span class="y"><span class="f2">echo</span> <span class="f3">&quot;status was </span><span class="f6">$?</span><span class="f3">&quot;</span></span></span>
+<span class="r">status was 1</span>
+<span class="r"></span>
+<span class="r"><span class="fa">───────────────────────────────────────────────────────────────────────────────────────────────────</span></span>
+<span class="r"><span class="f4">~/demo</span> (main*)                                                                               <span class="f2">✓ &lt;1 ms</span></span>
+<span class="r">❯</span></pre>
+</figure>
+<p>The suggestion comes from the programs on your <code>PATH</code> and the shell's builtins. It is computed locally, and only for lines you typed at the prompt.</p>
+<p>A program ended by a signal is reported with the signal's name and has status 128 plus the signal number: 130 for <kbd>Ctrl+C</kbd>, 148 for <kbd>Ctrl+Z</kbd>. <a href="job-control.html">Job control</a> shows both.</p>
+</article>
+<nav class="pager" aria-label="Previous and next page">
+<a class="prev" rel="prev" href="update-and-uninstall.html"><span>Previous</span>Update and uninstall</a>
+<a class="next" rel="next" href="job-control.html"><span>Next</span>Job control</a>
+</nav>
+</main>
+<aside class="rail" aria-label="On this page"><p class="rail-title">On this page</p><ul>
+<li class="l2"><a href="#what-is-supported">What is supported</a></li>
+<li class="l2"><a href="#pipes-and-redirections">Pipes and redirections</a></li>
+<li class="l2"><a href="#expansions">Expansions</a></li>
+<li class="l2"><a href="#here-documents">Here-documents</a></li>
+<li class="l2"><a href="#loops-functions-and-case">Loops, functions and case</a></li>
+<li class="l2"><a href="#what-is-not-supported">What is not supported</a></li>
+<li class="l2"><a href="#errors-and-exit-statuses">Errors and exit statuses</a></li>
+</ul></aside>
+</div>
+<footer class="foot">
+<div class="prefs" id="prefs"></div>
+<p class="promise">No tracking, no cookies, nothing loaded from another host. If you change them, the theme, the animations and the replay speed are remembered in this browser only (<code>localStorage</code>, the keys <code>omsh-theme</code>, <code>omsh-motion</code> and <code>omsh-speed</code>); nothing is sent anywhere. Without JavaScript every page and every terminal is shown in full.</p>
+<p class="promise">Typefaces: Omsh Serif (a subset of Source Serif 4 by Adobe, renamed as its license asks) and JetBrains Mono, served from this site under the SIL Open Font License (<a href="fonts/LICENSE-Omsh-Serif.txt">Omsh Serif</a>, <a href="fonts/LICENSE-JetBrains-Mono.txt">JetBrains Mono</a>). Oh My Shell is MIT-licensed; <a class="ext" href="https://github.com/imshaid/oh-my-shell">the source is on GitHub</a>.</p>
+</footer>
+<script src="assets/site.js" defer></script>
+</body>
+</html>

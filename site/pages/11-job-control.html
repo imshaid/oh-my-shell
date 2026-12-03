@@ -1,0 +1,24 @@
+title: Job control
+description: Background jobs, Ctrl+C and Ctrl+Z, fg and bg, and how jobs are reported.
+group: Using the shell
+---
+<p>Each job runs in its own process group (the programs of one pipeline share a group; builtins run inside the shell). That is why <kbd>Ctrl+C</kbd> stops the job and not the shell. With <code>set +m</code> no new groups are made.</p>
+
+<h2>Ctrl+C stops the job, not the shell</h2>
+@term ctrlc | Ctrl+C ended sleep. The status chip shows 130, which is 128 plus the signal number of SIGINT.
+
+<h2>Background jobs</h2>
+<p>A line that ends with <code>&amp;</code> runs in the background. The shell prints the job number and the process id and gives the prompt back. <code>jobs</code> lists the jobs, <code>wait</code> waits for them, <code>kill %1</code> sends a signal to job 1 and <code>disown %1</code> makes the shell forget it. Finished background jobs are reported once, before the next prompt.</p>
+@term jobs-basic | Two background jobs, then kill %1. The numbers after [1] and [2] are process ids; they differ on every run.
+<p>The <code>+</code> marks the current job (the one <code>fg</code> and <code>bg</code> take when you name none) and the <code>-</code> the previous one. A job that was ended with <code>kill</code> shows as <code>Terminated</code>; one that exited with a status shows it, as <code>Exit 3</code>.</p>
+
+<h2>Stop, bg and fg</h2>
+<p><kbd>Ctrl+Z</kbd> stops the foreground job and keeps it. The prompt comes back with status 148 (128 plus SIGTSTP). <code>bg</code> lets a stopped job go on in the background, and <code>fg</code> brings a job back to the front.</p>
+@term jobs-stop | Stop with Ctrl+Z, continue with bg, bring it back with fg, end it with Ctrl+C.
+<p>Leaving the shell while jobs are stopped gives the warning <code>There are stopped jobs.</code> and does not leave. Leaving again right after, with no other command in between, goes through and sends the stopped jobs a hang-up.</p>
+
+<h2>The jobs panel</h2>
+<p>At a terminal with the line editor, <code>jobs -i</code> shows the jobs as a panel in which you choose a job and then Foreground, Background, Stop or Kill. It is described with the other full-screen views on <a href="views.html#the-jobs-panel">Palette, settings and jobs</a>.</p>
+
+<h2>What is not covered</h2>
+<p>A background builtin such as <code>read &amp;</code> is not cut off from the terminal in an interactive shell and can take the keys you type; and a hang-up that arrives while a foreground program runs is acted on only after that program ends. Both are listed in the repository's <a href="{{repo}}/blob/main/docs/user-guide.md">known limitations</a>.</p>

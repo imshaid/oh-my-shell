@@ -1,0 +1,62 @@
+title: Editor and prompt
+description: Colors while you type, history hints, completion, abbreviations, the prompt and its look, and the hint bar.
+group: Using the shell
+---
+<p>At a terminal, Oh My Shell reads your line with its own editor. It uses the usual emacs keys (<kbd>Ctrl+A</kbd>, <kbd>Ctrl+E</kbd>, <kbd>Ctrl+W</kbd> and the rest of the defaults of the <code>reedline</code> library); <code>editor.mode = "vi"</code> switches to vi keys.</p>
+
+<h2>Colors as you type</h2>
+<p>While you type, the line is colored from how the shell would read it. Only the 16 ANSI colors are used, so your terminal's theme decides how they look.</p>
+@term highlight | A found command is green, an option cyan, a quote yellow, an existing file underlined, and what joins commands or redirects magenta. gti is not a command, so it is red, and the comment is dim red.
+<div class="tablewrap"><table>
+<thead><tr><th>What</th><th>How it looks</th></tr></thead>
+<tbody>
+<tr><td>A command that exists (also after <code>|</code>, <code>&amp;&amp;</code>, <code>||</code>, <code>;</code> and <code>&amp;</code>)</td><td>green</td></tr>
+<tr><td>A command that does not exist</td><td>red</td></tr>
+<tr><td>Options</td><td>cyan</td></tr>
+<tr><td>Quoted text</td><td>yellow</td></tr>
+<tr><td>A file that exists</td><td>underlined</td></tr>
+<tr><td><code>|</code>, <code>&amp;&amp;</code>, <code>||</code>, <code>;</code>, <code>&amp;</code> and redirections</td><td>magenta</td></tr>
+<tr><td>A comment</td><td>dim red</td></tr>
+<tr><td>Plain arguments</td><td>your terminal's own text color</td></tr>
+</tbody></table></div>
+<p>A word that holds an expansion (<code>ls$x</code>) cannot be checked before it runs, so it is neither green nor red. <code>NO_COLOR</code> set to anything but empty removes every color; bold, dim, reverse and underline stay.</p>
+@term nocolor | With NO_COLOR=1 the prompt keeps its shape and loses its colors; the status is still ✓ or ✘ with the number.
+
+<h2>Hints from your history</h2>
+<p>Faint text after the cursor suggests the rest of a command from your history, with the commands you ran in the current folder first. <kbd>Right</kbd> or <kbd>End</kbd> takes all of it, <kbd>Alt+F</kbd> takes one word. <code>editor.hints = false</code> turns hints off.</p>
+@term hint | After typing grep -n, the faint rest comes from a command run earlier in this folder.
+
+<h2>Completion</h2>
+<p><kbd>Tab</kbd> completes commands (programs, builtins, functions, aliases), paths, variables and git branches, and the options of programs when fish completion files are installed on the system. Press <kbd>Tab</kbd> again to move through the choices, <kbd>Shift+Tab</kbd> to go back. The menu is filled on a helper thread and can be cancelled.</p>
+@term tab-path
+@term tab-git
+
+<h2>Abbreviations</h2>
+<p>An abbreviation is a short word that turns into longer text. In <code>config.toml</code>:</p>
+<pre class="code"><code>[editor.abbreviations]
+gst = "git status"</code></pre>
+<p>Typing <code>gst</code> and then a space (or Enter) where a command name goes replaces it with <code>git status</code>. The history stores the long form.</p>
+@term abbr | After gst and a space, the line says git status.
+@term abbr-ran
+
+<h2>Pasting, and unfinished lines</h2>
+<p>Pasting several lines inserts them; nothing runs until you press <kbd>Enter</kbd>. <kbd>Enter</kbd> on an unfinished command (an open quote, <code>if</code> without <code>fi</code>) waits for more instead of running it.</p>
+
+<h2>The prompt</h2>
+<p>The prompt has two lines. The first shows the folder in blue, the git branch with a dirty marker, and a virtual environment when one is active. At the right it shows how the last command ended: <code>✓ 4 ms</code> in green, or <code>✘ 127</code> in red, with the time added when the command took over two seconds. Before the first command there is no such mark. If a command is not found, a line suggests a similar name. <code>prompt.left</code> and <code>prompt.right</code> choose the segments (<code>cwd</code>, <code>git</code>, <code>venv</code>, <code>status</code>, <code>duration</code>, <code>time</code>).</p>
+<p>The git branch and the dirty marker are read on a helper thread with a 150 ms limit, so a slow or hung <code>git</code> never delays the prompt. The shell runs <code>git</code> with no hooks and no network, and skips the marker in a repository that you do not own.</p>
+
+<h3>The two looks</h3>
+<p><code>ui.style</code> chooses between <code>"spaced"</code> (the default) and <code>"plain"</code>. Spaced prints a blank line and a thin rule above the prompt of every command after the first (not after <kbd>Ctrl+C</kbd> or an empty line). Plain is the two-line prompt of version 1.0, with no rule and a status only after a failure.</p>
+@term style-plain | The plain style. Without Unicode the marks are ok and x and the rule is made of -.
+<p><code>prompt.transient = true</code> collapses the prompts of finished lines to a short one.</p>
+
+<h3>While you type a request to the AI</h3>
+<p>When the line you type is a request to the AI (<code>?</code>, <code>??</code> or <code>| ?</code>), the tag <code>ask AI</code> shows in magenta at the right. It is not shown when the AI is switched off.</p>
+
+<h2>The hint bar</h2>
+<p>One line above the first prompt of a session names the keys worth knowing: <code>? ask AI · Ctrl+P palette · Ctrl+R history · omsh tour</code>, with <code>omsh ai setup</code> added while the AI is not set up. With <code>ui.greeting = "auto"</code>, the default, it is shown for the first five sessions after the welcome and then never. <code>"always"</code> shows it at every start and <code>"never"</code> not at all. It is not shown without the line editor or with <code>--no-config</code>. You can see it above the prompt in the capture on <a href="start-modes.html#when-a-startup-file-is-broken">Start modes</a>.</p>
+
+<h2>Themes and terminal marks</h2>
+<p><code>ui.theme</code> names the built-in theme (<code>nord</code>) or a file <code>themes/&lt;name&gt;.toml</code> next to <code>config.toml</code>. A theme file lists only the colors you change: nine tokens (<code>accent</code>, <code>key</code>, <code>path</code>, <code>ai</code>, <code>success</code>, <code>warning</code>, <code>danger</code>, <code>muted</code>, <code>dim</code>) and the command-line roles (<code>command</code>, <code>error</code>, <code>quote</code> and others), each one of the 16 ANSI color names. <code>muted</code> is the secondary text that carries information and is your terminal's own text color; <code>dim</code> is faint and used only for decoration such as rules, because faint text is hard to read on some terminal themes.</p>
+<p>On a terminal the shell also writes the OSC 133 marks (where each prompt starts, and where a command's output starts and ends with its status). Kitty, WezTerm and iTerm2 use them to jump between prompts and to copy the last output. They are not written for <code>-c</code>, scripts, pipes, <code>TERM=dumb</code> or <code>TERM=linux</code>.</p>

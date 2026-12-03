@@ -1,0 +1,41 @@
+title: History
+description: What the history stores, the history command, the Ctrl+R explorer, the j folder jump, and what is never stored.
+group: Using the shell
+---
+<p>Every command you run is stored in a local SQLite file, <code>~/.local/share/oh-my-shell/history.db</code>, with its folder, exit status, duration, session and host. Shells running at the same time share the file safely. The history never leaves your computer unless you ask an AI a question that uses it (see the AI pages), and there is no telemetry of any kind.</p>
+
+<h2>The history command</h2>
+<p><code>history</code> lists and searches the stored commands. It exists only in the interactive shell.</p>
+<div class="tablewrap"><table>
+<thead><tr><th>Form</th><th>What it does</th></tr></thead>
+<tbody>
+<tr><td><code>history</code></td><td>On a terminal, the newest 100 commands; in a pipe or a file, every command.</td></tr>
+<tr><td><code>history -n COUNT</code>, <code>history --all</code></td><td>The newest <code>COUNT</code> commands, or all of them (read as a stream, so a big history is not loaded into memory).</td></tr>
+<tr><td><code>history --here</code></td><td>Only commands that ran in this folder.</td></tr>
+<tr><td><code>history --failed</code></td><td>Only commands that ended with a failure.</td></tr>
+<tr><td><code>history --since AGE</code></td><td>Only newer than <code>AGE</code>: a number and <code>s</code>, <code>m</code>, <code>h</code>, <code>d</code> or <code>w</code>, as in <code>2d</code>.</td></tr>
+<tr><td><code>history search TEXT…</code></td><td>Commands that contain the words.</td></tr>
+<tr><td><code>history delete ID…</code></td><td>Remove entries by their number.</td></tr>
+</tbody></table></div>
+@term history | The dates are those of the recording. history search also lists the earlier history search itself, as every command is stored.
+
+<h2>The explorer: Ctrl+R</h2>
+<p><kbd>Ctrl+R</kbd> opens the history explorer, a full-screen view with one row for each distinct command. Type to filter by fuzzy match; the matched letters are highlighted and the best match is at the bottom, next to the line where you type, with older or worse matches above it. <kbd>Enter</kbd> puts the chosen command in your line. It never runs it. <kbd>Ctrl+R</kbd> again changes the scope: all commands, this folder, or failed commands. Failed commands carry a <code>✗</code>.</p>
+@term explorer | The newest command is at the bottom, next to the line where you type. The line under the list says where the chosen command ran, when, and how it ended.
+@term explorer-query | After typing git. The list shows four of the 16 commands.
+<p>The explorer lists the newest 10,000 runs only, and says so on screen; older commands are found with <code>history search</code>. The keys are in the <a href="views.html">views page</a> and in the <a href="{{repo}}/blob/main/docs/commands.md#the-history-explorer-ctrlr">command reference</a>.</p>
+
+<h2>Jump to a folder: j</h2>
+<p><code>j WORDS</code> jumps to a folder you were in before. A folder matches when every word is in its path, in order, capitals ignored, and the last word is in the folder's own name. The matches are ranked by the number of visits, weighted by how long ago the last one was, and the shell goes to the best one that still exists. <code>j -</code> goes back to the previous folder. Like <code>history</code>, <code>j</code> exists only in the interactive shell.</p>
+@term jump | j docs went to ~/demo/docs, and j - came back.
+
+<h2>What is not stored</h2>
+<ul>
+<li>A line that starts with a space. The setting is <code>history.ignore</code>; its default is a single pattern, a space and <code>*</code>. In a pattern, <code>*</code> is any text and <code>?</code> one character, and the whole line must match.</li>
+<li><strong>A line that looks like it holds a secret is never stored</strong>, whatever the settings say. The rules cover assignments to names that end in KEY, TOKEN or SECRET, a <code>password</code> assignment, bearer authorization headers, the key formats of AWS, GitHub, Google, Anthropic and OpenAI, private key blocks, and a user name with a password inside an address. These are the same rules that mask text before anything is sent to an AI.</li>
+<li>Anything, when you start with <code>--no-config</code>: that opens no history file.</li>
+</ul>
+<p>A secret that none of the rules knows can still be stored; <code>history delete ID</code> removes it. A key glued to the end of another word is not recognized.</p>
+
+<h2>Size</h2>
+<p><code>history.size</code> (default 100000) is how many commands are kept; older ones are removed when a shell starts. The setting is read when a shell starts, not while it runs.</p>
