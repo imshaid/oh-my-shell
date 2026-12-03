@@ -211,10 +211,10 @@
 
 <h2 id="google-gemini">Google Gemini<a class="anchor" href="#google-gemini" aria-label="Link to this section">#</a></h2>
 <ol>
-<li><strong>Get an API key</strong> on the <a href="https://aistudio.google.com/apikey" rel="noopener noreferrer">API keys page of Google AI Studio</a>. Google is changing the kind of key AI Studio creates and the rules for using it; its page is the authority on what your key needs. This site's screens, and the shell, were not tried against every kind of Gemini key: if setup says the key is not accepted, check the key's restrictions and billing first.</li>
+<li><strong>Get an API key</strong> on the <a href="https://aistudio.google.com/apikey" rel="noopener noreferrer">API keys page of Google AI Studio</a>.</li>
 <li><strong>Run <code>omsh ai setup</code></strong> and choose <em>Google Gemini</em>. The address is built in (<code>https://generativelanguage.googleapis.com/v1beta</code>).</li>
 <li><strong>Paste the key</strong> at the hidden prompt.</li>
-<li><strong>Choose a model.</strong> The list shows the models that chat in text first. <kbd>Tab</kbd> switches between those and every model the service lists.</li>
+<li><strong>Choose a model.</strong> The list first hides models whose id names another kind of model (image, speech, video, embedding, live audio, research). The rule looks at the id only, so a model with an unusual name can still appear: pick a text model by its name. <kbd>Tab</kbd> switches between this list and every model the service lists.</li>
 </ol>
 <figure class="term" data-cols="100" data-rows="11" data-cmds="omsh ai setup">
 <div class="tbar"><span class="tdots"></span><span class="ttitle">omsh ai setup: gemini</span><span class="tsize">100 × 11</span></div>
