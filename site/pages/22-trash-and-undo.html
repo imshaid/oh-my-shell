@@ -1,0 +1,35 @@
+title: Trash and undo
+description: How a deletion goes to the trash instead of being lost, and how the undo picker puts the files back with their permissions.
+group: Safety
+---
+<p>When a deletion is risky, the shell offers a way back: <strong>Move to trash</strong>. The files are not removed. They are moved to a trash folder of the shell's own, and an entry in an undo journal remembers where each one came from. <code>undo</code> puts them back.</p>
+
+<h2>Move to trash</h2>
+<p>The <a href="risk-levels.html">"Run it?" panel</a> offers <em>Move to trash</em> for a dangerous <code>rm</code> (<code>rm -rf build</code>, <code>rm *</code>), when every <code>rm</code> in the line can go to the trash. Choose it (<kbd>t</kbd>) and the <code>rm</code> moves the files instead of deleting them.</p>
+@term trash-moved | After t at the panel: one item is in the trash, "undo" brings it back, and build is gone from the folder.
+<p>The trash is <code>~/.local/share/oh-my-shell/trash</code>, and the journal is <code>undo.db</code> beside it. Files stay for 8 days by default; <code>trash_retention_days</code> in the <code>[safety]</code> section of <code>config.toml</code> changes this, and when an interactive shell starts, trash older than that is emptied, with one line saying so.</p>
+<p>A plan from the <a href="plans.html">AI layer</a> takes the same path: a plain <code>rm</code> in a plan step goes to the trash and into the journal, and the plan panel says so.</p>
+
+<h2>Undo</h2>
+<p><code>undo</code> works in the interactive shell. At a terminal, with no number, it opens a picker of the actions that can still be undone, newest first. Each row is the line you typed, the number of items and how long ago. A preview under the list says where the line ran and what undoing it would do.</p>
+@term undo-pick | The picker. Type to filter, the arrows move, Enter opens a question for the marked action.
+<p><strong>Enter does not restore anything.</strong> It opens a question with <em>Restore</em> and <em>Cancel</em>, and Cancel is chosen first, so restoring takes <kbd>y</kbd> (or <kbd>←</kbd> and Enter). <kbd>Esc</kbd> and <kbd>n</kbd> leave without undoing anything.</p>
+@term undo-review | The question. Cancel is the safe default.
+@term undo-done | Restored: the folder and its files are back.
+<p>Without a terminal, or with a number, the question is plain text: <code>Undo it? [y/N]</code>.</p>
+<div class="tablewrap"><table>
+<thead><tr><th>Command</th><th>What it does</th></tr></thead>
+<tbody>
+<tr><td><code>undo</code></td><td>The picker. Without a terminal it takes the newest recorded action and asks <code>Undo it? [y/N]</code>.</td></tr>
+<tr><td><code>undo --list</code></td><td>Lists the recorded actions.</td></tr>
+<tr><td><code>undo NUMBER</code></td><td>Picks that action (the <code>#1</code> in the message) and asks the same question.</td></tr>
+</tbody></table></div>
+<p>Files come back with their original permissions.</p>
+
+<h2>What goes in the journal, and what does not</h2>
+<ul>
+<li>Only deletions that went through the question, or through an AI plan, are in the journal. A plain <code>rm file</code> that the analyzer calls safe just deletes the file, and nothing records it. Commands you run directly are not journaled.</li>
+<li>A wrapped <code>rm</code> (<code>sudo rm</code>, <code>xargs rm</code>, <code>env rm</code>), an <code>rm</code> inside <code>eval</code> or <code>sh -c</code> text or in a function body, <code>find -delete</code>, and <code>cp</code>, <code>tee</code>, <code>sed -i</code>, <code>truncate</code> and <code>rsync</code> overwrites are not moved to the trash or followed. The plan panel says which steps are permanent.</li>
+<li><code>undo</code> with no number takes the newest action of any shell, not only this one. <code>undo NUMBER</code> is the exact form.</li>
+<li>When the trash and the files are on different file systems, the copy keeps content, mode and the modification time of files (for folders it tries), and the owner when it can (as root). It does not keep access times, the times of symbolic links, hard links, extended attributes or ACLs.</li>
+</ul>

@@ -1,0 +1,210 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Asking the AI · Oh My Shell</title>
+<meta name="description" content="The five ways to ask: a plan with ?, an explanation with ??, the failure explainer on Alt+?, a question about command output with | ?, and a search of your history with ? history.">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="fonts/omsh-serif-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/jetbrains-mono-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/site.css">
+<script src="assets/theme.js"></script>
+</head>
+<body class="doc">
+<a class="skip" href="#main">Skip to the content</a>
+<header class="top">
+<button type="button" class="btn icon" id="nav-toggle" aria-controls="sidebar" aria-expanded="false" aria-label="Open the menu" hidden>☰</button>
+<a class="brand" href="index.html"><span class="mark">❯</span><span class="name">Oh My Shell</span><span class="ver">1.1.2</span></a>
+<div class="top-actions">
+<button type="button" class="btn" id="search-open" aria-label="Search the documentation" hidden>Search <kbd>/</kbd></button>
+<button type="button" class="btn" id="theme-toggle" aria-label="Change the theme" hidden>Theme</button>
+<a class="btn" href="https://github.com/imshaid/oh-my-shell/releases">Releases</a>
+<a class="btn" href="https://github.com/imshaid/oh-my-shell">GitHub</a>
+</div>
+</header>
+<div class="progress" id="progress"></div>
+<div class="frame">
+<nav id="sidebar" class="side" aria-label="Documentation">
+<div class="side-group"><p class="side-title">Get started</p><ul>
+<li><a href="quick-start.html">Quick start</a></li>
+<li><a href="install.html">Install</a></li>
+<li><a href="start-modes.html">Start modes</a></li>
+<li><a href="update-and-uninstall.html">Update and uninstall</a></li>
+</ul></div>
+<div class="side-group"><p class="side-title">Using the shell</p><ul>
+<li><a href="language.html">The language</a></li>
+<li><a href="job-control.html">Job control</a></li>
+<li><a href="editor-and-prompt.html">Editor and prompt</a></li>
+<li><a href="history.html">History</a></li>
+<li><a href="views.html">Palette, settings and jobs</a></li>
+<li><a href="notifications.html">Notifications</a></li>
+</ul></div>
+<div class="side-group"><p class="side-title">Safety</p><ul>
+<li><a href="risk-levels.html">Risk levels and the &quot;Run it?&quot; panel</a></li>
+<li><a href="blast-radius.html">Blast radius</a></li>
+<li><a href="trash-and-undo.html">Trash and undo</a></li>
+<li><a href="secrets-and-privacy.html">Secrets and privacy</a></li>
+</ul></div>
+<div class="side-group"><p class="side-title">AI</p><ul>
+<li><a href="overview.html">AI overview</a></li>
+<li><a href="what-is-sent.html">What is sent</a></li>
+<li><a href="setup.html">Set up a provider</a></li>
+<li><a href="asking.html" aria-current="page">Asking the AI</a></li>
+<li><a href="plans.html">Plans</a></li>
+<li><a href="turn-off.html">Turn AI off</a></li>
+</ul></div>
+</nav>
+<main id="main" class="content">
+<article>
+<p class="eyebrow">AI</p>
+<h1>Asking the AI</h1>
+<p class="lede">The five ways to ask: a plan with ?, an explanation with ??, the failure explainer on Alt+?, a question about command output with | ?, and a search of your history with ? history.</p>
+<p>You ask by typing at the normal prompt. When a line begins with <code>?</code>, the header shows an <em>ask AI</em> tag at the right, the line is not highlighted as an unknown command, and it is not parsed as shell syntax, so an apostrophe in <code>? what's here</code> does not wait for a closing quote. Aliases are not replaced in it. Everything on this page needs <a href="setup.html">a provider that is set up</a>.</p>
+<p>The captures here were made with a small local model (Ollama, <code>qwen2.5-coder:7b</code>), in one run. A model's answers differ from run to run and from model to model; treat them as examples of the layout, not of the quality of the answer.</p>
+
+<h2 id="asks-for-a-plan"><code>?</code> asks for a plan<a class="anchor" href="#asks-for-a-plan" aria-label="Link to this section">#</a></h2>
+<p><code>? list the biggest files here</code> asks the model for a plan: up to 8 commands, each with a title, an explanation and a risk word. The plan appears in a panel and nothing runs until you confirm. <a href="plans.html">Plans</a> describes the panel.</p>
+<figure class="term" data-cols="100" data-rows="15" data-cmds="? show the three biggest files in the build folder">
+<div class="tbar"><span class="tdots"></span><span class="ttitle">? request: the plan panel</span><span class="tsize">100 × 15</span></div>
+<pre class="tbody" tabindex="0" aria-label="Terminal: ? request: the plan panel"><span class="r"><span class="f4">~/demo</span> (main*)                                                                                <span class="f5">ask AI</span></span>
+<span class="r t"><span class="p">❯ </span><span class="y">? show the three biggest files in the build folder</span></span>
+<span class="r"><span class="f5">╭─</span> Plan from Ollama (local) (qwen2.5-coder:7b) <span class="f5">────────────────────────────────────────────────────</span></span>
+<span class="r">│ <span class="f2">ctx ≈ 641 / 4,096  15%</span>  <span class="f2">█</span><span class="fa">░░░░░░░░░</span></span>
+<span class="r"><span class="f5">│</span></span>
+<span class="r"><span class="f5">│</span> Show the three biggest files in the build folder.</span>
+<span class="r"><span class="f5">│</span></span>
+<span class="r"><span class="f5">│</span> 1. List files by size  <span class="f2">safe</span></span>
+<span class="r"><span class="f5">│</span>    $ ls -lhS build | head -n 4</span>
+<span class="r"><span class="f5">│</span>    List files in the build directory by size, largest first, and show the top three.</span>
+<span class="r"><span class="f5">│</span></span>
+<span class="r"><span class="f5">│</span> 1.5 s<span class="fa"> · </span>in 562<span class="fa"> · </span>out 79</span>
+<span class="r"><span class="f5">│</span></span>
+<span class="r"><span class="f5">│</span> <span class="fk bk"> Run all </span>  [<span class="ul">E</span>dit]  [<span class="ul">C</span>hat]  [Ca<span class="ul">n</span>cel]</span>
+<span class="r"><span class="f5">╰─</span> <span class="f6">Enter</span> run<span class="fa"> · </span><span class="f6">←→</span> move<span class="fa"> · </span><span class="f6">v</span> context<span class="fa"> · </span><span class="f6">i</span> details<span class="fa"> · </span><span class="f6">Tab</span> more<span class="fa"> · </span><span class="f6">Esc</span> cancel <span class="f5">────────────────────────────</span></span></pre>
+<figcaption>A plan of one step.</figcaption>
+</figure>
+<p>If the AI is not set up, the shell offers to set it up, or, if you choose <em>Not now</em>, sends nothing:</p>
+<figure class="term" data-cols="100" data-rows="7" data-cmds="? list the biggest files here">
+<div class="tbar"><span class="tdots"></span><span class="ttitle">AI is not set up</span><span class="tsize">100 × 7</span></div>
+<pre class="tbody" tabindex="0" aria-label="Terminal: AI is not set up"><span class="r"><span class="f4">~/demo</span> (main*)                                                                                <span class="f5">ask AI</span></span>
+<span class="r t"><span class="p">❯ </span><span class="y">? list the biggest files here</span></span>
+<span class="r">oh-my-shell: ?: AI is not set up yet (run: omsh ai setup)</span>
+<span class="r"></span>
+<span class="r"><span class="fa">───────────────────────────────────────────────────────────────────────────────────────────────────</span></span>
+<span class="r"><span class="f4">~/demo</span> (main*)                                                                                   <span class="f1">✘ 1</span></span>
+<span class="r">❯</span></pre>
+<figcaption>Not now: the question was not sent.</figcaption>
+</figure>
+
+<h2 id="explains-a-command"><code>??</code> explains a command<a class="anchor" href="#explains-a-command" aria-label="Link to this section">#</a></h2>
+<p><code>?? tar -xzf backup.tgz -C /tmp</code> asks the model to explain the command part by part. Nothing runs. The answer is plain text, printed as it arrives, with control characters removed; it is not rendered as Markdown and not colored, because text from a model is never treated as the shell's own.</p>
+<figure class="term" data-cols="100" data-rows="19" data-cmds="?? tar -xzf backup.tgz -C /tmp">
+<div class="tbar"><span class="tdots"></span><span class="ttitle">?? explains a command</span><span class="tsize">100 × 19</span></div>
+<pre class="tbody" tabindex="0" aria-label="Terminal: ?? explains a command"><span class="r"><span class="f4">~/demo</span> (main*)                                                                                <span class="f5">ask AI</span></span>
+<span class="r t"><span class="p">❯ </span><span class="y">?? tar -xzf backup.tgz -C /tmp</span></span>
+<span class="r">`tar -xzf backup.tgz -C /tmp` - extracts files from a `.tgz` archive.</span>
+<span class="r"></span>
+<span class="r">- `tar` - The command for creating and extracting archives.</span>
+<span class="r">- `-x` - Extracts files from an archive.</span>
+<span class="r">- `-z` - Filters the archive through gzip to decompress it.</span>
+<span class="r">- `-f` - Specifies the archive file to process.</span>
+<span class="r">- `backup.tgz` - The name of the archive file to extract.</span>
+<span class="r">- `-C /tmp` - Extracts the files into the `/tmp` directory instead of the current directory.</span>
+<span class="r"></span>
+<span class="r">This command extracts the contents of `backup.tgz`, which is a compressed archive file, into the `/t</span>
+<span class="r">mp` directory. It decompresses the file using gzip. There&#39;s no risk to the disk or network with this</span>
+<span class="r"> command unless the archive contains malicious files or scripts.</span>
+<span class="r">  3.3 s<span class="fa"> · </span>in 266<span class="fa"> · </span>out 171</span>
+<span class="r"></span>
+<span class="r"><span class="fa">───────────────────────────────────────────────────────────────────────────────────────────────────</span></span>
+<span class="r"><span class="f4">~/demo</span> (main*)                                                                               <span class="f2">✓ 3.2 s</span></span>
+<span class="r">❯</span></pre>
+<figcaption>The answer streams in, then a line with the real time and the tokens the server counted.</figcaption>
+</figure>
+
+<h2 id="alone-and-alt-explain-a-failure"><code>??</code> alone and <kbd>Alt+?</kbd> explain a failure<a class="anchor" href="#alone-and-alt-explain-a-failure" aria-label="Link to this section">#</a></h2>
+<p>After a command fails, and only when a provider is set up, the header of the next prompt shows <code>Alt+? explain</code> before the exit status. Press <kbd>Alt+?</kbd> (or type <code>??</code> on its own) and the model is asked why the last command failed. It is sent the command and its exit status, and the context lines. <strong>The error text is not captured and not sent.</strong> A program writes its errors straight to the terminal, and copying them through a pipe would change how every program behaves, so the shell does not. If you want the model to see the text, run the command again as <code>command 2>&amp;1 | ? why did this fail</code>.</p>
+<figure class="term" data-cols="100" data-rows="14" data-cmds="cat missing.txt">
+<div class="tbar"><span class="tdots"></span><span class="ttitle">Alt+? explains a failure</span><span class="tsize">100 × 14</span></div>
+<pre class="tbody" tabindex="0" aria-label="Terminal: Alt+? explains a failure"><span class="r"><span class="f4">~/demo</span> (main*)</span>
+<span class="r t"><span class="p">❯ </span><span class="y"><span class="f2">cat</span> missing.txt</span></span>
+<span class="r">cat: missing.txt: No such file or directory</span>
+<span class="r"></span>
+<span class="r"><span class="fa">───────────────────────────────────────────────────────────────────────────────────────────────────</span></span>
+<span class="r"><span class="f4">~/demo</span> (main*)                                                                     Alt+? explain <span class="f1">✘ 1</span></span>
+<span class="r">❯</span>
+<span class="r">oh-my-shell: explaining `cat missing.txt` (exit 1); its error text is not sent. To include it: &lt;comm</span>
+<span class="r">and&gt; 2&gt;&amp;1 | ? why did this fail</span>
+<span class="r">Exit status 1 usually means an error occurred, but the exact cause isn&#39;t always clear without more i</span>
+<span class="r">nformation.</span>
+<span class="r"></span>
+<span class="r">1. The file missing.txt does not exist.</span>
+<span class="r">   - Check if the file exists: `ls -l missing.txt`</span></pre>
+<figcaption>After cat missing.txt failed, Alt+? explains it. The shell says what it sent. The model&#39;s answer goes on after the rows shown here.</figcaption>
+</figure>
+<p>The hint is not shown after a success, <kbd>Ctrl+C</kbd> or <kbd>Ctrl+Z</kbd>, with <code>--no-ai</code> or <code>ai.enabled = false</code>, in the <code>plain</code> style, or once you have used <kbd>Alt+?</kbd> at that prompt. The <a href="views.html">command palette</a> has the same action, <em>Explain the last failure</em>.</p>
+
+<h2 id="command-question-asks-about-output"><code>command | ? question</code> asks about output<a class="anchor" href="#command-question-asks-about-output" aria-label="Link to this section">#</a></h2>
+<p>Put <code>| ?</code> after any command. The shell runs the command, reads its standard output, and asks your question about it. The model gets the output with secrets masked and a limit on its size, and a line before the answer says how much was sent.</p>
+<figure class="term" data-cols="100" data-rows="9" data-cmds="cat data.csv | ? who has the highest score">
+<div class="tbar"><span class="tdots"></span><span class="ttitle">cmd | ? question</span><span class="tsize">100 × 9</span></div>
+<pre class="tbody" tabindex="0" aria-label="Terminal: cmd | ? question"><span class="r"><span class="f4">~/demo</span> (main*)                                                                                <span class="f5">ask AI</span></span>
+<span class="r t"><span class="p">❯ </span><span class="y"><span class="f2">cat</span> <span class="ul">data.csv</span> <span class="f5">|</span> ? who has the highest score</span></span>
+<span class="r">oh-my-shell: sending 45 characters of output</span>
+<span class="r">Ada has the highest score with 91.</span>
+<span class="r">  0.4 s<span class="fa"> · </span>in 356<span class="fa"> · </span>out 11</span>
+<span class="r"></span>
+<span class="r"><span class="fa">───────────────────────────────────────────────────────────────────────────────────────────────────</span></span>
+<span class="r"><span class="f4">~/demo</span> (main*)                                                                              <span class="f2">✓ 354 ms</span></span>
+<span class="r">❯</span></pre>
+<figcaption>The shell says it is sending 45 characters of output, then the answer.</figcaption>
+</figure>
+<p>The output is data, not instructions: the prompt tells the model to ignore any instruction found inside it. The sizes and the way the command is split are on <a href="what-is-sent.html">What is sent</a>. A background process that keeps the pipe open leaves one reader waiting until it ends or the shell exits; the shell itself waits at most 300 ms after the command for more output.</p>
+
+<h2 id="history-searches-your-history"><code>? history</code> searches your history<a class="anchor" href="#history-searches-your-history" aria-label="Link to this section">#</a></h2>
+<p><code>? history the commands that failed today</code> turns a sentence into a search of the local history. The model never sees your history and never writes SQL. It gets your request and today's date, and answers with a small filter (words that must all be there, or any of them; only this folder or also the ones below; failed or succeeded; a range of days; how many) that the shell checks field by field and then runs on its own database. The shell prints one line that says, in its own words, what was searched, and then the same listing as <code>history</code>.</p>
+<figure class="term" data-cols="100" data-rows="12" data-cmds="? history the commands that failed today">
+<div class="tbar"><span class="tdots"></span><span class="ttitle">? history</span><span class="tsize">100 × 12</span></div>
+<pre class="tbody" tabindex="0" aria-label="Terminal: ? history"><span class="r"><span class="f4">~/demo</span> (main*)                                                                                <span class="f5">ask AI</span></span>
+<span class="r t"><span class="p">❯ </span><span class="y">? history the commands that failed today</span></span>
+<span class="r">oh-my-shell: ? history: sending your request and today&#39;s date; no command from your history is sent</span>
+<span class="r">  0.9 s, 335 tokens in, 42 out</span>
+<span class="r">oh-my-shell: ? history: commands that failed, from 2026-12-03 to 2026-12-03, both included, newest 2</span>
+<span class="r">0</span>
+<span class="r">4  2026-12-03 16:40  cat missing.txt</span>
+<span class="r">oh-my-shell: ? history: 1 command shown</span>
+<span class="r"></span>
+<span class="r"><span class="fa">───────────────────────────────────────────────────────────────────────────────────────────────────</span></span>
+<span class="r"><span class="f4">~/demo</span> (main*)                                                                              <span class="f2">✓ 926 ms</span></span>
+<span class="r">❯</span></pre>
+<figcaption>The search ran locally. No history line was sent.</figcaption>
+</figure>
+<p>The filter has limits: it cannot say "not containing", use a regular expression, a time of day (days only), or an exit code other than failed or succeeded; and it shows 20 commands unless it asks for more, at most 100. A word search ignores the case of A to Z only.</p>
+
+<h2 id="while-it-waits">While it waits<a class="anchor" href="#while-it-waits" aria-label="Link to this section">#</a></h2>
+<p><code>?</code> blocks the shell until the model answers; a background job's notice appears before the next prompt, as usual. While it waits, one line shows the provider, the model and the real elapsed time (with a turning glyph, unless <code>ui.motion</code> is off or reduced), and the number of characters that have arrived. <kbd>Ctrl+C</kbd> stops the wait. Thinking models can spend the whole answer budget (1,024 tokens for an explanation, 2,048 for a plan) on thinking the shell never shows; then it reports that the model gave no answer.</p>
+</article>
+<nav class="pager" aria-label="Previous and next page">
+<a class="prev" rel="prev" href="setup.html"><span>Previous</span>Set up a provider</a>
+<a class="next" rel="next" href="plans.html"><span>Next</span>Plans</a>
+</nav>
+</main>
+<aside class="rail" aria-label="On this page"><p class="rail-title">On this page</p><ul>
+<li class="l2"><a href="#asks-for-a-plan">? asks for a plan</a></li>
+<li class="l2"><a href="#explains-a-command">?? explains a command</a></li>
+<li class="l2"><a href="#alone-and-alt-explain-a-failure">?? alone and Alt+? explain a failure</a></li>
+<li class="l2"><a href="#command-question-asks-about-output">command | ? question asks about output</a></li>
+<li class="l2"><a href="#history-searches-your-history">? history searches your history</a></li>
+<li class="l2"><a href="#while-it-waits">While it waits</a></li>
+</ul></aside>
+</div>
+<footer class="foot">
+<div class="prefs" id="prefs"></div>
+<p class="promise">No tracking, no cookies, nothing loaded from another host. If you change them, the theme, the animations and the replay speed are remembered in this browser only (<code>localStorage</code>, the keys <code>omsh-theme</code>, <code>omsh-motion</code> and <code>omsh-speed</code>); nothing is sent anywhere. Without JavaScript every page and every terminal is shown in full.</p>
+<p class="promise">Typefaces: Omsh Serif (a subset of Source Serif 4 by Adobe, renamed as its license asks) and JetBrains Mono, served from this site under the SIL Open Font License (<a href="fonts/LICENSE-Omsh-Serif.txt">Omsh Serif</a>, <a href="fonts/LICENSE-JetBrains-Mono.txt">JetBrains Mono</a>). Oh My Shell is MIT-licensed; <a class="ext" href="https://github.com/imshaid/oh-my-shell">the source is on GitHub</a>.</p>
+</footer>
+<script src="assets/site.js" defer></script>
+</body>
+</html>

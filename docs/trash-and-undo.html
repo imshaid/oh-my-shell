@@ -1,0 +1,171 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Trash and undo · Oh My Shell</title>
+<meta name="description" content="How a deletion goes to the trash instead of being lost, and how the undo picker puts the files back with their permissions.">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="fonts/omsh-serif-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/jetbrains-mono-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/site.css">
+<script src="assets/theme.js"></script>
+</head>
+<body class="doc">
+<a class="skip" href="#main">Skip to the content</a>
+<header class="top">
+<button type="button" class="btn icon" id="nav-toggle" aria-controls="sidebar" aria-expanded="false" aria-label="Open the menu" hidden>☰</button>
+<a class="brand" href="index.html"><span class="mark">❯</span><span class="name">Oh My Shell</span><span class="ver">1.1.2</span></a>
+<div class="top-actions">
+<button type="button" class="btn" id="search-open" aria-label="Search the documentation" hidden>Search <kbd>/</kbd></button>
+<button type="button" class="btn" id="theme-toggle" aria-label="Change the theme" hidden>Theme</button>
+<a class="btn" href="https://github.com/imshaid/oh-my-shell/releases">Releases</a>
+<a class="btn" href="https://github.com/imshaid/oh-my-shell">GitHub</a>
+</div>
+</header>
+<div class="progress" id="progress"></div>
+<div class="frame">
+<nav id="sidebar" class="side" aria-label="Documentation">
+<div class="side-group"><p class="side-title">Get started</p><ul>
+<li><a href="quick-start.html">Quick start</a></li>
+<li><a href="install.html">Install</a></li>
+<li><a href="start-modes.html">Start modes</a></li>
+<li><a href="update-and-uninstall.html">Update and uninstall</a></li>
+</ul></div>
+<div class="side-group"><p class="side-title">Using the shell</p><ul>
+<li><a href="language.html">The language</a></li>
+<li><a href="job-control.html">Job control</a></li>
+<li><a href="editor-and-prompt.html">Editor and prompt</a></li>
+<li><a href="history.html">History</a></li>
+<li><a href="views.html">Palette, settings and jobs</a></li>
+<li><a href="notifications.html">Notifications</a></li>
+</ul></div>
+<div class="side-group"><p class="side-title">Safety</p><ul>
+<li><a href="risk-levels.html">Risk levels and the &quot;Run it?&quot; panel</a></li>
+<li><a href="blast-radius.html">Blast radius</a></li>
+<li><a href="trash-and-undo.html" aria-current="page">Trash and undo</a></li>
+<li><a href="secrets-and-privacy.html">Secrets and privacy</a></li>
+</ul></div>
+<div class="side-group"><p class="side-title">AI</p><ul>
+<li><a href="overview.html">AI overview</a></li>
+<li><a href="what-is-sent.html">What is sent</a></li>
+<li><a href="setup.html">Set up a provider</a></li>
+<li><a href="asking.html">Asking the AI</a></li>
+<li><a href="plans.html">Plans</a></li>
+<li><a href="turn-off.html">Turn AI off</a></li>
+</ul></div>
+</nav>
+<main id="main" class="content">
+<article>
+<p class="eyebrow">Safety</p>
+<h1>Trash and undo</h1>
+<p class="lede">How a deletion goes to the trash instead of being lost, and how the undo picker puts the files back with their permissions.</p>
+<p>When a deletion is risky, the shell offers a way back: <strong>Move to trash</strong>. The files are not removed. They are moved to a trash folder of the shell's own, and an entry in an undo journal remembers where each one came from. <code>undo</code> puts them back.</p>
+
+<h2 id="move-to-trash">Move to trash<a class="anchor" href="#move-to-trash" aria-label="Link to this section">#</a></h2>
+<p>The <a href="risk-levels.html">"Run it?" panel</a> offers <em>Move to trash</em> for a dangerous <code>rm</code> (<code>rm -rf build</code>, <code>rm *</code>), when every <code>rm</code> in the line can go to the trash. Choose it (<kbd>t</kbd>) and the <code>rm</code> moves the files instead of deleting them.</p>
+<figure class="term" data-cols="100" data-rows="12" data-cmds="rm -rf build
+ls build">
+<div class="tbar"><span class="tdots"></span><span class="ttitle">Trash and undo</span><span class="tsize">100 × 12</span></div>
+<pre class="tbody" tabindex="0" aria-label="Terminal: Trash and undo"><span class="r"><span class="f4">~/demo</span> (main*)</span>
+<span class="r t"><span class="p">❯ </span><span class="y"><span class="f2">rm</span> <span class="f6">-rf</span> <span class="ul">build</span></span></span>
+<span class="r">oh-my-shell: moved 1 item to the trash; &quot;undo&quot; brings it back (#1)</span>
+<span class="r"></span>
+<span class="r"><span class="fa">───────────────────────────────────────────────────────────────────────────────────────────────────</span></span>
+<span class="r"><span class="f4">~/demo</span> (main*)                                                                              <span class="f2">✓ 512 ms</span></span>
+<span class="r t"><span class="p">❯ </span><span class="y"><span class="f2">ls</span> build</span></span>
+<span class="r">ls: cannot access &#39;build&#39;: No such file or directory</span>
+<span class="r"></span>
+<span class="r"><span class="fa">───────────────────────────────────────────────────────────────────────────────────────────────────</span></span>
+<span class="r"><span class="f4">~/demo</span> (main*)                                                                                   <span class="f1">✘ 2</span></span>
+<span class="r">❯</span></pre>
+<figcaption>After t at the panel: one item is in the trash, &quot;undo&quot; brings it back, and build is gone from the folder.</figcaption>
+</figure>
+<p>The trash is <code>~/.local/share/oh-my-shell/trash</code>, and the journal is <code>undo.db</code> beside it. Files stay for 8 days by default; <code>trash_retention_days</code> in the <code>[safety]</code> section of <code>config.toml</code> changes this, and when an interactive shell starts, trash older than that is emptied, with one line saying so.</p>
+<p>A plan from the <a href="plans.html">AI layer</a> takes the same path: a plain <code>rm</code> in a plan step goes to the trash and into the journal, and the plan panel says so.</p>
+
+<h2 id="undo">Undo<a class="anchor" href="#undo" aria-label="Link to this section">#</a></h2>
+<p><code>undo</code> works in the interactive shell. At a terminal, with no number, it opens a picker of the actions that can still be undone, newest first. Each row is the line you typed, the number of items and how long ago. A preview under the list says where the line ran and what undoing it would do.</p>
+<figure class="term" data-cols="100" data-rows="9" data-cmds="undo">
+<div class="tbar"><span class="tdots"></span><span class="ttitle">Trash and undo</span><span class="tsize">100 × 9</span></div>
+<pre class="tbody" tabindex="0" aria-label="Terminal: Trash and undo"><span class="r"><span class="f4">~/demo</span> (main*)                                                                                   <span class="f1">✘ 2</span></span>
+<span class="r t"><span class="p">❯ </span><span class="y"><span class="f2">undo</span></span></span>
+<span class="r"><span class="f4">╭─</span> Undo <span class="f4">───────────────────────────────────────────────────────────────────────────────────────────</span></span>
+<span class="r">│ filter <span class="fa">▏</span></span>
+<span class="r"><span class="f4">│</span> <span class="f6">❯ </span><span class="fk bk">rm -rf build  · 1 item · just now · #1</span></span>
+<span class="r"><span class="f4">│</span></span>
+<span class="r"><span class="f4">│</span> ran in <span class="f6">/home/user/demo</span>  2026-12-03 16:26</span>
+<span class="r"><span class="f4">│</span> <span class="fa">- </span>bring back /home/user/demo/build</span>
+<span class="r"><span class="f4">╰─</span> <span class="f6">↑↓</span> move<span class="fa"> · </span><span class="f6">Enter</span> review<span class="fa"> · </span><span class="f6">Esc</span> cancel <span class="f4">────────────────────────────────────────────────────────────</span></span></pre>
+<figcaption>The picker. Type to filter, the arrows move, Enter opens a question for the marked action.</figcaption>
+</figure>
+<p><strong>Enter does not restore anything.</strong> It opens a question with <em>Restore</em> and <em>Cancel</em>, and Cancel is chosen first, so restoring takes <kbd>y</kbd> (or <kbd>←</kbd> and Enter). <kbd>Esc</kbd> and <kbd>n</kbd> leave without undoing anything.</p>
+<figure class="term" data-cols="100" data-rows="8" data-cmds="undo">
+<div class="tbar"><span class="tdots"></span><span class="ttitle">Trash and undo</span><span class="tsize">100 × 8</span></div>
+<pre class="tbody" tabindex="0" aria-label="Terminal: Trash and undo"><span class="r"><span class="f4">~/demo</span> (main*)                                                                                   <span class="f1">✘ 2</span></span>
+<span class="r t"><span class="p">❯ </span><span class="y"><span class="f2">undo</span></span></span>
+<span class="r"><span class="f3">╭─</span> Undo this? <span class="f3">─────────────────────────────────────────────────────────────────────────────────────</span></span>
+<span class="r">│ ran in <span class="f6">/home/user/demo</span>  2026-12-03 16:26</span>
+<span class="r"><span class="f3">│</span> <span class="fa">- </span>bring back /home/user/demo/build</span>
+<span class="r"><span class="f3">│</span></span>
+<span class="r"><span class="f3">│</span> [Restore]  <span class="fk bk"> Ca</span><span class="fk bk ul">n</span><span class="fk bk">cel</span></span>
+<span class="r"><span class="f3">╰─</span> <span class="f6">←→</span> move<span class="fa"> · </span><span class="f6">Enter</span> choose<span class="fa"> · </span><span class="f6">y</span> restore<span class="fa"> · </span><span class="f6">n</span> cancel <span class="f3">──────────────────────────────────────────────────</span></span></pre>
+<figcaption>The question. Cancel is the safe default.</figcaption>
+</figure>
+<figure class="term" data-cols="100" data-rows="14" data-cmds="undo
+ls build | head -n 3">
+<div class="tbar"><span class="tdots"></span><span class="ttitle">Trash and undo</span><span class="tsize">100 × 14</span></div>
+<pre class="tbody" tabindex="0" aria-label="Terminal: Trash and undo"><span class="r"><span class="f4">~/demo</span> (main*)                                                                                   <span class="f1">✘ 2</span></span>
+<span class="r t"><span class="p">❯ </span><span class="y"><span class="f2">undo</span></span></span>
+<span class="r">restored /home/user/demo/build</span>
+<span class="r"></span>
+<span class="r"><span class="fa">───────────────────────────────────────────────────────────────────────────────────────────────────</span></span>
+<span class="r"><span class="f4">~/demo</span> (main*)                                                                               <span class="f2">✓ 1.6 s</span></span>
+<span class="r t"><span class="p">❯ </span><span class="y"><span class="f2">ls</span> <span class="ul">build</span> <span class="f5">|</span> <span class="f2">head</span> <span class="f6">-n</span> 3</span></span>
+<span class="r">list.txt</span>
+<span class="r">obj1.o</span>
+<span class="r">obj2.o</span>
+<span class="r"></span>
+<span class="r"><span class="fa">───────────────────────────────────────────────────────────────────────────────────────────────────</span></span>
+<span class="r"><span class="f4">~/demo</span> (main*)                                                                                <span class="f2">✓ 1 ms</span></span>
+<span class="r">❯</span></pre>
+<figcaption>Restored: the folder and its files are back.</figcaption>
+</figure>
+<p>Without a terminal, or with a number, the question is plain text: <code>Undo it? [y/N]</code>.</p>
+<div class="tablewrap"><table>
+<thead><tr><th>Command</th><th>What it does</th></tr></thead>
+<tbody>
+<tr><td><code>undo</code></td><td>The picker. Without a terminal it takes the newest recorded action and asks <code>Undo it? [y/N]</code>.</td></tr>
+<tr><td><code>undo --list</code></td><td>Lists the recorded actions.</td></tr>
+<tr><td><code>undo NUMBER</code></td><td>Picks that action (the <code>#1</code> in the message) and asks the same question.</td></tr>
+</tbody></table></div>
+<p>Files come back with their original permissions.</p>
+
+<h2 id="what-goes-in-the-journal-and-what-does-not">What goes in the journal, and what does not<a class="anchor" href="#what-goes-in-the-journal-and-what-does-not" aria-label="Link to this section">#</a></h2>
+<ul>
+<li>Only deletions that went through the question, or through an AI plan, are in the journal. A plain <code>rm file</code> that the analyzer calls safe just deletes the file, and nothing records it. Commands you run directly are not journaled.</li>
+<li>A wrapped <code>rm</code> (<code>sudo rm</code>, <code>xargs rm</code>, <code>env rm</code>), an <code>rm</code> inside <code>eval</code> or <code>sh -c</code> text or in a function body, <code>find -delete</code>, and <code>cp</code>, <code>tee</code>, <code>sed -i</code>, <code>truncate</code> and <code>rsync</code> overwrites are not moved to the trash or followed. The plan panel says which steps are permanent.</li>
+<li><code>undo</code> with no number takes the newest action of any shell, not only this one. <code>undo NUMBER</code> is the exact form.</li>
+<li>When the trash and the files are on different file systems, the copy keeps content, mode and the modification time of files (for folders it tries), and the owner when it can (as root). It does not keep access times, the times of symbolic links, hard links, extended attributes or ACLs.</li>
+</ul>
+</article>
+<nav class="pager" aria-label="Previous and next page">
+<a class="prev" rel="prev" href="blast-radius.html"><span>Previous</span>Blast radius</a>
+<a class="next" rel="next" href="secrets-and-privacy.html"><span>Next</span>Secrets and privacy</a>
+</nav>
+</main>
+<aside class="rail" aria-label="On this page"><p class="rail-title">On this page</p><ul>
+<li class="l2"><a href="#move-to-trash">Move to trash</a></li>
+<li class="l2"><a href="#undo">Undo</a></li>
+<li class="l2"><a href="#what-goes-in-the-journal-and-what-does-not">What goes in the journal, and what does not</a></li>
+</ul></aside>
+</div>
+<footer class="foot">
+<div class="prefs" id="prefs"></div>
+<p class="promise">No tracking, no cookies, nothing loaded from another host. If you change them, the theme, the animations and the replay speed are remembered in this browser only (<code>localStorage</code>, the keys <code>omsh-theme</code>, <code>omsh-motion</code> and <code>omsh-speed</code>); nothing is sent anywhere. Without JavaScript every page and every terminal is shown in full.</p>
+<p class="promise">Typefaces: Omsh Serif (a subset of Source Serif 4 by Adobe, renamed as its license asks) and JetBrains Mono, served from this site under the SIL Open Font License (<a href="fonts/LICENSE-Omsh-Serif.txt">Omsh Serif</a>, <a href="fonts/LICENSE-JetBrains-Mono.txt">JetBrains Mono</a>). Oh My Shell is MIT-licensed; <a class="ext" href="https://github.com/imshaid/oh-my-shell">the source is on GitHub</a>.</p>
+</footer>
+<script src="assets/site.js" defer></script>
+</body>
+</html>

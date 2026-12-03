@@ -32,7 +32,7 @@ group: Using the shell
 <h2>What is not stored</h2>
 <ul>
 <li>A line that starts with a space. The setting is <code>history.ignore</code>; its default is a single pattern, a space and <code>*</code>. In a pattern, <code>*</code> is any text and <code>?</code> one character, and the whole line must match.</li>
-<li><strong>A line that looks like it holds a secret is never stored</strong>, whatever the settings say. The rules cover assignments to names that end in KEY, TOKEN or SECRET, a <code>password</code> assignment, bearer authorization headers, the key formats of AWS, GitHub, Google, Anthropic and OpenAI, private key blocks, and a user name with a password inside an address. These are the same rules that mask text before anything is sent to an AI.</li>
+<li><strong>A line that looks like it holds a secret is never stored</strong>, whatever the settings say. The rules cover assignments to names that end in KEY, TOKEN or SECRET, a <code>password</code> assignment, bearer authorization headers, the key formats of AWS, GitHub, Google, Anthropic and OpenAI, private key blocks, and a user name with a password inside an address. These are the same rules that mask text before anything is sent to an AI; see <a href="secrets-and-privacy.html">Secrets and privacy</a>.</li>
 <li>Anything, when you start with <code>--no-config</code>: that opens no history file.</li>
 </ul>
 <p>A secret that none of the rules knows can still be stored; <code>history delete ID</code> removes it. A key glued to the end of another word is not recognized.</p>

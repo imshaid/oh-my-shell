@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Blast radius · Oh My Shell</title>
+<meta name="description" content="How the shell counts what a file command would touch before it asks, and why it says &quot;at least&quot; instead of guessing.">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="fonts/omsh-serif-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/jetbrains-mono-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/site.css">
+<script src="assets/theme.js"></script>
+</head>
+<body class="doc">
+<a class="skip" href="#main">Skip to the content</a>
+<header class="top">
+<button type="button" class="btn icon" id="nav-toggle" aria-controls="sidebar" aria-expanded="false" aria-label="Open the menu" hidden>☰</button>
+<a class="brand" href="index.html"><span class="mark">❯</span><span class="name">Oh My Shell</span><span class="ver">1.1.2</span></a>
+<div class="top-actions">
+<button type="button" class="btn" id="search-open" aria-label="Search the documentation" hidden>Search <kbd>/</kbd></button>
+<button type="button" class="btn" id="theme-toggle" aria-label="Change the theme" hidden>Theme</button>
+<a class="btn" href="https://github.com/imshaid/oh-my-shell/releases">Releases</a>
+<a class="btn" href="https://github.com/imshaid/oh-my-shell">GitHub</a>
+</div>
+</header>
+<div class="progress" id="progress"></div>
+<div class="frame">
+<nav id="sidebar" class="side" aria-label="Documentation">
+<div class="side-group"><p class="side-title">Get started</p><ul>
+<li><a href="quick-start.html">Quick start</a></li>
+<li><a href="install.html">Install</a></li>
+<li><a href="start-modes.html">Start modes</a></li>
+<li><a href="update-and-uninstall.html">Update and uninstall</a></li>
+</ul></div>
+<div class="side-group"><p class="side-title">Using the shell</p><ul>
+<li><a href="language.html">The language</a></li>
+<li><a href="job-control.html">Job control</a></li>
+<li><a href="editor-and-prompt.html">Editor and prompt</a></li>
+<li><a href="history.html">History</a></li>
+<li><a href="views.html">Palette, settings and jobs</a></li>
+<li><a href="notifications.html">Notifications</a></li>
+</ul></div>
+<div class="side-group"><p class="side-title">Safety</p><ul>
+<li><a href="risk-levels.html">Risk levels and the &quot;Run it?&quot; panel</a></li>
+<li><a href="blast-radius.html" aria-current="page">Blast radius</a></li>
+<li><a href="trash-and-undo.html">Trash and undo</a></li>
+<li><a href="secrets-and-privacy.html">Secrets and privacy</a></li>
+</ul></div>
+<div class="side-group"><p class="side-title">AI</p><ul>
+<li><a href="overview.html">AI overview</a></li>
+<li><a href="what-is-sent.html">What is sent</a></li>
+<li><a href="setup.html">Set up a provider</a></li>
+<li><a href="asking.html">Asking the AI</a></li>
+<li><a href="plans.html">Plans</a></li>
+<li><a href="turn-off.html">Turn AI off</a></li>
+</ul></div>
+</nav>
+<main id="main" class="content">
+<article>
+<p class="eyebrow">Safety</p>
+<h1>Blast radius</h1>
+<p class="lede">How the shell counts what a file command would touch before it asks, and why it says &quot;at least&quot; instead of guessing.</p>
+<p>A question is easier to answer when it says what is at stake. For commands that act on files, the panel counts what the command would touch before you answer. This count is called the blast radius.</p>
+
+<h2 id="what-is-counted">What is counted<a class="anchor" href="#what-is-counted" aria-label="Link to this section">#</a></h2>
+<p>For <code>rm</code> (also with a pattern such as <code>*</code>), <code>find</code> with <code>-delete</code>, and recursive <code>chmod</code> and <code>chown</code>, the panel shows:</p>
+<ul>
+<li>the targets, as <code>on:</code>;</li>
+<li>how many files and folders (and links or special files) it would touch, and the size of the file data;</li>
+<li>how many of them are outside the current folder, and how many are owned by someone else (or "none");</li>
+<li>up to five example paths, the shallowest entries of the walk.</li>
+</ul>
+<figure class="term" data-cols="100" data-rows="14" data-cmds="rm -rf build">
+<div class="tbar"><span class="tdots"></span><span class="ttitle">Run it?</span><span class="tsize">100 × 14</span></div>
+<pre class="tbody" tabindex="0" aria-label="Terminal: Run it?"><span class="r"><span class="f4">~/demo</span> (main*)</span>
+<span class="r t"><span class="p">❯ </span><span class="y"><span class="f2">rm</span> <span class="f6">-rf</span> <span class="ul">build</span></span></span>
+<span class="r"><span class="f1">╭─</span> Run it? <span class="f1">────────────────────────────────────────────────────────────────────────────────────────</span></span>
+<span class="r">│ this command is <span class="f1">dangerous</span>:</span>
+<span class="r"><span class="f1">│</span> rm -rf build</span>
+<span class="r"><span class="f1">│</span> - Deletes files without asking, and folders with everything in them. This cannot be undone,</span>
+<span class="r"><span class="f1">│</span>   unless you choose Move to trash.</span>
+<span class="r"><span class="f1">│</span>     on: <span class="f6">build</span></span>
+<span class="r"><span class="f1">│</span>     touches 9 files and 1 folder (1.4 MiB of file data)</span>
+<span class="r"><span class="f1">│</span>     none outside the current folder; none owned by someone else</span>
+<span class="r"><span class="f1">│</span>     for example: build, build/obj1.o, build/obj2.o, build/obj3.o, build/obj4.o</span>
+<span class="r"><span class="f1">│</span></span>
+<span class="r"><span class="f1">│</span> [Move <span class="ul">t</span>o trash]  [Run an<span class="ul">y</span>way]  <span class="fk bk"> Ca</span><span class="fk bk ul">n</span><span class="fk bk">cel</span></span>
+<span class="r"><span class="f1">╰─</span> <span class="f6">←→↑↓</span> move<span class="fa"> · </span><span class="f6">Enter</span> choose<span class="fa"> · </span><span class="f6">Esc</span> cancel <span class="f1">──────────────────────────────────────────────────────────</span></span></pre>
+<figcaption>A small, complete count: nine files and one folder, none outside the current folder, none owned by someone else.</figcaption>
+</figure>
+<p>For <code>find</code>, the number is how much it searches, never how much it would delete, because <code>find</code> removes only what its tests match. A word that is only known when the command runs (<code>$dir</code>, <code>$(...)</code>), a pattern that cannot be expanded and a file that does not exist are listed as <em>not counted</em>. They are not turned into numbers.</p>
+
+<h2 id="at-least">"At least"<a class="anchor" href="#at-least" aria-label="Link to this section">#</a></h2>
+<p>The count is made by walking the file system, and the walk has two limits. It stops after <code>blast_radius_max_entries</code> entries (default 50,000) or <code>blast_radius_max_ms</code> milliseconds (default 300), whichever comes first. When a limit stops it, every number turns into "at least", and the panel says why. It never prints a number it did not count.</p>
+<figure class="term" data-cols="100" data-rows="10" data-cmds="rm -rf /">
+<div class="tbar"><span class="tdots"></span><span class="ttitle">A critical line</span><span class="tsize">100 × 10</span></div>
+<pre class="tbody" tabindex="0" aria-label="Terminal: A critical line"><span class="r"><span class="f4">~/demo</span> (main*)</span>
+<span class="r t"><span class="p">❯ </span><span class="y"><span class="f2">rm</span> <span class="f6">-rf</span> <span class="ul">/</span></span></span>
+<span class="r"><span class="f1">╭─</span> Run it? <span class="f1">────────────────────────────────────────────────────────────────────────────────────────</span></span>
+<span class="r">│ this command is <span class="f1">critical</span>:</span>
+<span class="r"><span class="f1">│</span> rm -rf /</span>
+<span class="r"><span class="f1">│</span> - Deletes the system, your home folder, or everything in one of them. This cannot be undone.</span>
+<span class="r"><span class="f1">│</span>     on: <span class="f6">/</span></span>
+<span class="r"><span class="f1">│</span>     counting stopped at the limit of 50,000 entries; there is more</span>
+<span class="r"><span class="f1">╰──────────────────────────────────────────────────────────────────────────────────────────────────</span></span>
+<span class="r">Type <span class="f4">&quot;yes&quot;</span> or &quot;/&quot; to run it:</span></pre>
+<figcaption>The walk of rm -rf / stops at the limit and says there is more. The counts of the container this was recorded in are left out; yours would differ.</figcaption>
+</figure>
+<p>The walk runs on a helper thread. If the file system stalls (a dead network mount, for example), the panel still appears at the deadline with the counts so far. The two limits are settings in the <code>[safety]</code> section of <code>config.toml</code>:</p>
+<pre class="code"><code>[safety]
+blast_radius_max_entries = 50000
+blast_radius_max_ms = 300</code></pre>
+
+<h2 id="counted-now-not-later">Counted now, not later<a class="anchor" href="#counted-now-not-later" aria-label="Link to this section">#</a></h2>
+<p>The numbers are of the files as they are when the panel is drawn. For a later step of an AI plan, the files can change before the step runs; the plan panel says <em>counted now, before the steps above have run</em>. See <a href="plans.html">Plans</a>.</p>
+
+<h2 id="what-it-does-not-model">What it does not model<a class="anchor" href="#what-it-does-not-model" aria-label="Link to this section">#</a></h2>
+<ul>
+<li>Links that a command follows with <code>-L</code> or <code>-follow</code> (<code>chown</code>, <code>chgrp</code> and <code>find</code> say "not counted" for them).</li>
+<li><code>rm -d</code>, <code>find -xdev</code>, <code>-mount</code> and <code>-prune</code>, <code>find -exec sh -c 'rm ...'</code> and <code>rsync --delete</code>.</li>
+<li>Hard links are counted by name, and the size is the apparent size of regular files, not the space used on the disk.</li>
+<li>A folder with millions of names for a pattern such as <code>rm *</code> is expanded on the line you typed, with no time limit, so it can delay the panel.</li>
+</ul>
+</article>
+<nav class="pager" aria-label="Previous and next page">
+<a class="prev" rel="prev" href="risk-levels.html"><span>Previous</span>Risk levels and the &quot;Run it?&quot; panel</a>
+<a class="next" rel="next" href="trash-and-undo.html"><span>Next</span>Trash and undo</a>
+</nav>
+</main>
+<aside class="rail" aria-label="On this page"><p class="rail-title">On this page</p><ul>
+<li class="l2"><a href="#what-is-counted">What is counted</a></li>
+<li class="l2"><a href="#at-least">&quot;At least&quot;</a></li>
+<li class="l2"><a href="#counted-now-not-later">Counted now, not later</a></li>
+<li class="l2"><a href="#what-it-does-not-model">What it does not model</a></li>
+</ul></aside>
+</div>
+<footer class="foot">
+<div class="prefs" id="prefs"></div>
+<p class="promise">No tracking, no cookies, nothing loaded from another host. If you change them, the theme, the animations and the replay speed are remembered in this browser only (<code>localStorage</code>, the keys <code>omsh-theme</code>, <code>omsh-motion</code> and <code>omsh-speed</code>); nothing is sent anywhere. Without JavaScript every page and every terminal is shown in full.</p>
+<p class="promise">Typefaces: Omsh Serif (a subset of Source Serif 4 by Adobe, renamed as its license asks) and JetBrains Mono, served from this site under the SIL Open Font License (<a href="fonts/LICENSE-Omsh-Serif.txt">Omsh Serif</a>, <a href="fonts/LICENSE-JetBrains-Mono.txt">JetBrains Mono</a>). Oh My Shell is MIT-licensed; <a class="ext" href="https://github.com/imshaid/oh-my-shell">the source is on GitHub</a>.</p>
+</footer>
+<script src="assets/site.js" defer></script>
+</body>
+</html>

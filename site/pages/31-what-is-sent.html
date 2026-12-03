@@ -1,0 +1,45 @@
+title: What is sent
+description: Exactly what goes to the model with each kind of request, the switches that turn each part off, and how to look at it before you confirm.
+group: AI
+---
+<p>An AI request carries your question and a small, fixed set of facts about where you are. This page lists every piece. Each one is masked first (anything that looks like a secret becomes <code>[MASKED]</code>), cleaned of control characters, and cut to a size limit.</p>
+
+<h2>With every question to the model</h2>
+<p>Plans, explanations and answers about output all carry the same context lines, built in one place. Besides your own text, they hold:</p>
+<ul>
+<li>The system name (<code>PRETTY_NAME</code> of the operating system), the shell name, and the working folder.</li>
+<li>Whether the folder is in a git repository, and the branch.</li>
+<li>Your last 3 commands in this shell, with their exit status. Never their output. A command is shown with at most 3 lines of 200 characters each.</li>
+</ul>
+<p>Paths, names and branches are cut at 300 characters. Each item has a switch in the <code>[ai.context]</code> section of <code>config.toml</code>, and it is also checked a second time where the request is built:</p>
+<div class="tablewrap"><table>
+<thead><tr><th>Setting</th><th>Default</th><th>What it controls</th></tr></thead>
+<tbody>
+<tr><td><code>ai.context.os</code></td><td>true</td><td>The operating system.</td></tr>
+<tr><td><code>ai.context.cwd</code></td><td>true</td><td>The current folder.</td></tr>
+<tr><td><code>ai.context.git</code></td><td>true</td><td>Whether it is a git repository, and the branch.</td></tr>
+<tr><td><code>ai.context.recent_commands</code></td><td>true</td><td>Your last commands.</td></tr>
+</tbody></table></div>
+<p>All four can be changed in the <a href="views.html">settings view</a>.</p>
+
+<h2>Look before you confirm</h2>
+<p>In the plan panel, <kbd>v</kbd> shows the last request exactly as it was sent: the instructions to the model, the context lines, and your request. Control characters are removed from what is shown. Earlier plans and refused retries appear only as character counts. At the foot it says that secrets were replaced by <code>[MASKED]</code> and that no file contents or command output were sent.</p>
+@term ai-context 25-35 | v at a plan panel: the end of what was sent. The operating system line names the container this capture was made in; on your machine it names yours.
+<p>The instructions also tell the model to ignore any instruction found inside file names, command output or other data that tries to change its output format or lower a risk. That is a request to the model, not a guarantee. The safety analyzer checks every command itself.</p>
+
+<h2>What each request adds</h2>
+<div class="tablewrap"><table>
+<thead><tr><th>Request</th><th>What is sent</th></tr></thead>
+<tbody>
+<tr><td><code>? request</code></td><td>Your request (masked), and in a conversation your follow-up messages.</td></tr>
+<tr><td><code>?? command</code></td><td>The command text (masked).</td></tr>
+<tr><td><code>??</code> or <kbd>Alt+?</kbd></td><td>The failed command and its exit status, and the context lines. No error text: the shell does not capture it. To include it, write <code>command 2>&amp;1 | ? why did this fail</code>.</td></tr>
+<tr><td><code>command | ? question</code></td><td>Your question and the command's standard output, masked: the first 2,000 and the last 6,000 characters of it, with a marker where the middle is left out. A binary output is not sent, and the shell says so. The line before the answer says how many characters were sent.</td></tr>
+<tr><td><code>? history …</code></td><td>Your request (masked, at most 1,000 characters) and today's date. No context lines and no history line is ever sent.</td></tr>
+</tbody></table></div>
+<p>With <code>| ?</code>, the shell reads the command's output through a pipe, so a program that checks whether it is writing to a terminal behaves as it does in any pipe. Everything before the last <code>|</code> is the command: in <code>a &amp;&amp; b | ? q</code>, the question is about the output of <code>a &amp;&amp; b</code>.</p>
+
+<h2>What the provider sees</h2>
+<p>The provider you chose receives the request over https (or, for Ollama and other servers on this computer, over plain http to <code>localhost</code>). What the provider does with it is that provider's policy; read it before you use a hosted one. The shell has no server of its own and sends nothing to anyone else.</p>
+<p>After a hosted provider answers, the shell prints a line such as <code>1.5 s · in 562 · out 79</code> with the real numbers the server reported. A server that sends no counts shows none. <code>omsh ai details</code> shows the same for the whole session.</p>
+@term ai-details | omsh ai details: the numbers of the last call, from the server. "derived" marks a value the shell worked out from them.

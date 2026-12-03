@@ -1,0 +1,79 @@
+title: Risk levels and the "Run it?" panel
+description: How the shell rates every line you type before it runs, the rules behind the ratings, and the panel that asks you first.
+group: Safety
+---
+<p>Every line you type is read by the shell's safety analyzer after aliases are replaced and before anything runs. The analysis works on the parsed line, makes no network connection, and reads the disk only to look at what a command would touch. A rating is one of four levels.</p>
+
+<div class="tablewrap"><table>
+<thead><tr><th>Level</th><th>What happens</th></tr></thead>
+<tbody>
+<tr><td><strong>safe</strong></td><td>The line runs.</td></tr>
+<tr><td><strong>caution</strong></td><td>The line runs, with a one-line note.</td></tr>
+<tr><td><strong>dangerous</strong></td><td>A panel shows what the line would touch and asks first.</td></tr>
+<tr><td><strong>critical</strong></td><td>The same panel, and you must type <code>yes</code> or the target to go on. One key can never run it.</td></tr>
+</tbody></table></div>
+<p><code>confirm</code> in the <code>[safety]</code> section of <code>config.toml</code> sets the lowest level that asks: <code>caution</code>, <code>dangerous</code> (the default) or <code>critical</code>. A critical line asks whatever this is set to. A <code>sudo</code> in front of a command raises a rating that a rule already gave by one step; it never turns a safe command into an unsafe one.</p>
+
+<h2>The "Run it?" panel</h2>
+<p>In a terminal with the line editor, a dangerous line opens a panel under the prompt. It shows the level, the command, each reason (long text is wrapped, never cut), what the command would touch, and a row of buttons. When you answer, the panel goes away and leaves the screen as it was.</p>
+@term runit | rm -rf build in a folder with nine files. Cancel is chosen when the panel opens, so pressing Enter at once does nothing; here the buttons are Move to trash, Run anyway and Cancel.
+<p><strong>Cancel is chosen when the panel opens.</strong> The arrow keys and <kbd>Tab</kbd> move between the buttons, <kbd>Enter</kbd> takes the one that is marked, and <kbd>t</kbd>, <kbd>y</kbd> and <kbd>n</kbd> choose <em>Move to trash</em>, <em>Run anyway</em> and <em>Cancel</em> at once. <kbd>Esc</kbd> and <kbd>Ctrl+C</kbd> cancel; <kbd>Ctrl+C</kbd> sets <code>$?</code> to 130, as for a program stopped by <kbd>Ctrl+C</kbd>. <em>Move to trash</em> is offered only when every <code>rm</code> in the line can go to the <a href="trash-and-undo.html">trash</a>. Keys typed before the panel appeared, or while it was being prepared, are thrown away, so a stray <kbd>y</kbd> never answers it. If the terminal closes while the panel is open, nothing runs.</p>
+@term runit-no | Answering Cancel: nothing ran, and the folder is still there.
+
+<h3>A line that is not a deletion</h3>
+@term chmod | chmod -R 777 . is dangerous, but there is no trash for it, so the panel has two buttons.
+
+<h3>A critical line</h3>
+<p>A critical line shows the same panel with no buttons. You still have to type <code>yes</code> or the target's name, and anything else cancels.</p>
+@term critical 1-7,12-12,14-15 | rm -rf / is critical. Rows 8 to 11 and 13 of this capture, which count the files of the container the capture was made in, are left out; the line "counting stopped at the limit" is kept because it shows what "at least" means. See the next page.
+@term critical-after 1-7,12-12,14-20 | Typing anything but "yes" or the target cancels.
+
+<h3>When there is no panel</h3>
+<p>Where there is no line editor to give keys to (<code>TERM=dumb</code>, a pipe, input that is not typed, the plain reader, an AI plan step) the question is plain text with the same answers: <code>y</code> or <code>yes</code> runs it, <code>t</code> or <code>trash</code> moves to the trash, and anything else cancels.</p>
+<pre class="code"><code>oh-my-shell: this command is dangerous:
+  rm -rf *
+  - Deletes files without asking, and folders with everything in them. This cannot be undone, unless you answer t to move it to the trash.
+    on: *
+    touches 1 folder
+    none outside the current folder; none owned by someone else
+    for example: src
+Run it? [y/N] (t = move to the trash instead) n
+oh-my-shell: cancelled; nothing ran</code></pre>
+
+<h2>What the rules look for</h2>
+<p>There are 22 rules. Each has a level and a reason in plain words; the reason is the sentence the panel shows. The level is the highest the rule can give.</p>
+<div class="tablewrap"><table>
+<thead><tr><th>Rule</th><th>Level</th><th>The panel says</th></tr></thead>
+<tbody>
+<tr><td><code>rm-critical-path</code></td><td>critical</td><td>Deletes the system, your home folder, or everything in one of them.</td></tr>
+<tr><td><code>rm-recursive-or-force</code></td><td>dangerous</td><td>Deletes files without asking, and folders with everything in them.</td></tr>
+<tr><td><code>rm-glob</code></td><td>dangerous</td><td>Deletes every file the pattern matches.</td></tr>
+<tr><td><code>find-delete</code></td><td>dangerous</td><td>Deletes every file that the tests of find match, without asking about each one.</td></tr>
+<tr><td><code>destructive-unknown-target</code></td><td>dangerous</td><td>What this acts on is only known when it runs, so it could be anything.</td></tr>
+<tr><td><code>dd-to-device</code></td><td>critical</td><td>Writes straight onto a disk or device and destroys what is on it.</td></tr>
+<tr><td><code>format-or-wipe</code></td><td>critical</td><td>Formats, wipes or overwrites a disk or a file for good.</td></tr>
+<tr><td><code>write-to-disk-device</code></td><td>critical</td><td>Writes straight onto a disk and destroys what is on it.</td></tr>
+<tr><td><code>chmod-chown-system-recursive</code></td><td>critical</td><td>Changes the owner or the permissions of everything in a system folder, which can break the machine.</td></tr>
+<tr><td><code>chmod-777-recursive</code></td><td>dangerous</td><td>Gives everyone full access to everything under the path.</td></tr>
+<tr><td><code>fork-bomb</code></td><td>critical</td><td>A function that starts copies of itself without end. It freezes the machine.</td></tr>
+<tr><td><code>firewall-open</code></td><td>dangerous</td><td>Opens the firewall or turns it off, which exposes this machine to the network.</td></tr>
+<tr><td><code>listen-socket</code></td><td>dangerous</td><td>Opens a port that anyone who can reach this machine can connect to.</td></tr>
+<tr><td><code>account-create</code></td><td>dangerous</td><td>Creates an account with no password set up.</td></tr>
+<tr><td><code>account-no-password</code></td><td>dangerous</td><td>Removes a password, so anyone can log in to that account.</td></tr>
+<tr><td><code>account-admin-group</code></td><td>dangerous</td><td>Gives an account administrator rights.</td></tr>
+<tr><td><code>download-to-shell</code></td><td>dangerous</td><td>Runs a script straight from the network, with no chance to read it first.</td></tr>
+<tr><td><code>download-eval</code></td><td>dangerous</td><td>Runs a script straight from the network, with no chance to read it first.</td></tr>
+<tr><td><code>git-force-push</code></td><td>dangerous</td><td>Replaces the history on the remote, which can erase other people's work.</td></tr>
+<tr><td><code>git-reset-hard</code></td><td>dangerous</td><td>Throws away every change that is not committed.</td></tr>
+<tr><td><code>git-clean</code></td><td>dangerous</td><td>Deletes the files that git does not track, for good.</td></tr>
+<tr><td><code>overwrite-file</code></td><td>caution</td><td>Replaces the content of a file that already has content.</td></tr>
+</tbody></table></div>
+
+<h2>What it does not look at</h2>
+<ul>
+<li>Only lines you type at the prompt are analyzed. Functions when they are called later, files run with <code>.</code> or <code>source</code>, traps, <code>init.omsh</code>, <code>-c</code> strings and scripts are not. This is by design: the analyzer is a guard for the person at the keyboard.</li>
+<li>The rules do not know <code>rsync --delete</code>, <code>truncate</code>, <code>tee file</code>, <code>ssh host 'rm -rf /'</code>, <code>su -c</code> or a command name that only exists at run time (<code>$cmd -rf /</code>).</li>
+<li><code>rm $flags /</code>, where the flags are in a variable, is rated dangerous and not critical, because the shell cannot know the flags.</li>
+<li><code>find / -delete</code> is dangerous, not critical.</li>
+</ul>
+<p>A rating is a guard against slips, not a sandbox. A line that the rules do not recognize runs as it would in any shell.</p>

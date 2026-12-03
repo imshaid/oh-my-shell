@@ -1,0 +1,353 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Set up a provider · Oh My Shell</title>
+<meta name="description" content="Step by step setup for Ollama, Anthropic, OpenAI, Google Gemini and an OpenAI-compatible server, where the key and the settings are stored, and how to check, switch or remove them.">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="fonts/omsh-serif-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/jetbrains-mono-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/site.css">
+<script src="assets/theme.js"></script>
+</head>
+<body class="doc">
+<a class="skip" href="#main">Skip to the content</a>
+<header class="top">
+<button type="button" class="btn icon" id="nav-toggle" aria-controls="sidebar" aria-expanded="false" aria-label="Open the menu" hidden>☰</button>
+<a class="brand" href="index.html"><span class="mark">❯</span><span class="name">Oh My Shell</span><span class="ver">1.1.2</span></a>
+<div class="top-actions">
+<button type="button" class="btn" id="search-open" aria-label="Search the documentation" hidden>Search <kbd>/</kbd></button>
+<button type="button" class="btn" id="theme-toggle" aria-label="Change the theme" hidden>Theme</button>
+<a class="btn" href="https://github.com/imshaid/oh-my-shell/releases">Releases</a>
+<a class="btn" href="https://github.com/imshaid/oh-my-shell">GitHub</a>
+</div>
+</header>
+<div class="progress" id="progress"></div>
+<div class="frame">
+<nav id="sidebar" class="side" aria-label="Documentation">
+<div class="side-group"><p class="side-title">Get started</p><ul>
+<li><a href="quick-start.html">Quick start</a></li>
+<li><a href="install.html">Install</a></li>
+<li><a href="start-modes.html">Start modes</a></li>
+<li><a href="update-and-uninstall.html">Update and uninstall</a></li>
+</ul></div>
+<div class="side-group"><p class="side-title">Using the shell</p><ul>
+<li><a href="language.html">The language</a></li>
+<li><a href="job-control.html">Job control</a></li>
+<li><a href="editor-and-prompt.html">Editor and prompt</a></li>
+<li><a href="history.html">History</a></li>
+<li><a href="views.html">Palette, settings and jobs</a></li>
+<li><a href="notifications.html">Notifications</a></li>
+</ul></div>
+<div class="side-group"><p class="side-title">Safety</p><ul>
+<li><a href="risk-levels.html">Risk levels and the &quot;Run it?&quot; panel</a></li>
+<li><a href="blast-radius.html">Blast radius</a></li>
+<li><a href="trash-and-undo.html">Trash and undo</a></li>
+<li><a href="secrets-and-privacy.html">Secrets and privacy</a></li>
+</ul></div>
+<div class="side-group"><p class="side-title">AI</p><ul>
+<li><a href="overview.html">AI overview</a></li>
+<li><a href="what-is-sent.html">What is sent</a></li>
+<li><a href="setup.html" aria-current="page">Set up a provider</a></li>
+<li><a href="asking.html">Asking the AI</a></li>
+<li><a href="plans.html">Plans</a></li>
+<li><a href="turn-off.html">Turn AI off</a></li>
+</ul></div>
+</nav>
+<main id="main" class="content">
+<article>
+<p class="eyebrow">AI</p>
+<h1>Set up a provider</h1>
+<p class="lede">Step by step setup for Ollama, Anthropic, OpenAI, Google Gemini and an OpenAI-compatible server, where the key and the settings are stored, and how to check, switch or remove them.</p>
+<p><code>omsh ai setup</code> is the one command that connects the shell to a model. It asks for a provider, an address where one is needed, a key where one is needed, and a model; it checks them with one small request; and it saves them. Press <kbd>Ctrl+C</kbd> at any question to stop, and nothing is saved. Setup needs a terminal and a <code>config.toml</code> (it is refused under <code>--no-config</code> and <code>--no-ai</code>).</p>
+<p>If you ask a <code>?</code> question before setup, the shell offers to run it for you (see <a href="overview.html">the overview</a>). The screens below were recorded in a Debian 12 container. For the three hosted providers, they stop at the key prompt on purpose: a real key was never typed while recording.</p>
+
+<h2 id="the-provider-list">The provider list<a class="anchor" href="#the-provider-list" aria-label="Link to this section">#</a></h2>
+<figure class="term" data-cols="100" data-rows="13" data-cmds="omsh ai setup">
+<div class="tbar"><span class="tdots"></span><span class="ttitle">omsh ai setup</span><span class="tsize">100 × 13</span></div>
+<pre class="tbody" tabindex="0" aria-label="Terminal: omsh ai setup"><span class="r"><span class="f4">~/demo</span> (main*)</span>
+<span class="r t"><span class="p">❯ </span><span class="y"><span class="f2">omsh</span> ai setup</span></span>
+<span class="r">Set up the AI layer. Press Ctrl+C at any question to stop; nothing is saved then.</span>
+<span class="r"></span>
+<span class="r"><span class="f5">╭─</span> Choose a provider <span class="f5">──────────────────────────────────────────────────────────────────────────────</span></span>
+<span class="r">│ filter <span class="fa">▏</span></span>
+<span class="r"><span class="f5">│</span> <span class="f6">❯ </span><span class="fk bk">Ollama (local) · runs on this computer, needs no key</span></span>
+<span class="r"><span class="f5">│</span>   Anthropic</span>
+<span class="r"><span class="f5">│</span>   OpenAI</span>
+<span class="r"><span class="f5">│</span>   Google Gemini</span>
+<span class="r"><span class="f5">│</span>   OpenAI-compatible server<span class="fa"> · </span>LM Studio, llama.cpp, vLLM and the like</span>
+<span class="r"><span class="f5">│</span> 5 providers</span>
+<span class="r"><span class="f5">╰─</span> <span class="f6">↑↓</span> move<span class="fa"> · </span><span class="f6">Enter</span> choose<span class="fa"> · </span><span class="f6">Esc</span> cancel <span class="f5">────────────────────────────────────────────────────────────</span></span></pre>
+<figcaption>The first question. The arrows move, Enter chooses.</figcaption>
+</figure>
+<p>Type to filter the list: the best match moves to the top.</p>
+<figure class="term" data-cols="100" data-rows="11" data-cmds="omsh ai setup">
+<div class="tbar"><span class="tdots"></span><span class="ttitle">omsh ai setup</span><span class="tsize">100 × 11</span></div>
+<pre class="tbody" tabindex="0" aria-label="Terminal: omsh ai setup"><span class="r"><span class="f4">~/demo</span> (main*)</span>
+<span class="r t"><span class="p">❯ </span><span class="y"><span class="f2">omsh</span> ai setup</span></span>
+<span class="r">Set up the AI layer. Press Ctrl+C at any question to stop; nothing is saved then.</span>
+<span class="r"></span>
+<span class="r"><span class="f5">╭─</span> Choose a provider <span class="f5">──────────────────────────────────────────────────────────────────────────────</span></span>
+<span class="r">│ filter anth<span class="fa">▏</span></span>
+<span class="r"><span class="f5">│</span> <span class="f6">❯ </span><span class="fk bk">Anthropic</span></span>
+<span class="r"><span class="f5">│</span>   OpenAI-compatible server<span class="fa"> · </span>LM Studio, llama.cpp, vLLM and the like</span>
+<span class="r"><span class="f5">│</span>   Ollama (local)<span class="fa"> · </span>runs on this computer, needs no key</span>
+<span class="r"><span class="f5">│</span> 5 providers</span>
+<span class="r"><span class="f5">╰─</span> <span class="f6">↑↓</span> move<span class="fa"> · </span><span class="f6">Enter</span> choose<span class="fa"> · </span><span class="f6">Esc</span> cancel <span class="f5">────────────────────────────────────────────────────────────</span></span></pre>
+<figcaption>After typing anth.</figcaption>
+</figure>
+<p>Where a list cannot be drawn (<code>TERM=dumb</code>, no line editor), the same question is numbered: type the number or the name.</p>
+
+<h2 id="ollama-on-your-computer">Ollama (on your computer)<a class="anchor" href="#ollama-on-your-computer" aria-label="Link to this section">#</a></h2>
+<p>Ollama runs models locally and needs no account and no key. With its default address, nothing leaves your computer.</p>
+<ol>
+<li><strong>Install Ollama.</strong> Follow the <a href="https://ollama.com/download/linux" rel="noopener noreferrer">Ollama download page for Linux</a>.</li>
+<li><strong>Make sure it is running.</strong> Depending on how you installed it, it may already run as a service; if not, run <code>ollama serve</code> in another terminal. It listens on <code>http://localhost:11434</code>.</li>
+<li><strong>Pull a model.</strong> For example <code>ollama pull qwen2.5-coder:7b</code>; <code>ollama list</code> shows what you have. Which model is good enough, and how fast it answers, depends on your hardware. A model that thinks at length before it answers can use up the answer budget on thinking, and then the shell reports that the model gave no answer.</li>
+<li><strong>Run <code>omsh ai setup</code>,</strong> choose <em>Ollama (local)</em>, and press Enter at the address question to keep the default. Setup asks Ollama which models it has and shows them as a list.</li>
+</ol>
+<figure class="term" data-cols="100" data-rows="12" data-cmds="omsh ai setup">
+<div class="tbar"><span class="tdots"></span><span class="ttitle">omsh ai setup: Ollama</span><span class="tsize">100 × 12</span></div>
+<pre class="tbody" tabindex="0" aria-label="Terminal: omsh ai setup: Ollama"><span class="r"><span class="f4">~/demo</span> (main*)</span>
+<span class="r t"><span class="p">❯ </span><span class="y"><span class="f2">omsh</span> ai setup</span></span>
+<span class="r">Set up the AI layer. Press Ctrl+C at any question to stop; nothing is saved then.</span>
+<span class="r"></span>
+<span class="r">Ollama address [http://localhost:11434]:</span>
+<span class="r"><span class="f5">╭─</span> Choose a model <span class="f5">─────────────────────────────────────────────────────────────────────────────────</span></span>
+<span class="r">│ Type to filter. Esc lets you type a name that is not in the list.</span>
+<span class="r"><span class="f5">│</span> filter <span class="fa">▏</span></span>
+<span class="r"><span class="f5">│</span> <span class="f6">❯ </span><span class="fk bk">qwen2.5-coder:7b</span></span>
+<span class="r"><span class="f5">│</span>   qwen3:8b</span>
+<span class="r"><span class="f5">│</span> 2 models</span>
+<span class="r"><span class="f5">╰─</span> <span class="f6">↑↓</span> move<span class="fa"> · </span><span class="f6">Enter</span> choose<span class="fa"> · </span><span class="f6">Esc</span> cancel <span class="f5">────────────────────────────────────────────────────────────</span></span></pre>
+<figcaption>Ollama is running, with two models. Type to filter. Esc lets you type a name that is not in the list.</figcaption>
+</figure>
+<p>Choose a model. Setup sends one small request, saves the settings and says so.</p>
+<figure class="term" data-cols="100" data-rows="15" data-cmds="omsh ai setup">
+<div class="tbar"><span class="tdots"></span><span class="ttitle">omsh ai setup: Ollama</span><span class="tsize">100 × 15</span></div>
+<pre class="tbody" tabindex="0" aria-label="Terminal: omsh ai setup: Ollama"><span class="r"><span class="f4">~/demo</span> (main*)</span>
+<span class="r t"><span class="p">❯ </span><span class="y"><span class="f2">omsh</span> ai setup</span></span>
+<span class="r">Set up the AI layer. Press Ctrl+C at any question to stop; nothing is saved then.</span>
+<span class="r"></span>
+<span class="r">Ollama address [http://localhost:11434]:</span>
+<span class="r"></span>
+<span class="r">Checking with Ollama (local) (model qwen2.5-coder:7b)...</span>
+<span class="r">The settings are in /home/user/.config/oh-my-shell/config.toml.</span>
+<span class="r"></span>
+<span class="r">AI is set up: Ollama (local), model qwen2.5-coder:7b.</span>
+<span class="r">Check it again at any time with: omsh ai test</span>
+<span class="r"></span>
+<span class="r"><span class="fa">───────────────────────────────────────────────────────────────────────────────────────────────────</span></span>
+<span class="r"><span class="f4">~/demo</span> (main*)                                                                               <span class="f2">✓ 2.3 s</span></span>
+<span class="r">❯</span></pre>
+<figcaption>The end of a setup with Ollama. There is no key question.</figcaption>
+</figure>
+<p>If Ollama is not running, setup says it cannot reach it and how to start it, and then asks you to type the model name. It tries the check, and if that fails too it asks <em>Save the settings anyway?</em>, so you can set the shell up before the server is up.</p>
+<figure class="term" data-cols="100" data-rows="12" data-cmds="">
+<div class="tbar"><span class="tdots"></span><span class="ttitle">omsh ai setup: Ollama, not running</span><span class="tsize">100 × 12</span></div>
+<pre class="tbody" tabindex="0" aria-label="Terminal: omsh ai setup: Ollama, not running"><span class="r">Set up the AI layer. Press Ctrl+C at any question to stop; nothing is saved then.</span>
+<span class="r"></span>
+<span class="r">Ollama address [http://localhost:11434]:</span>
+<span class="r">(The list of models could not be fetched: cannot reach Ollama (connection refused); is it running? s</span>
+<span class="r">tart it with `ollama serve`.)</span>
+<span class="r">Model name (see: ollama list): ^C</span>
+<span class="r">cancelled; nothing was saved</span>
+<span class="r"></span>
+<span class="r"></span>
+<span class="r"><span class="fa">───────────────────────────────────────────────────────────────────────────────────────────────────</span></span>
+<span class="r"><span class="f4">~/demo</span> (main*)                                                                                 <span class="f1">✘ 130</span></span>
+<span class="r">❯</span></pre>
+<figcaption>Ollama is not running. Ctrl+C stops with nothing saved.</figcaption>
+</figure>
+<p>Only the address is saved when it is not the default. Write it without a path: for Ollama, <code>base_url</code> must not end in <code>/v1</code>.</p>
+
+<h2 id="anthropic">Anthropic<a class="anchor" href="#anthropic" aria-label="Link to this section">#</a></h2>
+<ol>
+<li><strong>Get an API key.</strong> Sign in to the Claude Console (or create an account) and create a key on its <a href="https://platform.claude.com/settings/keys" rel="noopener noreferrer">API keys page</a>; Anthropic's page <a href="https://platform.claude.com/docs/en/get-api-key" rel="noopener noreferrer">Get your Claude API key</a> describes the steps. The key starts with <code>sk-ant-</code> and is shown once: copy it before you close the page. Using a hosted API can cost money; check the provider's pricing first.</li>
+<li><strong>Run <code>omsh ai setup</code></strong> and choose <em>Anthropic</em>. The address is built in (<code>https://api.anthropic.com/v1</code>), so there is no address question.</li>
+<li><strong>Paste the key</strong> at <em>Anthropic API key (what you type is hidden)</em>. Nothing is shown while you type or paste.</li>
+<li><strong>Choose a model</strong> from the list that Anthropic returns for your key, or type a name.</li>
+</ol>
+<figure class="term" data-cols="100" data-rows="11" data-cmds="omsh ai setup">
+<div class="tbar"><span class="tdots"></span><span class="ttitle">omsh ai setup: anthropic</span><span class="tsize">100 × 11</span></div>
+<pre class="tbody" tabindex="0" aria-label="Terminal: omsh ai setup: anthropic"><span class="r t"><span class="p">❯ </span><span class="y"><span class="f2">omsh</span> ai setup</span></span>
+<span class="r">Set up the AI layer. Press Ctrl+C at any question to stop; nothing is saved then.</span>
+<span class="r"></span>
+<span class="r">Anthropic API key (what you type is hidden):</span>
+<span class="r"></span>
+<span class="r">cancelled; nothing was saved</span>
+<span class="r"></span>
+<span class="r"></span>
+<span class="r"><span class="fa">───────────────────────────────────────────────────────────────────────────────────────────────────</span></span>
+<span class="r"><span class="f4">~/demo</span> (main*)                                                                                 <span class="f1">✘ 130</span></span>
+<span class="r">❯</span></pre>
+<figcaption>The key prompt, then Ctrl+C: nothing was saved.</figcaption>
+</figure>
+<p>The request that checks the key and the model comes next. If the key is not accepted the shell says so and asks for it again, up to three times.</p>
+
+<h2 id="openai">OpenAI<a class="anchor" href="#openai" aria-label="Link to this section">#</a></h2>
+<ol>
+<li><strong>Get an API key</strong> in the OpenAI dashboard; OpenAI's <a href="https://platform.openai.com/docs/quickstart" rel="noopener noreferrer">developer quickstart</a> shows where.</li>
+<li><strong>Run <code>omsh ai setup</code></strong> and choose <em>OpenAI</em>. The address is built in (<code>https://api.openai.com/v1</code>).</li>
+<li><strong>Paste the key</strong> at the hidden prompt, then choose a model.</li>
+</ol>
+<figure class="term" data-cols="100" data-rows="11" data-cmds="omsh ai setup">
+<div class="tbar"><span class="tdots"></span><span class="ttitle">omsh ai setup: openai</span><span class="tsize">100 × 11</span></div>
+<pre class="tbody" tabindex="0" aria-label="Terminal: omsh ai setup: openai"><span class="r t"><span class="p">❯ </span><span class="y"><span class="f2">omsh</span> ai setup</span></span>
+<span class="r">Set up the AI layer. Press Ctrl+C at any question to stop; nothing is saved then.</span>
+<span class="r"></span>
+<span class="r">OpenAI API key (what you type is hidden):</span>
+<span class="r"></span>
+<span class="r">cancelled; nothing was saved</span>
+<span class="r"></span>
+<span class="r"></span>
+<span class="r"><span class="fa">───────────────────────────────────────────────────────────────────────────────────────────────────</span></span>
+<span class="r"><span class="f4">~/demo</span> (main*)                                                                                 <span class="f1">✘ 130</span></span>
+<span class="r">❯</span></pre>
+<figcaption>The key prompt for OpenAI.</figcaption>
+</figure>
+
+<h2 id="google-gemini">Google Gemini<a class="anchor" href="#google-gemini" aria-label="Link to this section">#</a></h2>
+<ol>
+<li><strong>Get an API key</strong> on the <a href="https://aistudio.google.com/apikey" rel="noopener noreferrer">API keys page of Google AI Studio</a>. Google is changing the kind of key AI Studio creates and the rules for using it; its page is the authority on what your key needs. This site's screens, and the shell, were not tried against every kind of Gemini key: if setup says the key is not accepted, check the key's restrictions and billing first.</li>
+<li><strong>Run <code>omsh ai setup</code></strong> and choose <em>Google Gemini</em>. The address is built in (<code>https://generativelanguage.googleapis.com/v1beta</code>).</li>
+<li><strong>Paste the key</strong> at the hidden prompt.</li>
+<li><strong>Choose a model.</strong> The list shows the models that chat in text first. <kbd>Tab</kbd> switches between those and every model the service lists.</li>
+</ol>
+<figure class="term" data-cols="100" data-rows="11" data-cmds="omsh ai setup">
+<div class="tbar"><span class="tdots"></span><span class="ttitle">omsh ai setup: gemini</span><span class="tsize">100 × 11</span></div>
+<pre class="tbody" tabindex="0" aria-label="Terminal: omsh ai setup: gemini"><span class="r t"><span class="p">❯ </span><span class="y"><span class="f2">omsh</span> ai setup</span></span>
+<span class="r">Set up the AI layer. Press Ctrl+C at any question to stop; nothing is saved then.</span>
+<span class="r"></span>
+<span class="r">Google Gemini API key (what you type is hidden):</span>
+<span class="r"></span>
+<span class="r">cancelled; nothing was saved</span>
+<span class="r"></span>
+<span class="r"></span>
+<span class="r"><span class="fa">───────────────────────────────────────────────────────────────────────────────────────────────────</span></span>
+<span class="r"><span class="f4">~/demo</span> (main*)                                                                                 <span class="f1">✘ 130</span></span>
+<span class="r">❯</span></pre>
+<figcaption>The key prompt for Google Gemini.</figcaption>
+</figure>
+
+<h2 id="an-openai-compatible-server">An OpenAI-compatible server<a class="anchor" href="#an-openai-compatible-server" aria-label="Link to this section">#</a></h2>
+<p>LM Studio, llama.cpp's server, vLLM and many others speak the OpenAI protocol. Start the server, then run <code>omsh ai setup</code>, choose <em>OpenAI-compatible server</em> and give its address, for example <code>http://localhost:8080/v1</code>. The key is optional here: press Enter at the key prompt for none.</p>
+<p>A key is sent only to an <code>https://</code> address or to this computer. If the address is plain <code>http://</code> on another machine, setup says that a key would not be sent and asks <em>Continue without a key?</em></p>
+<figure class="term" data-cols="100" data-rows="15" data-cmds="omsh ai setup">
+<div class="tbar"><span class="tdots"></span><span class="ttitle">omsh ai setup: OpenAI-compatible server</span><span class="tsize">100 × 15</span></div>
+<pre class="tbody" tabindex="0" aria-label="Terminal: omsh ai setup: OpenAI-compatible server"><span class="r"><span class="f4">~/demo</span> (main*)</span>
+<span class="r t"><span class="p">❯ </span><span class="y"><span class="f2">omsh</span> ai setup</span></span>
+<span class="r">Set up the AI layer. Press Ctrl+C at any question to stop; nothing is saved then.</span>
+<span class="r"></span>
+<span class="r">Server address, for example http://localhost:8080/v1: http://192.168.1.20:8080/v1</span>
+<span class="r"></span>
+<span class="r">192.168.1.20:8080 is reached over plain http and is not this computer, so an API key would not be se</span>
+<span class="r">nt to it: anyone on the way could read it. Use an https:// address if the server needs a key.</span>
+<span class="r">Continue without a key? [y/N] ^C</span>
+<span class="r">cancelled; nothing was saved</span>
+<span class="r"></span>
+<span class="r"></span>
+<span class="r"><span class="fa">───────────────────────────────────────────────────────────────────────────────────────────────────</span></span>
+<span class="r"><span class="f4">~/demo</span> (main*)                                                                                 <span class="f1">✘ 130</span></span>
+<span class="r">❯</span></pre>
+<figcaption>A server on another machine over plain http. A key would not be sent to it.</figcaption>
+</figure>
+<p>If you gave no key and the server then refuses the request, setup says <em>The provider did not accept the key.</em> and asks for one.</p>
+
+<h2 id="what-setup-writes-and-where">What setup writes, and where<a class="anchor" href="#what-setup-writes-and-where" aria-label="Link to this section">#</a></h2>
+<p>At the end, setup says which place took the key and where the settings are. The settings go in the <code>[ai]</code> section of <code>~/.config/oh-my-shell/config.toml</code>; for the Ollama run above:</p>
+<pre class="code"><code>[ai]
+provider = "ollama"
+model = "qwen2.5-coder:7b"</code></pre>
+<p><code>base_url</code> appears only for an address that is not the provider's own, and <code>enabled</code> is set to true if it was false. <strong>Keys are never written to <code>config.toml</code>.</strong> A key goes to the system keyring when there is one, and otherwise to <code>~/.config/oh-my-shell/credentials</code>, a file only you can read; setup tells you which. The details are on <a href="secrets-and-privacy.html">Secrets and privacy</a>. If <code>config.toml</code> cannot be written, setup prints the lines to put in it by hand and the session uses the settings meanwhile.</p>
+<p>HTTPS trusts the system's certificate store. On a machine without <code>ca-certificates</code> the message is <em>TLS certificate or handshake was not accepted</em>. The shell cannot use a proxy for the AI providers.</p>
+
+<h2 id="check-switch-remove">Check, switch, remove<a class="anchor" href="#check-switch-remove" aria-label="Link to this section">#</a></h2>
+<div class="tablewrap"><table>
+<thead><tr><th>Command</th><th>What it does</th></tr></thead>
+<tbody>
+<tr><td><code>omsh ai status</code></td><td>Shows the settings and where the key is kept, never the key. The first line is <code>AI: ready</code>, <code>AI: not set up yet (run: omsh ai setup)</code>, <code>AI: off ([ai] enabled = false in config.toml)</code> or <code>AI: off for this session (--no-ai)</code>.</td></tr>
+<tr><td><code>omsh ai test</code></td><td>Sends one small request with the stored key and reports how long it took.</td></tr>
+<tr><td><code>omsh ai setup</code></td><td>Runs the questions again. This is also how you switch providers or models.</td></tr>
+<tr><td><code>omsh ai forget</code></td><td>Removes the stored key of the chosen provider, from the keyring and from the file.</td></tr>
+<tr><td><code>omsh ai details</code></td><td>Shows what the AI calls of this shell session used: tokens, time and context.</td></tr>
+</tbody></table></div>
+<figure class="term" data-cols="100" data-rows="17" data-cmds="omsh ai status
+omsh ai test">
+<div class="tbar"><span class="tdots"></span><span class="ttitle">omsh ai status and test</span><span class="tsize">100 × 17</span></div>
+<pre class="tbody" tabindex="0" aria-label="Terminal: omsh ai status and test"><span class="r"><span class="f4">~/demo</span> (main*)</span>
+<span class="r t"><span class="p">❯ </span><span class="y"><span class="f2">omsh</span> ai status</span></span>
+<span class="r">AI: ready</span>
+<span class="r">provider: Ollama (local) (ollama)</span>
+<span class="r">model: qwen2.5-coder:7b</span>
+<span class="r">address: localhost:11434 (default)</span>
+<span class="r">key: not needed</span>
+<span class="r"></span>
+<span class="r"><span class="fa">───────────────────────────────────────────────────────────────────────────────────────────────────</span></span>
+<span class="r"><span class="f4">~/demo</span> (main*)                                                                               <span class="f2">✓ &lt;1 ms</span></span>
+<span class="r t"><span class="p">❯ </span><span class="y"><span class="f2">omsh</span> ai test</span></span>
+<span class="r">Asking Ollama (local) (qwen2.5-coder:7b)...</span>
+<span class="r">ok: Ollama (local) answered in 0.1 s with model qwen2.5-coder:7b (it said: &quot;OK&quot;)</span>
+<span class="r"></span>
+<span class="r"><span class="fa">───────────────────────────────────────────────────────────────────────────────────────────────────</span></span>
+<span class="r"><span class="f4">~/demo</span> (main*)                                                                               <span class="f2">✓ 53 ms</span></span>
+<span class="r">❯</span></pre>
+<figcaption>Status and test with a working Ollama.</figcaption>
+</figure>
+<figure class="term" data-cols="100" data-rows="22" data-cmds="omsh ai status
+omsh ai test
+omsh ai details">
+<div class="tbar"><span class="tdots"></span><span class="ttitle">omsh ai status</span><span class="tsize">100 × 22</span></div>
+<pre class="tbody" tabindex="0" aria-label="Terminal: omsh ai status"><span class="r"><span class="f4">~/demo</span> (main*)</span>
+<span class="r t"><span class="p">❯ </span><span class="y"><span class="f2">omsh</span> ai status</span></span>
+<span class="r">AI: ready</span>
+<span class="r">provider: Ollama (local) (ollama)</span>
+<span class="r">model: llama3.2</span>
+<span class="r">address: localhost:11434 (default)</span>
+<span class="r">key: not needed</span>
+<span class="r"></span>
+<span class="r"><span class="fa">───────────────────────────────────────────────────────────────────────────────────────────────────</span></span>
+<span class="r"><span class="f4">~/demo</span> (main*)                                                                               <span class="f2">✓ &lt;1 ms</span></span>
+<span class="r t"><span class="p">❯ </span><span class="y"><span class="f2">omsh</span> ai test</span></span>
+<span class="r">Asking Ollama (local) (llama3.2)...</span>
+<span class="r">omsh: ai: cannot reach Ollama (connection refused); is it running? start it with `ollama serve`</span>
+<span class="r"></span>
+<span class="r"><span class="fa">───────────────────────────────────────────────────────────────────────────────────────────────────</span></span>
+<span class="r"><span class="f4">~/demo</span> (main*)                                                                     Alt+? explain <span class="f1">✘ 1</span></span>
+<span class="r t"><span class="p">❯ </span><span class="y"><span class="f2">omsh</span> ai details</span></span>
+<span class="r">omsh: ai: details: no AI call has been made in this shell session yet</span>
+<span class="r"></span>
+<span class="r"><span class="fa">───────────────────────────────────────────────────────────────────────────────────────────────────</span></span>
+<span class="r"><span class="f4">~/demo</span> (main*)                                                                     Alt+? explain <span class="f1">✘ 1</span></span>
+<span class="r">❯</span></pre>
+<figcaption>Ollama is not running: test says so and how to start it, and details has nothing to show yet.</figcaption>
+</figure>
+<p><strong>Switching providers.</strong> Run <code>omsh ai setup</code> again and choose another provider. Each provider keeps its own key, so the old key stays where it was until you run <code>omsh ai forget</code> for it (<code>forget</code> acts on the chosen provider, so switch back first if you want to remove the old one). When you run setup for the provider you already use, Enter keeps the current model, and Enter at the key prompt keeps the stored key.</p>
+<p><strong>A locked keyring.</strong> On a desktop whose keyring is locked, setup and <code>test</code> can wait for the desktop's unlock prompt, and <kbd>Ctrl+C</kbd> cannot interrupt that wait.</p>
+</article>
+<nav class="pager" aria-label="Previous and next page">
+<a class="prev" rel="prev" href="what-is-sent.html"><span>Previous</span>What is sent</a>
+<a class="next" rel="next" href="asking.html"><span>Next</span>Asking the AI</a>
+</nav>
+</main>
+<aside class="rail" aria-label="On this page"><p class="rail-title">On this page</p><ul>
+<li class="l2"><a href="#the-provider-list">The provider list</a></li>
+<li class="l2"><a href="#ollama-on-your-computer">Ollama (on your computer)</a></li>
+<li class="l2"><a href="#anthropic">Anthropic</a></li>
+<li class="l2"><a href="#openai">OpenAI</a></li>
+<li class="l2"><a href="#google-gemini">Google Gemini</a></li>
+<li class="l2"><a href="#an-openai-compatible-server">An OpenAI-compatible server</a></li>
+<li class="l2"><a href="#what-setup-writes-and-where">What setup writes, and where</a></li>
+<li class="l2"><a href="#check-switch-remove">Check, switch, remove</a></li>
+</ul></aside>
+</div>
+<footer class="foot">
+<div class="prefs" id="prefs"></div>
+<p class="promise">No tracking, no cookies, nothing loaded from another host. If you change them, the theme, the animations and the replay speed are remembered in this browser only (<code>localStorage</code>, the keys <code>omsh-theme</code>, <code>omsh-motion</code> and <code>omsh-speed</code>); nothing is sent anywhere. Without JavaScript every page and every terminal is shown in full.</p>
+<p class="promise">Typefaces: Omsh Serif (a subset of Source Serif 4 by Adobe, renamed as its license asks) and JetBrains Mono, served from this site under the SIL Open Font License (<a href="fonts/LICENSE-Omsh-Serif.txt">Omsh Serif</a>, <a href="fonts/LICENSE-JetBrains-Mono.txt">JetBrains Mono</a>). Oh My Shell is MIT-licensed; <a class="ext" href="https://github.com/imshaid/oh-my-shell">the source is on GitHub</a>.</p>
+</footer>
+<script src="assets/site.js" defer></script>
+</body>
+</html>

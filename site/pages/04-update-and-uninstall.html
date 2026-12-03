@@ -35,7 +35,7 @@ group: Get started
 <h2>Uninstall</h2>
 <p>Run <code>omsh uninstall</code> from <em>another</em> shell. It is refused inside Oh My Shell, which has its history and undo journal open.</p>
 @term uninstall-refused | Inside Oh My Shell it refuses and says what to do.
-<p>It asks one question at a time: the program, your settings, your history, the trash with its undo journal, and the stored AI keys. Nothing is removed until every question is answered, and <kbd>Esc</kbd> or <kbd>Ctrl+C</kbd> stops with nothing removed.</p>
+<p>It asks one question at a time: the program, your settings, your history, the <a href="trash-and-undo.html">trash with its undo journal</a>, and the stored AI keys. Nothing is removed until every question is answered, and <kbd>Esc</kbd> or <kbd>Ctrl+C</kbd> stops with nothing removed.</p>
 @term uninstall-ask | The first question. The program waits for an answer.
 @term uninstall-done | Program removed, settings and history kept, and what is left is listed.
 <p>It refuses while Oh My Shell is your login shell (change that with <code>chsh</code> first). It never edits <code>/etc/shells</code>; it tells you what to remove there. A <code>.deb</code> is removed with <code>sudo apt remove oh-my-shell</code>, and a cargo install with <code>cargo uninstall omsh-cli</code>.</p>

@@ -1,0 +1,272 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Plans · Oh My Shell</title>
+<meta name="description" content="The plan panel, how to run, edit, step through or discuss a plan, the notes the shell adds under a step, and what happens when a plan is paused or fails.">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="fonts/omsh-serif-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/jetbrains-mono-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/site.css">
+<script src="assets/theme.js"></script>
+</head>
+<body class="doc">
+<a class="skip" href="#main">Skip to the content</a>
+<header class="top">
+<button type="button" class="btn icon" id="nav-toggle" aria-controls="sidebar" aria-expanded="false" aria-label="Open the menu" hidden>☰</button>
+<a class="brand" href="index.html"><span class="mark">❯</span><span class="name">Oh My Shell</span><span class="ver">1.1.2</span></a>
+<div class="top-actions">
+<button type="button" class="btn" id="search-open" aria-label="Search the documentation" hidden>Search <kbd>/</kbd></button>
+<button type="button" class="btn" id="theme-toggle" aria-label="Change the theme" hidden>Theme</button>
+<a class="btn" href="https://github.com/imshaid/oh-my-shell/releases">Releases</a>
+<a class="btn" href="https://github.com/imshaid/oh-my-shell">GitHub</a>
+</div>
+</header>
+<div class="progress" id="progress"></div>
+<div class="frame">
+<nav id="sidebar" class="side" aria-label="Documentation">
+<div class="side-group"><p class="side-title">Get started</p><ul>
+<li><a href="quick-start.html">Quick start</a></li>
+<li><a href="install.html">Install</a></li>
+<li><a href="start-modes.html">Start modes</a></li>
+<li><a href="update-and-uninstall.html">Update and uninstall</a></li>
+</ul></div>
+<div class="side-group"><p class="side-title">Using the shell</p><ul>
+<li><a href="language.html">The language</a></li>
+<li><a href="job-control.html">Job control</a></li>
+<li><a href="editor-and-prompt.html">Editor and prompt</a></li>
+<li><a href="history.html">History</a></li>
+<li><a href="views.html">Palette, settings and jobs</a></li>
+<li><a href="notifications.html">Notifications</a></li>
+</ul></div>
+<div class="side-group"><p class="side-title">Safety</p><ul>
+<li><a href="risk-levels.html">Risk levels and the &quot;Run it?&quot; panel</a></li>
+<li><a href="blast-radius.html">Blast radius</a></li>
+<li><a href="trash-and-undo.html">Trash and undo</a></li>
+<li><a href="secrets-and-privacy.html">Secrets and privacy</a></li>
+</ul></div>
+<div class="side-group"><p class="side-title">AI</p><ul>
+<li><a href="overview.html">AI overview</a></li>
+<li><a href="what-is-sent.html">What is sent</a></li>
+<li><a href="setup.html">Set up a provider</a></li>
+<li><a href="asking.html">Asking the AI</a></li>
+<li><a href="plans.html" aria-current="page">Plans</a></li>
+<li><a href="turn-off.html">Turn AI off</a></li>
+</ul></div>
+</nav>
+<main id="main" class="content">
+<article>
+<p class="eyebrow">AI</p>
+<h1>Plans</h1>
+<p class="lede">The plan panel, how to run, edit, step through or discuss a plan, the notes the shell adds under a step, and what happens when a plan is paused or fails.</p>
+<p>A <code>?</code> request returns a <strong>plan</strong>: one to eight shell commands, each with a title, a plain-language explanation and a risk. The plan is a proposal. <strong>Every plan needs your confirmation, whatever its risk.</strong> The captures on this page come from one run of a small local model (<code>qwen2.5-coder:7b</code> on Ollama); another model, or the same one on another day, would word the plan differently.</p>
+
+<h2 id="the-panel">The panel<a class="anchor" href="#the-panel" aria-label="Link to this section">#</a></h2>
+<figure class="term" data-cols="100" data-rows="15" data-cmds="? show the three biggest files in the build folder">
+<div class="tbar"><span class="tdots"></span><span class="ttitle">? request: the plan panel</span><span class="tsize">100 × 15</span></div>
+<pre class="tbody" tabindex="0" aria-label="Terminal: ? request: the plan panel"><span class="r"><span class="f4">~/demo</span> (main*)                                                                                <span class="f5">ask AI</span></span>
+<span class="r t"><span class="p">❯ </span><span class="y">? show the three biggest files in the build folder</span></span>
+<span class="r"><span class="f5">╭─</span> Plan from Ollama (local) (qwen2.5-coder:7b) <span class="f5">────────────────────────────────────────────────────</span></span>
+<span class="r">│ <span class="f2">ctx ≈ 641 / 4,096  15%</span>  <span class="f2">█</span><span class="fa">░░░░░░░░░</span></span>
+<span class="r"><span class="f5">│</span></span>
+<span class="r"><span class="f5">│</span> Show the three biggest files in the build folder.</span>
+<span class="r"><span class="f5">│</span></span>
+<span class="r"><span class="f5">│</span> 1. List files by size  <span class="f2">safe</span></span>
+<span class="r"><span class="f5">│</span>    $ ls -lhS build | head -n 4</span>
+<span class="r"><span class="f5">│</span>    List files in the build directory by size, largest first, and show the top three.</span>
+<span class="r"><span class="f5">│</span></span>
+<span class="r"><span class="f5">│</span> 1.5 s<span class="fa"> · </span>in 562<span class="fa"> · </span>out 79</span>
+<span class="r"><span class="f5">│</span></span>
+<span class="r"><span class="f5">│</span> <span class="fk bk"> Run all </span>  [<span class="ul">E</span>dit]  [<span class="ul">C</span>hat]  [Ca<span class="ul">n</span>cel]</span>
+<span class="r"><span class="f5">╰─</span> <span class="f6">Enter</span> run<span class="fa"> · </span><span class="f6">←→</span> move<span class="fa"> · </span><span class="f6">v</span> context<span class="fa"> · </span><span class="f6">i</span> details<span class="fa"> · </span><span class="f6">Tab</span> more<span class="fa"> · </span><span class="f6">Esc</span> cancel <span class="f5">────────────────────────────</span></span></pre>
+<figcaption>The title, the request as the model understood it, each step with its risk word, its command and its explanation, then the real time and tokens, and the buttons.</figcaption>
+</figure>
+<p>Run all is chosen when the panel opens, so <kbd>Enter</kbd> runs the plan. The risk word next to a step title is <code>safe</code>, <code>caution</code>, <code>danger</code> or <code>critical</code>: the higher of the model's own estimate and the <a href="risk-levels.html">safety analyzer's</a> level for a step you did not edit, and the analyzer's alone for a step you edited. The line <code>ctx ≈ 641 / 4,096</code> is how much of the model's context window the last call used; the limit is what the provider can report (Ollama tells it), and <code>ai.context_limit</code> in <code>config.toml</code> overrides it when you set it.</p>
+<div class="tablewrap"><table>
+<thead><tr><th>Key</th><th>What it does</th></tr></thead>
+<tbody>
+<tr><td><kbd>Enter</kbd>, <kbd>y</kbd></td><td>Runs the whole plan.</td></tr>
+<tr><td><kbd>s</kbd></td><td>Runs it step by step: a question before each step, with the plan above it.</td></tr>
+<tr><td><kbd>e</kbd></td><td>Edits a command (with several steps, a digit or the arrows and Enter pick which; <kbd>Esc</kbd> goes back).</td></tr>
+<tr><td><kbd>c</kbd></td><td>Chats: you write a follow-up ("make it recursive") and the model answers with a new complete plan.</td></tr>
+<tr><td><kbd>v</kbd></td><td>Shows the last request as it was sent. See <a href="what-is-sent.html">What is sent</a>.</td></tr>
+<tr><td><kbd>i</kbd></td><td>Shows the details of the call.</td></tr>
+<tr><td><kbd>Tab</kbd></td><td>Shows or hides more numbers under the plan.</td></tr>
+<tr><td><kbd>←</kbd> <kbd>→</kbd></td><td>Move between the buttons.</td></tr>
+<tr><td><kbd>n</kbd>, <kbd>q</kbd>, <kbd>Esc</kbd></td><td>Cancel. <kbd>Ctrl+C</kbd> cancels too, with <code>$?</code> 130.</td></tr>
+</tbody></table></div>
+<p>Where there is no line editor (<code>TERM=dumb</code>, the plain reader, a pipe) the panel is plain text with the same choices: <code>[Enter] run  [e] edit  [c] chat  [v] view context  [Esc] cancel</code>.</p>
+<figure class="term" data-cols="100" data-rows="18" data-cmds="? show the three biggest files in the build folder">
+<div class="tbar"><span class="tdots"></span><span class="ttitle">i: the details of the call</span><span class="tsize">100 × 18</span></div>
+<pre class="tbody" tabindex="0" aria-label="Terminal: i: the details of the call"><span class="r"><span class="f4">~/demo</span> (main*)                                                                                <span class="f5">ask AI</span></span>
+<span class="r t"><span class="p">❯ </span><span class="y">? show the three biggest files in the build folder</span></span>
+<span class="r"><span class="f5">╭─</span> AI call details <span class="f5">────────────────────────────────────────────────────╮</span></span>
+<span class="r">│ Provider  Ollama (local)                                             <span class="f5">│</span></span>
+<span class="r">│ Model     qwen2.5-coder:7b                                           <span class="f5">│</span></span>
+<span class="r">│ Effort    –                                                          <span class="f5">│</span></span>
+<span class="r">│ Context   <span class="f2">ctx ≈ 653 / 4,096  15%</span>  <span class="f2">█</span><span class="fa">░░░░░░░░░</span>                         <span class="f5">│</span></span>
+<span class="r">│ Input     562                                                        <span class="f5">│</span></span>
+<span class="r">│ Thinking  –                                                          <span class="f5">│</span></span>
+<span class="r">│ Output    91                                                         <span class="f5">│</span></span>
+<span class="r">│ Cached    561                                                        <span class="f5">│</span></span>
+<span class="r">│ Total     653                                                        <span class="f5">│</span></span>
+<span class="r">│ Time      1.8 s                                                      <span class="f5">│</span></span>
+<span class="r">│ Speed     52.9 tok/s (derived)                                       <span class="f5">│</span></span>
+<span class="r">│                                                                      <span class="f5">│</span></span>
+<span class="r">│ context limit: context_length of the loaded model (Ollama /api/ps)   <span class="f5">│</span></span>
+<span class="r">│ ctx is approximate: it is the last call&#39;s total                      <span class="f5">│</span></span>
+<span class="r">╰─ <span class="f6">Esc</span> close <span class="f5">──────────────────────────────────────────────────────────╯</span></span></pre>
+<figcaption>i: the numbers of the call, as the server reported them. &quot;derived&quot; marks a value the shell worked out; &quot;approximate&quot; says ctx is the last call&#39;s total.</figcaption>
+</figure>
+
+<h2 id="running-a-plan">Running a plan<a class="anchor" href="#running-a-plan" aria-label="Link to this section">#</a></h2>
+<figure class="term" data-cols="100" data-rows="16" data-cmds="? show the three biggest files in the build folder">
+<div class="tbar"><span class="tdots"></span><span class="ttitle">? request: the plan panel</span><span class="tsize">100 × 16</span></div>
+<pre class="tbody" tabindex="0" aria-label="Terminal: ? request: the plan panel"><span class="r"><span class="f4">~/demo</span> (main*)                                                                                <span class="f5">ask AI</span></span>
+<span class="r t"><span class="p">❯ </span><span class="y">? show the three biggest files in the build folder</span></span>
+<span class="r"></span>
+<span class="r"><span class="f4">[1/1]</span> List files by size</span>
+<span class="r">  $ ls -lhS build | head -n 4</span>
+<span class="r">total 1.4M</span>
+<span class="r">-rw-r--r-- 1 user user 313K Dec  3 16:36 obj8.o</span>
+<span class="r">-rw-r--r-- 1 user user 274K Dec  3 16:36 obj7.o</span>
+<span class="r">-rw-r--r-- 1 user user 235K Dec  3 16:36 obj6.o</span>
+<span class="r">  <span class="f2">✓</span></span>
+<span class="r"></span>
+<span class="r">✓ <span class="f2">plan done (1 step)</span></span>
+<span class="r"></span>
+<span class="r"><span class="fa">───────────────────────────────────────────────────────────────────────────────────────────────────</span></span>
+<span class="r"><span class="f4">~/demo</span> (main*)                                                                               <span class="f2">✓ 2.5 s</span></span>
+<span class="r">❯</span></pre>
+<figcaption>Run all: each step is printed with its command, runs, and gets its result.</figcaption>
+</figure>
+<ul>
+<li><strong>One confirmation covers the plan you see.</strong> Its steps then run one after the other. A step is asked about again only if the safety analysis, run again just before it, rates it higher than before.</li>
+<li><strong>Every command goes through the same parser, safety analyzer and executor</strong> as a line you type.</li>
+<li><strong>Steps run exactly as written.</strong> Your aliases are not applied.</li>
+<li><strong>A failed step stops the plan.</strong> The steps after it are listed as not run, and <code>??</code> is offered.</li>
+<li>A plan of several steps ends with one panel that lists every step and its state (done, failed, paused, in the background, skipped, not run), the count and the time.</li>
+</ul>
+
+<h3 id="a-dangerous-step">A dangerous step<a class="anchor" href="#a-dangerous-step" aria-label="Link to this section">#</a></h3>
+<figure class="term" data-cols="100" data-rows="26" data-cmds="? delete the build folder">
+<div class="tbar"><span class="tdots"></span><span class="ttitle">A plan with a dangerous step</span><span class="tsize">100 × 26</span></div>
+<pre class="tbody" tabindex="0" aria-label="Terminal: A plan with a dangerous step"><span class="r"><span class="f4">~/demo</span> (main*)                                                                                <span class="f5">ask AI</span></span>
+<span class="r t"><span class="p">❯ </span><span class="y">? delete the build folder</span></span>
+<span class="r"><span class="f5">╭─</span> Plan from Ollama (local) (qwen2.5-coder:7b) <span class="f5">────────────────────────────────────────────────────</span></span>
+<span class="r">│ <span class="f2">ctx ≈ 699 / 4,096  17%</span>  <span class="f2">█</span><span class="fa">░░░░░░░░░</span></span>
+<span class="r"><span class="f5">│</span></span>
+<span class="r"><span class="f5">│</span> Delete the build folder.</span>
+<span class="r"><span class="f5">│</span></span>
+<span class="r"><span class="f5">│</span> 1. Confirm build folder exists  <span class="f2">safe</span></span>
+<span class="r"><span class="f5">│</span>    $ test -d build &amp;&amp; echo &#39;Build folder exists&#39; || echo &#39;Build folder does not exist&#39;</span>
+<span class="r"><span class="f5">│</span>    Check if the build folder exists to avoid errors.</span>
+<span class="r"><span class="f5">│</span></span>
+<span class="r"><span class="f5">│</span> 2. Delete the build folder  <span class="f1">danger</span></span>
+<span class="r"><span class="f5">│</span>    $ rm -rf build</span>
+<span class="r"><span class="f5">│</span>    Remove the build folder and all its contents.</span>
+<span class="r"><span class="f5">│</span>    - Deletes files without asking, and folders with everything in them.</span>
+<span class="r"><span class="f5">│</span>      on: <span class="f6">build</span></span>
+<span class="r"><span class="f5">│</span>      touches 9 files and 1 folder (1.4 MiB of file data)</span>
+<span class="r"><span class="f5">│</span>      none outside the current folder; none owned by someone else</span>
+<span class="r"><span class="f5">│</span>      for example: build, build/obj1.o, build/obj2.o, build/obj3.o, build/obj4.o</span>
+<span class="r"><span class="f5">│</span>      (counted now, before the steps above have run)</span>
+<span class="r"><span class="f5">│</span>    <span class="f2">rm goes to the trash; undo can bring it back</span></span>
+<span class="r"><span class="f5">│</span></span>
+<span class="r"><span class="f5">│</span> 2.7 s<span class="fa"> · </span>in 557<span class="fa"> · </span>out 142</span>
+<span class="r"><span class="f5">│</span></span>
+<span class="r"><span class="f5">│</span> <span class="fk bk"> Run all </span>  [<span class="ul">S</span>tep by step]  [<span class="ul">E</span>dit]  [<span class="ul">C</span>hat]  [Ca<span class="ul">n</span>cel]</span>
+<span class="r"><span class="f5">╰─</span> <span class="f6">Enter</span> run<span class="fa"> · </span><span class="f6">←→</span> move<span class="fa"> · </span><span class="f6">v</span> context<span class="fa"> · </span><span class="f6">i</span> details<span class="fa"> · </span><span class="f6">Tab</span> more<span class="fa"> · </span><span class="f6">Esc</span> cancel <span class="f5">────────────────────────────</span></span></pre>
+<figcaption>Step 2 would delete a folder. Under it, what it would touch and the line &quot;rm goes to the trash; undo can bring it back&quot;. The count was made now, before step 1 ran.</figcaption>
+</figure>
+<figure class="term" data-cols="100" data-rows="8" data-cmds="? delete the build folder">
+<div class="tbar"><span class="tdots"></span><span class="ttitle">The safety question comes first</span><span class="tsize">100 × 8</span></div>
+<pre class="tbody" tabindex="0" aria-label="Terminal: The safety question comes first"><span class="r"><span class="f4">~/demo</span> (main*)                                                                                <span class="f5">ask AI</span></span>
+<span class="r t"><span class="p">❯ </span><span class="y">? delete the build folder</span></span>
+<span class="r"><span class="f1">╭─</span> Run it? <span class="f1">────────────────────────────────────────────────────────────────────────────────────────</span></span>
+<span class="r">│ this plan has a <span class="f1">dangerous</span> step</span>
+<span class="r"><span class="f1">│</span> Every step was shown above; nothing has run yet.</span>
+<span class="r"><span class="f1">│</span></span>
+<span class="r"><span class="f1">│</span> [Run an<span class="ul">y</span>way]  <span class="fk bk"> Ca</span><span class="fk bk ul">n</span><span class="fk bk">cel</span></span>
+<span class="r"><span class="f1">╰─</span> <span class="f6">←→↑↓</span> move<span class="fa"> · </span><span class="f6">Enter</span> choose<span class="fa"> · </span><span class="f6">Esc</span> cancel <span class="f1">──────────────────────────────────────────────────────────</span></span></pre>
+<figcaption>Before anything runs, the safety question: this plan has a dangerous step.</figcaption>
+</figure>
+<p>The panel for a plan with a dangerous step shows the same count of what it would touch as the <a href="blast-radius.html">typed panel</a>. A deletion the shell can recognize (a plain <code>rm</code>) goes to the <a href="trash-and-undo.html">trash</a> and into the undo journal. A wrapped <code>rm</code>, <code>find -delete</code> and the like are not followed, and the panel says which steps are permanent.</p>
+
+<h2 id="notes-under-a-step">Notes under a step<a class="anchor" href="#notes-under-a-step" aria-label="Link to this section">#</a></h2>
+<p>Under a step the shell may add a note. A note never changes the level, never rewrites your command unless it says <code>fixed:</code>, and never stops <strong>Run</strong>. It is made on your machine from local facts; nothing is sent.</p>
+
+<h3 id="not-found"><code>not found:</code><a class="anchor" href="#not-found" aria-label="Link to this section">#</a></h3>
+<p>If a step starts a command that is not a keyword, builtin, function or program in <code>PATH</code>, the step says <code>not found: name</code>, with the same "did you mean" names as for a typed mistake. It is only a note, because an earlier step may install the program. Aliases do not count, and only the first word of a command is checked, so what follows <code>sudo</code>, <code>env</code> or <code>nohup</code> is not. A word with a <code>/</code>, or one with an expansion or pattern such as <code>$cmd</code> or <code>$(...)</code>, is not checked. A function defined in the same line counts as found. The check is made before any step runs, so a program that an earlier step installs still shows as not found.</p>
+
+<h3 id="fixed"><code>fixed:</code><a class="anchor" href="#fixed" aria-label="Link to this section">#</a></h3>
+<p>When a command is not found and exactly one installed program fits its name, the command word is replaced before the panel is shown, and the step says <code>fixed: google-chrome -> /usr/bin/google-chrome-stable (Google Chrome)</code>. You see the corrected plan and confirm it. The program list comes from the local desktop entries (<code>.desktop</code> files in the <code>applications</code> folders under <code>$XDG_DATA_HOME</code> and <code>$XDG_DATA_DIRS</code>), read only when a command is missing. At most 4,096 files are read, and a file over 64 KiB is skipped. A name that fits two different programs stays <code>not found:</code>; entries that run <code>flatpak</code>, <code>env</code> or a shell are not used; and with no entry folders (a server, a container, WSL) nothing happens.</p>
+
+<h3 id="no-such-path"><code>no such path:</code><a class="anchor" href="#no-such-path" aria-label="Link to this section">#</a></h3>
+<p>If a step runs <code>cd</code>, <code>ls</code>, <code>cat</code>, <code>less</code>, <code>head</code>, <code>tail</code>, <code>code</code> or <code>xdg-open</code> on a path that is not there, the panel adds a line such as <code>no such path: ~/demo-docs; did you mean ~/demo?</code>. The suggested names come from the real entries of the folder where the path first goes wrong, and only if the corrected path exists.</p>
+<figure class="term" data-cols="100" data-rows="16" data-cmds="? list the files in ~/demo-docs">
+<div class="tbar"><span class="tdots"></span><span class="ttitle">no such path</span><span class="tsize">100 × 16</span></div>
+<pre class="tbody" tabindex="0" aria-label="Terminal: no such path"><span class="r"><span class="f4">~/demo</span> (main*)                                                                                <span class="f5">ask AI</span></span>
+<span class="r t"><span class="p">❯ </span><span class="y">? list the files in ~/demo-docs</span></span>
+<span class="r"><span class="f5">╭─</span> Plan from Ollama (local) (qwen2.5-coder:7b) <span class="f5">────────────────────────────────────────────────────</span></span>
+<span class="r">│ <span class="f2">ctx ≈ 644 / 4,096  15%</span>  <span class="f2">█</span><span class="fa">░░░░░░░░░</span></span>
+<span class="r"><span class="f5">│</span></span>
+<span class="r"><span class="f5">│</span> List the files in ~/demo-docs</span>
+<span class="r"><span class="f5">│</span></span>
+<span class="r"><span class="f5">│</span> 1. List files  <span class="f2">safe</span></span>
+<span class="r"><span class="f5">│</span>    $ ls -la ~/demo-docs</span>
+<span class="r"><span class="f5">│</span>    List all files and directories in ~/demo-docs with detailed information.</span>
+<span class="r"><span class="f5">│</span>    <span class="f3">no such path:</span> ~/demo-docs; did you mean ~/demo?</span>
+<span class="r"><span class="f5">│</span></span>
+<span class="r"><span class="f5">│</span> 1.6 s<span class="fa"> · </span>in 561<span class="fa"> · </span>out 83</span>
+<span class="r"><span class="f5">│</span></span>
+<span class="r"><span class="f5">│</span> <span class="fk bk"> Run all </span>  [<span class="ul">E</span>dit]  [<span class="ul">C</span>hat]  [Ca<span class="ul">n</span>cel]</span>
+<span class="r"><span class="f5">╰─</span> <span class="f6">Enter</span> run<span class="fa"> · </span><span class="f6">←→</span> move<span class="fa"> · </span><span class="f6">v</span> context<span class="fa"> · </span><span class="f6">i</span> details<span class="fa"> · </span><span class="f6">Tab</span> more<span class="fa"> · </span><span class="f6">Esc</span> cancel <span class="f5">────────────────────────────</span></span></pre>
+<figcaption>The model asked for ~/demo-docs, which does not exist. The shell offers ~/demo.</figcaption>
+</figure>
+<p>Other commands are never checked, because a missing path is normal for <code>mkdir</code>, <code>touch</code>, <code>cp</code>, <code>mv</code> and redirections. A path is also left alone when the missing name is written in an earlier step or earlier in the same step (<code>mkdir build &amp;&amp; cd build</code>), when it is built at run time or is a pattern, <code>~user</code> or a URL, when the command has an option that may take a value (<code>head -n 5</code>), when <code>CDPATH</code> is set and it is a bare <code>cd</code> name, and when the file system says anything but "no such file" (no permission, for example). The disk can change between the panel and the run. A path that a program the plan never names would create can still get a note.</p>
+
+<h3 id="a-background-job-that-fails-at-once">A background job that fails at once<a class="anchor" href="#a-background-job-that-fails-at-once" aria-label="Link to this section">#</a></h3>
+<p>A step such as <code>cmd &amp;&gt;/dev/null &amp;</code> returns 0 the moment the job starts. After a step that returned 0, the plan watches the jobs that step started for up to 300 ms. A job that ends with a nonzero status or a signal makes the step fail: the plan prints <code>background job [1]: Exit 127</code> and then <code>step 2 did not succeed (status 127)</code>, and the steps after it do not run. A job still running after 300 ms is left alone, because it may be a server, and one that fails later is not seen by the plan.</p>
+
+<h2 id="pausing-a-plan">Pausing a plan<a class="anchor" href="#pausing-a-plan" aria-label="Link to this section">#</a></h2>
+<p>While a step runs it owns the terminal, so the shell cannot draw a progress display or read a key until the step ends or you stop it. What you can do is press <kbd>Ctrl+Z</kbd>. At a terminal with the line editor, the stopped step then gets a question:</p>
+<ul>
+<li><strong>Continue</strong> (<kbd>c</kbd>) continues the step; it may stop again.</li>
+<li><strong>Skip</strong> (<kbd>s</kbd>) ends that step with <code>SIGTERM</code> (continuing it so that it can end) and goes on with the next one.</li>
+<li><strong>Stop plan</strong> (chosen when it opens; <kbd>n</kbd>, <kbd>Enter</kbd>, <kbd>Esc</kbd>) leaves the step stopped, as <code>jobs</code> shows, and ends the plan with <code>$?</code> 148.</li>
+<li><strong>To background</strong> (<kbd>b</kbd>) runs <code>bg</code> on the step and ends the plan with <code>$?</code> 0; the step goes on and the rest of the plan does not run.</li>
+</ul>
+<p>Where there are no panels, <kbd>Ctrl+Z</kbd> ends the plan as <em>Stop plan</em> does, with no question.</p>
+
+<h2 id="chat">Chat<a class="anchor" href="#chat" aria-label="Link to this section">#</a></h2>
+<p><kbd>c</kbd> opens a short conversation about the plan. After five turns the panel suggests editing the command instead. The chat line is the plain terminal reader (no cursor keys, history or completion). A message that fails is not offered again for editing.</p>
+</article>
+<nav class="pager" aria-label="Previous and next page">
+<a class="prev" rel="prev" href="asking.html"><span>Previous</span>Asking the AI</a>
+<a class="next" rel="next" href="turn-off.html"><span>Next</span>Turn AI off</a>
+</nav>
+</main>
+<aside class="rail" aria-label="On this page"><p class="rail-title">On this page</p><ul>
+<li class="l2"><a href="#the-panel">The panel</a></li>
+<li class="l2"><a href="#running-a-plan">Running a plan</a></li>
+<li class="l3"><a href="#a-dangerous-step">A dangerous step</a></li>
+<li class="l2"><a href="#notes-under-a-step">Notes under a step</a></li>
+<li class="l3"><a href="#not-found">not found:</a></li>
+<li class="l3"><a href="#fixed">fixed:</a></li>
+<li class="l3"><a href="#no-such-path">no such path:</a></li>
+<li class="l3"><a href="#a-background-job-that-fails-at-once">A background job that fails at once</a></li>
+<li class="l2"><a href="#pausing-a-plan">Pausing a plan</a></li>
+<li class="l2"><a href="#chat">Chat</a></li>
+</ul></aside>
+</div>
+<footer class="foot">
+<div class="prefs" id="prefs"></div>
+<p class="promise">No tracking, no cookies, nothing loaded from another host. If you change them, the theme, the animations and the replay speed are remembered in this browser only (<code>localStorage</code>, the keys <code>omsh-theme</code>, <code>omsh-motion</code> and <code>omsh-speed</code>); nothing is sent anywhere. Without JavaScript every page and every terminal is shown in full.</p>
+<p class="promise">Typefaces: Omsh Serif (a subset of Source Serif 4 by Adobe, renamed as its license asks) and JetBrains Mono, served from this site under the SIL Open Font License (<a href="fonts/LICENSE-Omsh-Serif.txt">Omsh Serif</a>, <a href="fonts/LICENSE-JetBrains-Mono.txt">JetBrains Mono</a>). Oh My Shell is MIT-licensed; <a class="ext" href="https://github.com/imshaid/oh-my-shell">the source is on GitHub</a>.</p>
+</footer>
+<script src="assets/site.js" defer></script>
+</body>
+</html>

@@ -19,6 +19,9 @@ path = "src/main.rs"
 serde_json.workspace = true
 # The privacy scan of the captures uses the shell's own rules for secrets.
 omsh-secrets.workspace = true
+# `tests/facts.rs` compares the safety and AI pages with the rule table and the settings.
+omsh-safety.workspace = true
+omsh-config.workspace = true
 
 [lints]
 workspace = true

@@ -1,0 +1,23 @@
+title: Turn AI off
+description: Switch the AI layer off for one run or for good, and remove the stored key.
+group: AI
+---
+<p>The AI layer is off until you set it up, so if you never run <code>omsh ai setup</code> there is nothing to turn off. After setup, there are three levels of "off".</p>
+
+<h2>For one run: <code>--no-ai</code></h2>
+<p>Start the shell with <code>oh-my-shell --no-ai</code>. The AI is off for that session only, and nothing is written to the configuration. The <code>?</code> features say so and send nothing, <code>omsh ai setup</code> and the other commands that would use the network are refused, and <code>omsh ai status</code> still works and does not even look in the keyring.</p>
+@term ai-off | With --no-ai, a ? question and omsh ai setup both stop at once.
+
+<h2>For good: <code>ai.enabled = false</code></h2>
+<p>Set <code>enabled = false</code> in the <code>[ai]</code> section of <code>config.toml</code>, or change <code>ai.enabled</code> in the <a href="views.html">settings view</a>. The setting stays and the key stays; nothing is ever sent, and <code>omsh ai status</code> says <code>AI: off ([ai] enabled = false in config.toml)</code>. It applies at the next start of a shell. Run <code>omsh ai setup</code> later and it sets <code>enabled</code> back to true, and tells you it did.</p>
+<pre class="code"><code>[ai]
+enabled = false</code></pre>
+
+<h2>Remove the key</h2>
+<p><code>omsh ai forget</code> removes the stored key of the chosen provider from the system keyring and from the credentials file. The provider and model stay in <code>config.toml</code>; <code>omsh ai status</code> then says the key is not stored. A provider that has no key (Ollama) says so and has nothing to remove. If you used several providers, each has its own key: switch to each in turn with <code>omsh ai setup</code> and forget it, or remove the entries by hand.</p>
+
+<h2>Share less instead of nothing</h2>
+<p>Each kind of context that goes with a request has its own switch: <code>ai.context.os</code>, <code>ai.context.cwd</code>, <code>ai.context.git</code> and <code>ai.context.recent_commands</code>. See <a href="what-is-sent.html">What is sent</a>.</p>
+
+<h2>Remove everything</h2>
+<p><code>omsh uninstall</code> asks about your configuration, history, trash and keys one at a time. See <a href="update-and-uninstall.html">Update and uninstall</a>.</p>

@@ -1,0 +1,69 @@
+title: Plans
+description: The plan panel, how to run, edit, step through or discuss a plan, the notes the shell adds under a step, and what happens when a plan is paused or fails.
+group: AI
+---
+<p>A <code>?</code> request returns a <strong>plan</strong>: one to eight shell commands, each with a title, a plain-language explanation and a risk. The plan is a proposal. <strong>Every plan needs your confirmation, whatever its risk.</strong> The captures on this page come from one run of a small local model (<code>qwen2.5-coder:7b</code> on Ollama); another model, or the same one on another day, would word the plan differently.</p>
+
+<h2>The panel</h2>
+@term ai-plan | The title, the request as the model understood it, each step with its risk word, its command and its explanation, then the real time and tokens, and the buttons.
+<p>Run all is chosen when the panel opens, so <kbd>Enter</kbd> runs the plan. The risk word next to a step title is <code>safe</code>, <code>caution</code>, <code>danger</code> or <code>critical</code>: the higher of the model's own estimate and the <a href="risk-levels.html">safety analyzer's</a> level for a step you did not edit, and the analyzer's alone for a step you edited. The line <code>ctx ≈ 641 / 4,096</code> is how much of the model's context window the last call used; the limit is what the provider can report (Ollama tells it), and <code>ai.context_limit</code> in <code>config.toml</code> overrides it when you set it.</p>
+<div class="tablewrap"><table>
+<thead><tr><th>Key</th><th>What it does</th></tr></thead>
+<tbody>
+<tr><td><kbd>Enter</kbd>, <kbd>y</kbd></td><td>Runs the whole plan.</td></tr>
+<tr><td><kbd>s</kbd></td><td>Runs it step by step: a question before each step, with the plan above it.</td></tr>
+<tr><td><kbd>e</kbd></td><td>Edits a command (with several steps, a digit or the arrows and Enter pick which; <kbd>Esc</kbd> goes back).</td></tr>
+<tr><td><kbd>c</kbd></td><td>Chats: you write a follow-up ("make it recursive") and the model answers with a new complete plan.</td></tr>
+<tr><td><kbd>v</kbd></td><td>Shows the last request as it was sent. See <a href="what-is-sent.html">What is sent</a>.</td></tr>
+<tr><td><kbd>i</kbd></td><td>Shows the details of the call.</td></tr>
+<tr><td><kbd>Tab</kbd></td><td>Shows or hides more numbers under the plan.</td></tr>
+<tr><td><kbd>←</kbd> <kbd>→</kbd></td><td>Move between the buttons.</td></tr>
+<tr><td><kbd>n</kbd>, <kbd>q</kbd>, <kbd>Esc</kbd></td><td>Cancel. <kbd>Ctrl+C</kbd> cancels too, with <code>$?</code> 130.</td></tr>
+</tbody></table></div>
+<p>Where there is no line editor (<code>TERM=dumb</code>, the plain reader, a pipe) the panel is plain text with the same choices: <code>[Enter] run  [e] edit  [c] chat  [v] view context  [Esc] cancel</code>.</p>
+@term ai-plan-details | i: the numbers of the call, as the server reported them. "derived" marks a value the shell worked out; "approximate" says ctx is the last call's total.
+
+<h2>Running a plan</h2>
+@term ai-plan-ran | Run all: each step is printed with its command, runs, and gets its result.
+<ul>
+<li><strong>One confirmation covers the plan you see.</strong> Its steps then run one after the other. A step is asked about again only if the safety analysis, run again just before it, rates it higher than before.</li>
+<li><strong>Every command goes through the same parser, safety analyzer and executor</strong> as a line you type.</li>
+<li><strong>Steps run exactly as written.</strong> Your aliases are not applied.</li>
+<li><strong>A failed step stops the plan.</strong> The steps after it are listed as not run, and <code>??</code> is offered.</li>
+<li>A plan of several steps ends with one panel that lists every step and its state (done, failed, paused, in the background, skipped, not run), the count and the time.</li>
+</ul>
+
+<h3>A dangerous step</h3>
+@term ai-plan-danger | Step 2 would delete a folder. Under it, what it would touch and the line "rm goes to the trash; undo can bring it back". The count was made now, before step 1 ran.
+@term ai-plan-danger-ask | Before anything runs, the safety question: this plan has a dangerous step.
+<p>The panel for a plan with a dangerous step shows the same count of what it would touch as the <a href="blast-radius.html">typed panel</a>. A deletion the shell can recognize (a plain <code>rm</code>) goes to the <a href="trash-and-undo.html">trash</a> and into the undo journal. A wrapped <code>rm</code>, <code>find -delete</code> and the like are not followed, and the panel says which steps are permanent.</p>
+
+<h2>Notes under a step</h2>
+<p>Under a step the shell may add a note. A note never changes the level, never rewrites your command unless it says <code>fixed:</code>, and never stops <strong>Run</strong>. It is made on your machine from local facts; nothing is sent.</p>
+
+<h3><code>not found:</code></h3>
+<p>If a step starts a command that is not a keyword, builtin, function or program in <code>PATH</code>, the step says <code>not found: name</code>, with the same "did you mean" names as for a typed mistake. It is only a note, because an earlier step may install the program. Aliases do not count, and only the first word of a command is checked, so what follows <code>sudo</code>, <code>env</code> or <code>nohup</code> is not. A word with a <code>/</code>, or one with an expansion or pattern such as <code>$cmd</code> or <code>$(...)</code>, is not checked. A function defined in the same line counts as found. The check is made before any step runs, so a program that an earlier step installs still shows as not found.</p>
+
+<h3><code>fixed:</code></h3>
+<p>When a command is not found and exactly one installed program fits its name, the command word is replaced before the panel is shown, and the step says <code>fixed: google-chrome -> /usr/bin/google-chrome-stable (Google Chrome)</code>. You see the corrected plan and confirm it. The program list comes from the local desktop entries (<code>.desktop</code> files in the <code>applications</code> folders under <code>$XDG_DATA_HOME</code> and <code>$XDG_DATA_DIRS</code>), read only when a command is missing. At most 4,096 files are read, and a file over 64 KiB is skipped. A name that fits two different programs stays <code>not found:</code>; entries that run <code>flatpak</code>, <code>env</code> or a shell are not used; and with no entry folders (a server, a container, WSL) nothing happens.</p>
+
+<h3><code>no such path:</code></h3>
+<p>If a step runs <code>cd</code>, <code>ls</code>, <code>cat</code>, <code>less</code>, <code>head</code>, <code>tail</code>, <code>code</code> or <code>xdg-open</code> on a path that is not there, the panel adds a line such as <code>no such path: ~/demo-docs; did you mean ~/demo?</code>. The suggested names come from the real entries of the folder where the path first goes wrong, and only if the corrected path exists.</p>
+@term ai-nosuchpath | The model asked for ~/demo-docs, which does not exist. The shell offers ~/demo.
+<p>Other commands are never checked, because a missing path is normal for <code>mkdir</code>, <code>touch</code>, <code>cp</code>, <code>mv</code> and redirections. A path is also left alone when the missing name is written in an earlier step or earlier in the same step (<code>mkdir build &amp;&amp; cd build</code>), when it is built at run time or is a pattern, <code>~user</code> or a URL, when the command has an option that may take a value (<code>head -n 5</code>), when <code>CDPATH</code> is set and it is a bare <code>cd</code> name, and when the file system says anything but "no such file" (no permission, for example). The disk can change between the panel and the run. A path that a program the plan never names would create can still get a note.</p>
+
+<h3>A background job that fails at once</h3>
+<p>A step such as <code>cmd &amp;&gt;/dev/null &amp;</code> returns 0 the moment the job starts. After a step that returned 0, the plan watches the jobs that step started for up to 300 ms. A job that ends with a nonzero status or a signal makes the step fail: the plan prints <code>background job [1]: Exit 127</code> and then <code>step 2 did not succeed (status 127)</code>, and the steps after it do not run. A job still running after 300 ms is left alone, because it may be a server, and one that fails later is not seen by the plan.</p>
+
+<h2>Pausing a plan</h2>
+<p>While a step runs it owns the terminal, so the shell cannot draw a progress display or read a key until the step ends or you stop it. What you can do is press <kbd>Ctrl+Z</kbd>. At a terminal with the line editor, the stopped step then gets a question:</p>
+<ul>
+<li><strong>Continue</strong> (<kbd>c</kbd>) continues the step; it may stop again.</li>
+<li><strong>Skip</strong> (<kbd>s</kbd>) ends that step with <code>SIGTERM</code> (continuing it so that it can end) and goes on with the next one.</li>
+<li><strong>Stop plan</strong> (chosen when it opens; <kbd>n</kbd>, <kbd>Enter</kbd>, <kbd>Esc</kbd>) leaves the step stopped, as <code>jobs</code> shows, and ends the plan with <code>$?</code> 148.</li>
+<li><strong>To background</strong> (<kbd>b</kbd>) runs <code>bg</code> on the step and ends the plan with <code>$?</code> 0; the step goes on and the rest of the plan does not run.</li>
+</ul>
+<p>Where there are no panels, <kbd>Ctrl+Z</kbd> ends the plan as <em>Stop plan</em> does, with no question.</p>
+
+<h2>Chat</h2>
+<p><kbd>c</kbd> opens a short conversation about the plan. After five turns the panel suggests editing the command instead. The chat line is the plain terminal reader (no cursor keys, history or completion). A message that fails is not offered again for editing.</p>

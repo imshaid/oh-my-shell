@@ -1,0 +1,83 @@
+title: Set up a provider
+description: Step by step setup for Ollama, Anthropic, OpenAI, Google Gemini and an OpenAI-compatible server, where the key and the settings are stored, and how to check, switch or remove them.
+group: AI
+---
+<p><code>omsh ai setup</code> is the one command that connects the shell to a model. It asks for a provider, an address where one is needed, a key where one is needed, and a model; it checks them with one small request; and it saves them. Press <kbd>Ctrl+C</kbd> at any question to stop, and nothing is saved. Setup needs a terminal and a <code>config.toml</code> (it is refused under <code>--no-config</code> and <code>--no-ai</code>).</p>
+<p>If you ask a <code>?</code> question before setup, the shell offers to run it for you (see <a href="overview.html">the overview</a>). The screens below were recorded in a Debian 12 container. For the three hosted providers, they stop at the key prompt on purpose: a real key was never typed while recording.</p>
+
+<h2>The provider list</h2>
+@term ai-setup-list | The first question. The arrows move, Enter chooses.
+<p>Type to filter the list: the best match moves to the top.</p>
+@term ai-setup-filter | After typing anth.
+<p>Where a list cannot be drawn (<code>TERM=dumb</code>, no line editor), the same question is numbered: type the number or the name.</p>
+
+<h2>Ollama (on your computer)</h2>
+<p>Ollama runs models locally and needs no account and no key. With its default address, nothing leaves your computer.</p>
+<ol>
+<li><strong>Install Ollama.</strong> Follow the <a href="https://ollama.com/download/linux" rel="noopener noreferrer">Ollama download page for Linux</a>.</li>
+<li><strong>Make sure it is running.</strong> Depending on how you installed it, it may already run as a service; if not, run <code>ollama serve</code> in another terminal. It listens on <code>http://localhost:11434</code>.</li>
+<li><strong>Pull a model.</strong> For example <code>ollama pull qwen2.5-coder:7b</code>; <code>ollama list</code> shows what you have. Which model is good enough, and how fast it answers, depends on your hardware. A model that thinks at length before it answers can use up the answer budget on thinking, and then the shell reports that the model gave no answer.</li>
+<li><strong>Run <code>omsh ai setup</code>,</strong> choose <em>Ollama (local)</em>, and press Enter at the address question to keep the default. Setup asks Ollama which models it has and shows them as a list.</li>
+</ol>
+@term ai-ollama-models | Ollama is running, with two models. Type to filter. Esc lets you type a name that is not in the list.
+<p>Choose a model. Setup sends one small request, saves the settings and says so.</p>
+@term ai-ollama-done | The end of a setup with Ollama. There is no key question.
+<p>If Ollama is not running, setup says it cannot reach it and how to start it, and then asks you to type the model name. It tries the check, and if that fails too it asks <em>Save the settings anyway?</em>, so you can set the shell up before the server is up.</p>
+@term ai-setup-ollama | Ollama is not running. Ctrl+C stops with nothing saved.
+<p>Only the address is saved when it is not the default. Write it without a path: for Ollama, <code>base_url</code> must not end in <code>/v1</code>.</p>
+
+<h2>Anthropic</h2>
+<ol>
+<li><strong>Get an API key.</strong> Sign in to the Claude Console (or create an account) and create a key on its <a href="https://platform.claude.com/settings/keys" rel="noopener noreferrer">API keys page</a>; Anthropic's page <a href="https://platform.claude.com/docs/en/get-api-key" rel="noopener noreferrer">Get your Claude API key</a> describes the steps. The key starts with <code>sk-ant-</code> and is shown once: copy it before you close the page. Using a hosted API can cost money; check the provider's pricing first.</li>
+<li><strong>Run <code>omsh ai setup</code></strong> and choose <em>Anthropic</em>. The address is built in (<code>https://api.anthropic.com/v1</code>), so there is no address question.</li>
+<li><strong>Paste the key</strong> at <em>Anthropic API key (what you type is hidden)</em>. Nothing is shown while you type or paste.</li>
+<li><strong>Choose a model</strong> from the list that Anthropic returns for your key, or type a name.</li>
+</ol>
+@term ai-setup-anthropic | The key prompt, then Ctrl+C: nothing was saved.
+<p>The request that checks the key and the model comes next. If the key is not accepted the shell says so and asks for it again, up to three times.</p>
+
+<h2>OpenAI</h2>
+<ol>
+<li><strong>Get an API key</strong> in the OpenAI dashboard; OpenAI's <a href="https://platform.openai.com/docs/quickstart" rel="noopener noreferrer">developer quickstart</a> shows where.</li>
+<li><strong>Run <code>omsh ai setup</code></strong> and choose <em>OpenAI</em>. The address is built in (<code>https://api.openai.com/v1</code>).</li>
+<li><strong>Paste the key</strong> at the hidden prompt, then choose a model.</li>
+</ol>
+@term ai-setup-openai | The key prompt for OpenAI.
+
+<h2>Google Gemini</h2>
+<ol>
+<li><strong>Get an API key</strong> on the <a href="https://aistudio.google.com/apikey" rel="noopener noreferrer">API keys page of Google AI Studio</a>. Google is changing the kind of key AI Studio creates and the rules for using it; its page is the authority on what your key needs. This site's screens, and the shell, were not tried against every kind of Gemini key: if setup says the key is not accepted, check the key's restrictions and billing first.</li>
+<li><strong>Run <code>omsh ai setup</code></strong> and choose <em>Google Gemini</em>. The address is built in (<code>https://generativelanguage.googleapis.com/v1beta</code>).</li>
+<li><strong>Paste the key</strong> at the hidden prompt.</li>
+<li><strong>Choose a model.</strong> The list shows the models that chat in text first. <kbd>Tab</kbd> switches between those and every model the service lists.</li>
+</ol>
+@term ai-setup-gemini | The key prompt for Google Gemini.
+
+<h2>An OpenAI-compatible server</h2>
+<p>LM Studio, llama.cpp's server, vLLM and many others speak the OpenAI protocol. Start the server, then run <code>omsh ai setup</code>, choose <em>OpenAI-compatible server</em> and give its address, for example <code>http://localhost:8080/v1</code>. The key is optional here: press Enter at the key prompt for none.</p>
+<p>A key is sent only to an <code>https://</code> address or to this computer. If the address is plain <code>http://</code> on another machine, setup says that a key would not be sent and asks <em>Continue without a key?</em></p>
+@term ai-setup-compatible | A server on another machine over plain http. A key would not be sent to it.
+<p>If you gave no key and the server then refuses the request, setup says <em>The provider did not accept the key.</em> and asks for one.</p>
+
+<h2>What setup writes, and where</h2>
+<p>At the end, setup says which place took the key and where the settings are. The settings go in the <code>[ai]</code> section of <code>~/.config/oh-my-shell/config.toml</code>; for the Ollama run above:</p>
+<pre class="code"><code>[ai]
+provider = "ollama"
+model = "qwen2.5-coder:7b"</code></pre>
+<p><code>base_url</code> appears only for an address that is not the provider's own, and <code>enabled</code> is set to true if it was false. <strong>Keys are never written to <code>config.toml</code>.</strong> A key goes to the system keyring when there is one, and otherwise to <code>~/.config/oh-my-shell/credentials</code>, a file only you can read; setup tells you which. The details are on <a href="secrets-and-privacy.html">Secrets and privacy</a>. If <code>config.toml</code> cannot be written, setup prints the lines to put in it by hand and the session uses the settings meanwhile.</p>
+<p>HTTPS trusts the system's certificate store. On a machine without <code>ca-certificates</code> the message is <em>TLS certificate or handshake was not accepted</em>. The shell cannot use a proxy for the AI providers.</p>
+
+<h2>Check, switch, remove</h2>
+<div class="tablewrap"><table>
+<thead><tr><th>Command</th><th>What it does</th></tr></thead>
+<tbody>
+<tr><td><code>omsh ai status</code></td><td>Shows the settings and where the key is kept, never the key. The first line is <code>AI: ready</code>, <code>AI: not set up yet (run: omsh ai setup)</code>, <code>AI: off ([ai] enabled = false in config.toml)</code> or <code>AI: off for this session (--no-ai)</code>.</td></tr>
+<tr><td><code>omsh ai test</code></td><td>Sends one small request with the stored key and reports how long it took.</td></tr>
+<tr><td><code>omsh ai setup</code></td><td>Runs the questions again. This is also how you switch providers or models.</td></tr>
+<tr><td><code>omsh ai forget</code></td><td>Removes the stored key of the chosen provider, from the keyring and from the file.</td></tr>
+<tr><td><code>omsh ai details</code></td><td>Shows what the AI calls of this shell session used: tokens, time and context.</td></tr>
+</tbody></table></div>
+@term ai-status-ready | Status and test with a working Ollama.
+@term ai-status | Ollama is not running: test says so and how to start it, and details has nothing to show yet.
+<p><strong>Switching providers.</strong> Run <code>omsh ai setup</code> again and choose another provider. Each provider keeps its own key, so the old key stays where it was until you run <code>omsh ai forget</code> for it (<code>forget</code> acts on the chosen provider, so switch back first if you want to remove the old one). When you run setup for the provider you already use, Enter keeps the current model, and Enter at the key prompt keeps the stored key.</p>
+<p><strong>A locked keyring.</strong> On a desktop whose keyring is locked, setup and <code>test</code> can wait for the desktop's unlock prompt, and <kbd>Ctrl+C</kbd> cannot interrupt that wait.</p>

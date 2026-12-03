@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Turn AI off · Oh My Shell</title>
+<meta name="description" content="Switch the AI layer off for one run or for good, and remove the stored key.">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="fonts/omsh-serif-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/jetbrains-mono-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/site.css">
+<script src="assets/theme.js"></script>
+</head>
+<body class="doc">
+<a class="skip" href="#main">Skip to the content</a>
+<header class="top">
+<button type="button" class="btn icon" id="nav-toggle" aria-controls="sidebar" aria-expanded="false" aria-label="Open the menu" hidden>☰</button>
+<a class="brand" href="index.html"><span class="mark">❯</span><span class="name">Oh My Shell</span><span class="ver">1.1.2</span></a>
+<div class="top-actions">
+<button type="button" class="btn" id="search-open" aria-label="Search the documentation" hidden>Search <kbd>/</kbd></button>
+<button type="button" class="btn" id="theme-toggle" aria-label="Change the theme" hidden>Theme</button>
+<a class="btn" href="https://github.com/imshaid/oh-my-shell/releases">Releases</a>
+<a class="btn" href="https://github.com/imshaid/oh-my-shell">GitHub</a>
+</div>
+</header>
+<div class="progress" id="progress"></div>
+<div class="frame">
+<nav id="sidebar" class="side" aria-label="Documentation">
+<div class="side-group"><p class="side-title">Get started</p><ul>
+<li><a href="quick-start.html">Quick start</a></li>
+<li><a href="install.html">Install</a></li>
+<li><a href="start-modes.html">Start modes</a></li>
+<li><a href="update-and-uninstall.html">Update and uninstall</a></li>
+</ul></div>
+<div class="side-group"><p class="side-title">Using the shell</p><ul>
+<li><a href="language.html">The language</a></li>
+<li><a href="job-control.html">Job control</a></li>
+<li><a href="editor-and-prompt.html">Editor and prompt</a></li>
+<li><a href="history.html">History</a></li>
+<li><a href="views.html">Palette, settings and jobs</a></li>
+<li><a href="notifications.html">Notifications</a></li>
+</ul></div>
+<div class="side-group"><p class="side-title">Safety</p><ul>
+<li><a href="risk-levels.html">Risk levels and the &quot;Run it?&quot; panel</a></li>
+<li><a href="blast-radius.html">Blast radius</a></li>
+<li><a href="trash-and-undo.html">Trash and undo</a></li>
+<li><a href="secrets-and-privacy.html">Secrets and privacy</a></li>
+</ul></div>
+<div class="side-group"><p class="side-title">AI</p><ul>
+<li><a href="overview.html">AI overview</a></li>
+<li><a href="what-is-sent.html">What is sent</a></li>
+<li><a href="setup.html">Set up a provider</a></li>
+<li><a href="asking.html">Asking the AI</a></li>
+<li><a href="plans.html">Plans</a></li>
+<li><a href="turn-off.html" aria-current="page">Turn AI off</a></li>
+</ul></div>
+</nav>
+<main id="main" class="content">
+<article>
+<p class="eyebrow">AI</p>
+<h1>Turn AI off</h1>
+<p class="lede">Switch the AI layer off for one run or for good, and remove the stored key.</p>
+<p>The AI layer is off until you set it up, so if you never run <code>omsh ai setup</code> there is nothing to turn off. After setup, there are three levels of "off".</p>
+
+<h2 id="for-one-run-no-ai">For one run: <code>--no-ai</code><a class="anchor" href="#for-one-run-no-ai" aria-label="Link to this section">#</a></h2>
+<p>Start the shell with <code>oh-my-shell --no-ai</code>. The AI is off for that session only, and nothing is written to the configuration. The <code>?</code> features say so and send nothing, <code>omsh ai setup</code> and the other commands that would use the network are refused, and <code>omsh ai status</code> still works and does not even look in the keyring.</p>
+<figure class="term" data-cols="100" data-rows="12" data-cmds="? list the biggest files here
+omsh ai setup">
+<div class="tbar"><span class="tdots"></span><span class="ttitle">oh-my-shell --no-ai</span><span class="tsize">100 × 12</span></div>
+<pre class="tbody" tabindex="0" aria-label="Terminal: oh-my-shell --no-ai"><span class="r"><span class="f4">~/demo</span> (main*)</span>
+<span class="r t"><span class="p">❯ </span><span class="y">? list the biggest files here</span></span>
+<span class="r">oh-my-shell: ?: AI is off for this session (--no-ai)</span>
+<span class="r"></span>
+<span class="r"><span class="fa">───────────────────────────────────────────────────────────────────────────────────────────────────</span></span>
+<span class="r"><span class="f4">~/demo</span> (main*)                                                                                   <span class="f1">✘ 1</span></span>
+<span class="r t"><span class="p">❯ </span><span class="y"><span class="f2">omsh</span> ai setup</span></span>
+<span class="r">omsh: ai: setup: AI is off for this session (--no-ai)</span>
+<span class="r"></span>
+<span class="r"><span class="fa">───────────────────────────────────────────────────────────────────────────────────────────────────</span></span>
+<span class="r"><span class="f4">~/demo</span> (main*)                                                                                   <span class="f1">✘ 1</span></span>
+<span class="r">❯</span></pre>
+<figcaption>With --no-ai, a ? question and omsh ai setup both stop at once.</figcaption>
+</figure>
+
+<h2 id="for-good-ai-enabled-false">For good: <code>ai.enabled = false</code><a class="anchor" href="#for-good-ai-enabled-false" aria-label="Link to this section">#</a></h2>
+<p>Set <code>enabled = false</code> in the <code>[ai]</code> section of <code>config.toml</code>, or change <code>ai.enabled</code> in the <a href="views.html">settings view</a>. The setting stays and the key stays; nothing is ever sent, and <code>omsh ai status</code> says <code>AI: off ([ai] enabled = false in config.toml)</code>. It applies at the next start of a shell. Run <code>omsh ai setup</code> later and it sets <code>enabled</code> back to true, and tells you it did.</p>
+<pre class="code"><code>[ai]
+enabled = false</code></pre>
+
+<h2 id="remove-the-key">Remove the key<a class="anchor" href="#remove-the-key" aria-label="Link to this section">#</a></h2>
+<p><code>omsh ai forget</code> removes the stored key of the chosen provider from the system keyring and from the credentials file. The provider and model stay in <code>config.toml</code>; <code>omsh ai status</code> then says the key is not stored. A provider that has no key (Ollama) says so and has nothing to remove. If you used several providers, each has its own key: switch to each in turn with <code>omsh ai setup</code> and forget it, or remove the entries by hand.</p>
+
+<h2 id="share-less-instead-of-nothing">Share less instead of nothing<a class="anchor" href="#share-less-instead-of-nothing" aria-label="Link to this section">#</a></h2>
+<p>Each kind of context that goes with a request has its own switch: <code>ai.context.os</code>, <code>ai.context.cwd</code>, <code>ai.context.git</code> and <code>ai.context.recent_commands</code>. See <a href="what-is-sent.html">What is sent</a>.</p>
+
+<h2 id="remove-everything">Remove everything<a class="anchor" href="#remove-everything" aria-label="Link to this section">#</a></h2>
+<p><code>omsh uninstall</code> asks about your configuration, history, trash and keys one at a time. See <a href="update-and-uninstall.html">Update and uninstall</a>.</p>
+</article>
+<nav class="pager" aria-label="Previous and next page">
+<a class="prev" rel="prev" href="plans.html"><span>Previous</span>Plans</a>
+</nav>
+</main>
+<aside class="rail" aria-label="On this page"><p class="rail-title">On this page</p><ul>
+<li class="l2"><a href="#for-one-run-no-ai">For one run: --no-ai</a></li>
+<li class="l2"><a href="#for-good-ai-enabled-false">For good: ai.enabled = false</a></li>
+<li class="l2"><a href="#remove-the-key">Remove the key</a></li>
+<li class="l2"><a href="#share-less-instead-of-nothing">Share less instead of nothing</a></li>
+<li class="l2"><a href="#remove-everything">Remove everything</a></li>
+</ul></aside>
+</div>
+<footer class="foot">
+<div class="prefs" id="prefs"></div>
+<p class="promise">No tracking, no cookies, nothing loaded from another host. If you change them, the theme, the animations and the replay speed are remembered in this browser only (<code>localStorage</code>, the keys <code>omsh-theme</code>, <code>omsh-motion</code> and <code>omsh-speed</code>); nothing is sent anywhere. Without JavaScript every page and every terminal is shown in full.</p>
+<p class="promise">Typefaces: Omsh Serif (a subset of Source Serif 4 by Adobe, renamed as its license asks) and JetBrains Mono, served from this site under the SIL Open Font License (<a href="fonts/LICENSE-Omsh-Serif.txt">Omsh Serif</a>, <a href="fonts/LICENSE-JetBrains-Mono.txt">JetBrains Mono</a>). Oh My Shell is MIT-licensed; <a class="ext" href="https://github.com/imshaid/oh-my-shell">the source is on GitHub</a>.</p>
+</footer>
+<script src="assets/site.js" defer></script>
+</body>
+</html>

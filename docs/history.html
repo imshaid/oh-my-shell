@@ -41,8 +41,19 @@
 <li><a href="views.html">Palette, settings and jobs</a></li>
 <li><a href="notifications.html">Notifications</a></li>
 </ul></div>
-<div class="side-group"><p class="side-title">Help</p><ul>
-<li><a href="review.html">Capture review (temporary)</a></li>
+<div class="side-group"><p class="side-title">Safety</p><ul>
+<li><a href="risk-levels.html">Risk levels and the &quot;Run it?&quot; panel</a></li>
+<li><a href="blast-radius.html">Blast radius</a></li>
+<li><a href="trash-and-undo.html">Trash and undo</a></li>
+<li><a href="secrets-and-privacy.html">Secrets and privacy</a></li>
+</ul></div>
+<div class="side-group"><p class="side-title">AI</p><ul>
+<li><a href="overview.html">AI overview</a></li>
+<li><a href="what-is-sent.html">What is sent</a></li>
+<li><a href="setup.html">Set up a provider</a></li>
+<li><a href="asking.html">Asking the AI</a></li>
+<li><a href="plans.html">Plans</a></li>
+<li><a href="turn-off.html">Turn AI off</a></li>
 </ul></div>
 </nav>
 <main id="main" class="content">
@@ -178,7 +189,7 @@ j -">
 <h2 id="what-is-not-stored">What is not stored<a class="anchor" href="#what-is-not-stored" aria-label="Link to this section">#</a></h2>
 <ul>
 <li>A line that starts with a space. The setting is <code>history.ignore</code>; its default is a single pattern, a space and <code>*</code>. In a pattern, <code>*</code> is any text and <code>?</code> one character, and the whole line must match.</li>
-<li><strong>A line that looks like it holds a secret is never stored</strong>, whatever the settings say. The rules cover assignments to names that end in KEY, TOKEN or SECRET, a <code>password</code> assignment, bearer authorization headers, the key formats of AWS, GitHub, Google, Anthropic and OpenAI, private key blocks, and a user name with a password inside an address. These are the same rules that mask text before anything is sent to an AI.</li>
+<li><strong>A line that looks like it holds a secret is never stored</strong>, whatever the settings say. The rules cover assignments to names that end in KEY, TOKEN or SECRET, a <code>password</code> assignment, bearer authorization headers, the key formats of AWS, GitHub, Google, Anthropic and OpenAI, private key blocks, and a user name with a password inside an address. These are the same rules that mask text before anything is sent to an AI; see <a href="secrets-and-privacy.html">Secrets and privacy</a>.</li>
 <li>Anything, when you start with <code>--no-config</code>: that opens no history file.</li>
 </ul>
 <p>A secret that none of the rules knows can still be stored; <code>history delete ID</code> removes it. A key glued to the end of another word is not recognized.</p>

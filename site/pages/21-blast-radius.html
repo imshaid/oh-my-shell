@@ -1,0 +1,35 @@
+title: Blast radius
+description: How the shell counts what a file command would touch before it asks, and why it says "at least" instead of guessing.
+group: Safety
+---
+<p>A question is easier to answer when it says what is at stake. For commands that act on files, the panel counts what the command would touch before you answer. This count is called the blast radius.</p>
+
+<h2>What is counted</h2>
+<p>For <code>rm</code> (also with a pattern such as <code>*</code>), <code>find</code> with <code>-delete</code>, and recursive <code>chmod</code> and <code>chown</code>, the panel shows:</p>
+<ul>
+<li>the targets, as <code>on:</code>;</li>
+<li>how many files and folders (and links or special files) it would touch, and the size of the file data;</li>
+<li>how many of them are outside the current folder, and how many are owned by someone else (or "none");</li>
+<li>up to five example paths, the shallowest entries of the walk.</li>
+</ul>
+@term runit 1-14 | A small, complete count: nine files and one folder, none outside the current folder, none owned by someone else.
+<p>For <code>find</code>, the number is how much it searches, never how much it would delete, because <code>find</code> removes only what its tests match. A word that is only known when the command runs (<code>$dir</code>, <code>$(...)</code>), a pattern that cannot be expanded and a file that does not exist are listed as <em>not counted</em>. They are not turned into numbers.</p>
+
+<h2>"At least"</h2>
+<p>The count is made by walking the file system, and the walk has two limits. It stops after <code>blast_radius_max_entries</code> entries (default 50,000) or <code>blast_radius_max_ms</code> milliseconds (default 300), whichever comes first. When a limit stops it, every number turns into "at least", and the panel says why. It never prints a number it did not count.</p>
+@term critical 1-7,12-12,14-15 | The walk of rm -rf / stops at the limit and says there is more. The counts of the container this was recorded in are left out; yours would differ.
+<p>The walk runs on a helper thread. If the file system stalls (a dead network mount, for example), the panel still appears at the deadline with the counts so far. The two limits are settings in the <code>[safety]</code> section of <code>config.toml</code>:</p>
+<pre class="code"><code>[safety]
+blast_radius_max_entries = 50000
+blast_radius_max_ms = 300</code></pre>
+
+<h2>Counted now, not later</h2>
+<p>The numbers are of the files as they are when the panel is drawn. For a later step of an AI plan, the files can change before the step runs; the plan panel says <em>counted now, before the steps above have run</em>. See <a href="plans.html">Plans</a>.</p>
+
+<h2>What it does not model</h2>
+<ul>
+<li>Links that a command follows with <code>-L</code> or <code>-follow</code> (<code>chown</code>, <code>chgrp</code> and <code>find</code> say "not counted" for them).</li>
+<li><code>rm -d</code>, <code>find -xdev</code>, <code>-mount</code> and <code>-prune</code>, <code>find -exec sh -c 'rm ...'</code> and <code>rsync --delete</code>.</li>
+<li>Hard links are counted by name, and the size is the apparent size of regular files, not the space used on the disk.</li>
+<li>A folder with millions of names for a pattern such as <code>rm *</code> is expanded on the line you typed, with no time limit, so it can delay the panel.</li>
+</ul>

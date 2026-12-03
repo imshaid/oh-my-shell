@@ -1,0 +1,39 @@
+title: AI overview
+description: What the optional AI layer does, what it never does, and how it stays out of the way until you ask.
+group: AI
+---
+<p>Oh My Shell has an optional AI layer. It is <strong>off until you set it up</strong>, and the shell is fully usable without it. The AI never runs anything on its own: it proposes, you see exactly what it proposes, and nothing runs until you confirm.</p>
+@term ai-not-set-up | Typing a ? question before setup: the shell sends nothing and offers to set up.
+
+<h2>What it does</h2>
+<div class="tablewrap"><table>
+<thead><tr><th>You type</th><th>What happens</th></tr></thead>
+<tbody>
+<tr><td><code>? list the biggest files here</code></td><td>The model proposes a plan of up to 8 steps. You see each command with its explanation and risk, and run it only after you confirm. See <a href="plans.html">Plans</a>.</td></tr>
+<tr><td><code>?? tar -xzf a.tgz</code></td><td>Explains the command, part by part. Nothing runs.</td></tr>
+<tr><td><code>??</code> alone, or <kbd>Alt+?</kbd></td><td>Explains why the last command failed, from the command and its exit status. The error text is not captured, so it is not sent.</td></tr>
+<tr><td><code>ls -l | ? which is the biggest</code></td><td>Runs <code>ls -l</code>, and sends a short, masked piece of its output with your question.</td></tr>
+<tr><td><code>? history what did I run with docker last week</code></td><td>Turns your sentence into a search of the local history. The answer comes from the local database; no history line is sent.</td></tr>
+</tbody></table></div>
+<p>These are described on <a href="asking.html">Asking the AI</a>.</p>
+
+<h2>What it never does</h2>
+<ul>
+<li><strong>It never runs anything unconfirmed.</strong> Every plan needs your confirmation, whatever its risk. A plan step goes through the same parser, <a href="risk-levels.html">safety analyzer</a> and executor as a line you type, and is asked about again if its rating has risen.</li>
+<li><strong>It never starts by itself.</strong> No AI code starts, and no network socket is opened, before your first AI request.</li>
+<li><strong>It never sees your files.</strong> File contents are sent only if you pipe them in with <code>| ?</code>. See <a href="what-is-sent.html">What is sent</a>.</li>
+<li><strong>It never sees your keys.</strong> Anything that looks like a secret is replaced by <code>[MASKED]</code> before a request leaves, and your own API key is kept in the system keyring or in a file only you can read. See <a href="secrets-and-privacy.html">Secrets and privacy</a>.</li>
+<li><strong>It cannot overrule the safety rules.</strong> For a step you did not edit, the higher of the analyzer's level and the model's applies; for a step you edited, the analyzer's alone.</li>
+</ul>
+
+<h2>Choosing where the model runs</h2>
+<p>Five kinds of provider are supported. <a href="setup.html">Set up a provider</a> walks through each.</p>
+<ul>
+<li><strong>Ollama</strong> runs a model on your own computer. It needs no key, and with the address it has by default nothing leaves the machine.</li>
+<li><strong>Anthropic</strong>, <strong>OpenAI</strong> and <strong>Google Gemini</strong> are hosted services. You need an account and an API key from the provider, and your requests go to the provider's servers over https.</li>
+<li>An <strong>OpenAI-compatible server</strong> (LM Studio, llama.cpp, vLLM and the like) at an address you give.</li>
+</ul>
+
+<h2>Checking and turning it off</h2>
+<p><code>omsh ai status</code> shows whether it is ready, and <code>omsh ai test</code> sends one small request. <code>--no-ai</code> turns the AI off for one run, and <code>ai.enabled = false</code> turns it off for good. See <a href="turn-off.html">Turn AI off</a>.</p>
+<p>The model's answers are not guaranteed to be right. A plan shows what it would run; read it. The prompts ask for English answers and plans, and this is not checked.</p>

@@ -7,7 +7,17 @@ use crate::html::{self, Node};
 
 /// Hosts a visible link (`<a href>`) may point to besides the repository. Nothing is ever
 /// loaded from them: scripts, styles, fonts and images come from this site only.
-pub const LINKED_HOSTS: [&str; 0] = [];
+///
+/// - `ollama.com`: the page to download Ollama, linked from the setup page.
+/// - `platform.claude.com`: Anthropic's page for API keys and the instructions for them.
+/// - `platform.openai.com`: OpenAI's quickstart, which says where to create a key.
+/// - `aistudio.google.com`: Google's page for Gemini API keys.
+pub const LINKED_HOSTS: [&str; 4] = [
+    "ollama.com",
+    "platform.claude.com",
+    "platform.openai.com",
+    "aistudio.google.com",
+];
 
 /// The ids of a document.
 fn ids(nodes: &[Node]) -> BTreeSet<String> {

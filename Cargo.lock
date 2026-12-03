@@ -1918,6 +1918,8 @@ dependencies = [
 name = "omsh-site"
 version = "1.1.2"
 dependencies = [
+ "omsh-config",
+ "omsh-safety",
  "omsh-secrets",
  "serde_json",
 ]

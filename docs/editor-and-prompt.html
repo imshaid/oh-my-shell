@@ -41,8 +41,19 @@
 <li><a href="views.html">Palette, settings and jobs</a></li>
 <li><a href="notifications.html">Notifications</a></li>
 </ul></div>
-<div class="side-group"><p class="side-title">Help</p><ul>
-<li><a href="review.html">Capture review (temporary)</a></li>
+<div class="side-group"><p class="side-title">Safety</p><ul>
+<li><a href="risk-levels.html">Risk levels and the &quot;Run it?&quot; panel</a></li>
+<li><a href="blast-radius.html">Blast radius</a></li>
+<li><a href="trash-and-undo.html">Trash and undo</a></li>
+<li><a href="secrets-and-privacy.html">Secrets and privacy</a></li>
+</ul></div>
+<div class="side-group"><p class="side-title">AI</p><ul>
+<li><a href="overview.html">AI overview</a></li>
+<li><a href="what-is-sent.html">What is sent</a></li>
+<li><a href="setup.html">Set up a provider</a></li>
+<li><a href="asking.html">Asking the AI</a></li>
+<li><a href="plans.html">Plans</a></li>
+<li><a href="turn-off.html">Turn AI off</a></li>
 </ul></div>
 </nav>
 <main id="main" class="content">
@@ -174,7 +185,7 @@ false">
 <p><code>prompt.transient = true</code> collapses the prompts of finished lines to a short one.</p>
 
 <h3 id="while-you-type-a-request-to-the-ai">While you type a request to the AI<a class="anchor" href="#while-you-type-a-request-to-the-ai" aria-label="Link to this section">#</a></h3>
-<p>When the line you type is a request to the AI (<code>?</code>, <code>??</code> or <code>| ?</code>), the tag <code>ask AI</code> shows in magenta at the right. It is not shown when the AI is switched off.</p>
+<p>When the line you type is a request to the AI (<code>?</code>, <code>??</code> or <code>| ?</code>), the tag <code>ask AI</code> shows in magenta at the right. It is not shown when the AI is switched off. See <a href="asking.html">Asking the AI</a>.</p>
 
 <h2 id="the-hint-bar">The hint bar<a class="anchor" href="#the-hint-bar" aria-label="Link to this section">#</a></h2>
 <p>One line above the first prompt of a session names the keys worth knowing: <code>? ask AI · Ctrl+P palette · Ctrl+R history · omsh tour</code>, with <code>omsh ai setup</code> added while the AI is not set up. With <code>ui.greeting = "auto"</code>, the default, it is shown for the first five sessions after the welcome and then never. <code>"always"</code> shows it at every start and <code>"never"</code> not at all. It is not shown without the line editor or with <code>--no-config</code>. You can see it above the prompt in the capture on <a href="start-modes.html#when-a-startup-file-is-broken">Start modes</a>.</p>

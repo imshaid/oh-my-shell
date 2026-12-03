@@ -1,0 +1,34 @@
+title: Asking the AI
+description: The five ways to ask: a plan with ?, an explanation with ??, the failure explainer on Alt+?, a question about command output with | ?, and a search of your history with ? history.
+group: AI
+---
+<p>You ask by typing at the normal prompt. When a line begins with <code>?</code>, the header shows an <em>ask AI</em> tag at the right, the line is not highlighted as an unknown command, and it is not parsed as shell syntax, so an apostrophe in <code>? what's here</code> does not wait for a closing quote. Aliases are not replaced in it. Everything on this page needs <a href="setup.html">a provider that is set up</a>.</p>
+<p>The captures here were made with a small local model (Ollama, <code>qwen2.5-coder:7b</code>), in one run. A model's answers differ from run to run and from model to model; treat them as examples of the layout, not of the quality of the answer.</p>
+
+<h2><code>?</code> asks for a plan</h2>
+<p><code>? list the biggest files here</code> asks the model for a plan: up to 8 commands, each with a title, an explanation and a risk word. The plan appears in a panel and nothing runs until you confirm. <a href="plans.html">Plans</a> describes the panel.</p>
+@term ai-plan | A plan of one step.
+<p>If the AI is not set up, the shell offers to set it up, or, if you choose <em>Not now</em>, sends nothing:</p>
+@term ai-not-now | Not now: the question was not sent.
+
+<h2><code>??</code> explains a command</h2>
+<p><code>?? tar -xzf backup.tgz -C /tmp</code> asks the model to explain the command part by part. Nothing runs. The answer is plain text, printed as it arrives, with control characters removed; it is not rendered as Markdown and not colored, because text from a model is never treated as the shell's own.</p>
+@term ai-explain | The answer streams in, then a line with the real time and the tokens the server counted.
+
+<h2><code>??</code> alone and <kbd>Alt+?</kbd> explain a failure</h2>
+<p>After a command fails, and only when a provider is set up, the header of the next prompt shows <code>Alt+? explain</code> before the exit status. Press <kbd>Alt+?</kbd> (or type <code>??</code> on its own) and the model is asked why the last command failed. It is sent the command and its exit status, and the context lines. <strong>The error text is not captured and not sent.</strong> A program writes its errors straight to the terminal, and copying them through a pipe would change how every program behaves, so the shell does not. If you want the model to see the text, run the command again as <code>command 2>&amp;1 | ? why did this fail</code>.</p>
+@term ai-explain-failure 1-14 | After cat missing.txt failed, Alt+? explains it. The shell says what it sent. The model's answer goes on after the rows shown here.
+<p>The hint is not shown after a success, <kbd>Ctrl+C</kbd> or <kbd>Ctrl+Z</kbd>, with <code>--no-ai</code> or <code>ai.enabled = false</code>, in the <code>plain</code> style, or once you have used <kbd>Alt+?</kbd> at that prompt. The <a href="views.html">command palette</a> has the same action, <em>Explain the last failure</em>.</p>
+
+<h2><code>command | ? question</code> asks about output</h2>
+<p>Put <code>| ?</code> after any command. The shell runs the command, reads its standard output, and asks your question about it. The model gets the output with secrets masked and a limit on its size, and a line before the answer says how much was sent.</p>
+@term ai-pipe | The shell says it is sending 45 characters of output, then the answer.
+<p>The output is data, not instructions: the prompt tells the model to ignore any instruction found inside it. The sizes and the way the command is split are on <a href="what-is-sent.html">What is sent</a>. A background process that keeps the pipe open leaves one reader waiting until it ends or the shell exits; the shell itself waits at most 300 ms after the command for more output.</p>
+
+<h2><code>? history</code> searches your history</h2>
+<p><code>? history the commands that failed today</code> turns a sentence into a search of the local history. The model never sees your history and never writes SQL. It gets your request and today's date, and answers with a small filter (words that must all be there, or any of them; only this folder or also the ones below; failed or succeeded; a range of days; how many) that the shell checks field by field and then runs on its own database. The shell prints one line that says, in its own words, what was searched, and then the same listing as <code>history</code>.</p>
+@term ai-history | The search ran locally. No history line was sent.
+<p>The filter has limits: it cannot say "not containing", use a regular expression, a time of day (days only), or an exit code other than failed or succeeded; and it shows 20 commands unless it asks for more, at most 100. A word search ignores the case of A to Z only.</p>
+
+<h2>While it waits</h2>
+<p><code>?</code> blocks the shell until the model answers; a background job's notice appears before the next prompt, as usual. While it waits, one line shows the provider, the model and the real elapsed time (with a turning glyph, unless <code>ui.motion</code> is off or reduced), and the number of characters that have arrived. <kbd>Ctrl+C</kbd> stops the wait. Thinking models can spend the whole answer budget (1,024 tokens for an explanation, 2,048 for a plan) on thinking the shell never shows; then it reports that the model gave no answer.</p>
