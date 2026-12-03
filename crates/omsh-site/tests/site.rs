@@ -1038,3 +1038,82 @@ fn the_selection_uses_the_accent_color_and_a_phone_gets_a_full_width_button() {
         );
     }
 }
+
+// -- regressions found in W6, in a browser -------------------------------------------------------
+
+/// Every `width:` / `height:` of a fixed size over 360 px in the style sheet, without its rule.
+fn fixed_sizes_over(limit: u32, css: &str) -> Vec<String> {
+    let mut found = Vec::new();
+    for (i, _) in css.match_indices("width:") {
+        let before = css[..i].chars().last();
+        if matches!(before, Some('-' | 'a'..='z')) {
+            continue; // max-width, min-width, border-width and the like
+        }
+        let value: String = css[i + 6..]
+            .chars()
+            .take_while(char::is_ascii_digit)
+            .collect();
+        let rest = &css[i + 6 + value.len()..];
+        if rest.starts_with("px") && value.parse::<u32>().is_ok_and(|n| n > limit) {
+            found.push(css[i.saturating_sub(40)..i + 6 + value.len() + 2].to_owned());
+        }
+    }
+    found
+}
+
+/// The cover's glow was 760 px wide: on a 390 px phone the page became 575 px wide (the body's
+/// `overflow-x:hidden` does not stop a phone from zooming out to fit it).
+#[test]
+fn nothing_has_a_fixed_width_wider_than_a_phone() {
+    let css = compact_css();
+    let wide = fixed_sizes_over(360, &css);
+    assert!(wide.is_empty(), "fixed widths over 360 px: {wide:?}");
+    assert!(
+        !fixed_sizes_over(360, "a{max-width:900px;border-width:400px}")
+            .iter()
+            .any(|_| true)
+    );
+    assert_eq!(fixed_sizes_over(360, ".g{width:760px}").len(), 1);
+}
+
+/// The copy button of a code block sits inside the `<pre>`, so reading the text at click time
+/// copied the button's own label too (`... | shCopy`).
+#[test]
+fn a_code_blocks_copy_text_is_read_before_its_button_is_added() {
+    let site_js = without_comments(&scripts().remove(0).1);
+    let block = &site_js[site_js.find("$$('pre.code')").expect("no code-block copy")..];
+    let added = "pre.appendChild(button)";
+    let block = &block[..block.find(added).expect("no button") + added.len()];
+    // Up to the line that adds the button: the one read of the text, and none in the handler.
+    let read_at = block
+        .find("pre.textContent")
+        .expect("the text is not read first");
+    let handler_at = block
+        .find("addEventListener('click'")
+        .expect("no click handler");
+    assert!(
+        read_at < handler_at,
+        "the text is read inside the handler:\n{block}"
+    );
+    assert_eq!(block.matches("pre.textContent").count(), 1, "{block}");
+}
+
+/// On a 390 px phone a table of three or more columns squeezed its text into one or two letters
+/// a line (Configuration, Start modes): such a table now scrolls sideways at a readable width,
+/// and a two-column table lets its first-column code wrap instead.
+#[test]
+fn a_phone_gets_tables_it_can_read() {
+    let css = compact_css();
+    let narrow = css
+        .split("@media(max-width:560px){")
+        .nth(1)
+        .expect("no phone layout");
+    let narrow = &narrow[..narrow.find("@media").unwrap_or(narrow.len())];
+    for needed in [
+        "table:not(:has(th:nth-child(3)))td:first-childcode{white-space:normal}",
+        ".tablewraptable:has(th:nth-child(3)){min-width:640px}",
+        "table:has(th:nth-child(3))code{word-break:normal}",
+    ] {
+        assert!(narrow.contains(needed), "the phone layout has no {needed}");
+    }
+}

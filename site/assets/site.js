@@ -298,11 +298,11 @@
 
   /* ---- copy buttons on code blocks ---- */
   $$('pre.code').forEach(function (pre) {
+    var text = pre.textContent.replace(/\n$/, ''); // read before the button adds its own label
     var button = el('button', 'copy-code', 'Copy');
     button.type = 'button';
     button.setAttribute('aria-label', 'Copy this code');
     button.addEventListener('click', function () {
-      var text = pre.textContent.replace(/\n$/, '');
       Promise.resolve(copyText(text)).then(function (ok) {
         button.textContent = ok ? 'Copied' : 'Press Ctrl+C';
         setTimeout(function () { button.textContent = 'Copy'; }, 1500);
@@ -533,8 +533,9 @@
      ['j / k', 'Next / previous section'], ['r', 'Replay the terminal in view'], ['Esc', 'Close a window or the menu']
     ].forEach(function (pair) {
       var dt = el('dt');
-      pair[0].split(' ').forEach(function (part) {
-        if (part === 'or' || part === '/') dt.appendChild(doc.createTextNode(' ' + part + ' '));
+      pair[0].split(' ').forEach(function (part, i) {
+        // "/" first is the search key itself; between two keys it only separates them.
+        if (part === 'or' || (part === '/' && i > 0)) dt.appendChild(doc.createTextNode(' ' + part + ' '));
         else dt.appendChild(el('kbd', null, part));
       });
       list.appendChild(dt); list.appendChild(el('dd', null, pair[1]));
