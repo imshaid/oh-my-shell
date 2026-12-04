@@ -268,7 +268,7 @@ pub fn cover(facts: &Facts, source: &str, start: &str) -> String {
     out.push_str(&body);
     // The cover says the promise in one line and links to the full note, which every page keeps.
     out.push_str(&format!(
-        "<footer class=\"foot cover-foot\">\n<p class=\"promise\">No tracking, no cookies, nothing loaded from another host. \
+        "<footer class=\"foot cover-foot\">\n<p class=\"young\">Young: a POSIX-compatible subset, and aarch64 was smoke-tested on a CI runner only. <a href=\"{repo}/blob/main/docs/user-guide.md#known-limitations\">The limits</a></p>\n<p class=\"promise\">No tracking, no cookies, nothing loaded from another host. \
 <a href=\"{start}#privacy\">Privacy</a> \u{b7} MIT-licensed \u{b7} <a class=\"ext\" href=\"{repo}\">Source on GitHub</a></p>\n</footer>\n<script src=\"assets/site.js\" defer></script>\n</body>\n</html>\n",
         repo = facts.repo
     ));

@@ -1360,7 +1360,7 @@ fn outside_links_open_in_a_new_tab_and_inside_links_stay() {
 }
 
 /// The gaps between the blocks of the cover come from one scale (8, 16, 24, 32, 48, 64 px),
-/// so the list, the "Young" line and the footer are spaced by the same few steps.
+/// so the headline, the install box, the list and the footer are spaced by the same few steps.
 #[test]
 fn the_cover_spacing_comes_from_one_scale() {
     let css = compact_css();
@@ -1376,7 +1376,7 @@ fn the_cover_spacing_comes_from_one_scale() {
     }
     let cover = &css
         [css.find("body.cover{").expect("no cover rules")..css.find("@keyframesblink").unwrap()];
-    for selector in [".install{", ".claims{", ".young{", ".cover-foot{", ".hero{"] {
+    for selector in [".install{", ".claims{", ".cover-foot{", ".hero{"] {
         let rule = &cover[cover
             .find(selector)
             .unwrap_or_else(|| panic!("no {selector}"))..];
