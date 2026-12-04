@@ -228,14 +228,14 @@ body.doc .foot{max-width:none;margin-left:var(--side-w);display:grid;grid-templa
 body.cover{min-height:100vh;display:flex;flex-direction:column}
 .cover .top{position:relative;height:auto;padding:var(--s3) var(--gutter) 0;max-width:var(--page);width:100%;margin:0 auto;background:none;border-bottom:0}
 .cover .top-actions{margin-left:auto}
-.hero{--gap:var(--s5);flex:1;width:100%;max-width:var(--page);margin:0 auto;padding:var(--gap) var(--gutter) var(--s5);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}
+.hero{flex:1;width:100%;max-width:var(--page);margin:0 auto;padding:var(--s5) var(--gutter);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}
 .hero h1{margin:0;max-width:15em;font-size:clamp(2.5rem,5.2vw,4.2rem);line-height:1.04;font-weight:600;letter-spacing:-.03em;text-wrap:balance}
 .mask{display:inline-block;overflow:hidden;vertical-align:top;padding-bottom:.14em;margin-bottom:-.14em}
 .wi{display:inline-block;animation:rise .6s var(--ease) both}
 .w1{animation-delay:.04s}.w2{animation-delay:.12s}.w3{animation-delay:.2s}.w4{animation-delay:.28s}.w5{animation-delay:.36s}
 .dg{color:var(--danger)}
 .hero .lead{margin:var(--s3) 0 0;max-width:38rem;font-size:1.2rem;line-height:1.6;color:var(--muted)}
-.install{width:100%;max-width:56rem;margin-top:var(--gap);text-align:left}
+.install{width:100%;max-width:56rem;margin-top:var(--s5);text-align:left}
 .barwrap{position:relative}
 .bar{position:relative;display:flex;align-items:stretch;border:1px solid var(--line2);border-radius:var(--r);background:var(--surface);transition:border-color var(--t-fast) var(--ease),background var(--t-med) var(--ease)}
 .bar:has(.cbtn.ok){border-color:var(--ok);background:color-mix(in srgb,var(--ok) 7%,var(--surface))}
@@ -260,7 +260,7 @@ body.cover{min-height:100vh;display:flex;flex-direction:column}
 .cbtn.fail{color:var(--danger)}
 .chk{stroke-dasharray:20;stroke-dashoffset:20;animation:draw .3s .04s var(--ease) forwards}
 .req{margin:var(--s2) 0 0;font-size:14.5px;color:var(--muted);text-align:center}
-.claims{width:100%;max-width:56rem;list-style:none;margin:var(--gap) 0 0;padding:var(--s3) 0 0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));column-gap:var(--s5);border-top:1px solid var(--border);text-align:left}
+.claims{width:100%;max-width:56rem;list-style:none;margin:var(--s6) 0 0;padding:var(--s3) 0 0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));column-gap:var(--s5);border-top:1px solid var(--border);text-align:left}
 .claims li{margin:0}
 .claims h2{margin:0 0 var(--s1);font-size:1rem;line-height:1.5;letter-spacing:0}
 .claims p{margin:0;font-size:.9rem;line-height:1.6;color:var(--muted)}
@@ -287,13 +287,6 @@ body.cover{min-height:100vh;display:flex;flex-direction:column}
   .line{-webkit-mask-image:linear-gradient(to right,#000 calc(100% - 36px),transparent);mask-image:linear-gradient(to right,#000 calc(100% - 36px),transparent)}
   .line::after{content:"";flex:none;width:36px}
   .cbtn{width:100%;height:46px;border-left:0;border-top:1px solid var(--line2)}
-}
-/* A tall window: the three gaps above the last line (above the headline, before the install box,
-   before the claims) share the height the content does not need, up to 200 px each; the space under
-   the last line stays at 48 px, so the footer never floats away from it. 618px is the height of the
-   header, the content without those gaps, the 48 px under it and the footer. */
-@media (min-width:961px) and (min-height:760px){
-  .hero{--gap:clamp(var(--s5),calc((100vh - 618px) / 3),200px)}
 }
 @media (max-width:960px){
   .cover .top,.hero,.cover-foot{padding-left:var(--s3);padding-right:var(--s3)}
