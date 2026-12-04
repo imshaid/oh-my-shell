@@ -2,8 +2,10 @@
 //! `.deb`, not `install.sh`, not `cargo install`. This holds as long as (1) nothing depends on it,
 //! (2) every release command names `-p omsh-cli` and a fixed list of files, and (3) the crate is
 //! `publish = false` and takes its version from the workspace (the release tag check reads that).
-//! These tests keep all three true. They use `cargo metadata --locked --offline`, so they also run
-//! in the job with the network off.
+//! These tests keep all three true. They use `cargo metadata --locked --offline --filter-platform
+//! <this machine>`, so they also run in the job with the network off: without the filter cargo
+//! wants the manifest of every crate in the lock file, including the ones only other platforms use
+//! (`android_system_properties`), and a runner has downloaded only what a Linux build needs.
 
 #![allow(
     clippy::unwrap_used,
@@ -25,10 +27,34 @@ fn read(path: &str) -> String {
         .unwrap_or_else(|error| panic!("cannot read {path}: {error}"))
 }
 
+/// The target triple this test runs on, as `rustc -vV` names it.
+fn host_triple() -> String {
+    let rustc = std::env::var("RUSTC").unwrap_or_else(|_| "rustc".to_owned());
+    let output = Command::new(rustc)
+        .arg("-vV")
+        .output()
+        .expect("rustc did not start");
+    assert!(output.status.success(), "rustc -vV failed");
+    String::from_utf8(output.stdout)
+        .expect("rustc -vV is not text")
+        .lines()
+        .find_map(|line| line.strip_prefix("host: "))
+        .expect("rustc -vV names no host")
+        .to_owned()
+}
+
 fn metadata() -> serde_json::Value {
     let cargo = std::env::var("CARGO").unwrap_or_else(|_| "cargo".to_owned());
     let output = Command::new(cargo)
-        .args(["metadata", "--locked", "--offline", "--format-version", "1"])
+        .args([
+            "metadata",
+            "--locked",
+            "--offline",
+            "--filter-platform",
+            &host_triple(),
+            "--format-version",
+            "1",
+        ])
         .current_dir(root())
         .output()
         .expect("cargo metadata did not start");
