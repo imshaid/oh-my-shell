@@ -235,6 +235,11 @@ body.cover{min-height:100vh;display:flex;flex-direction:column}
 .w1{animation-delay:.04s}.w2{animation-delay:.12s}.w3{animation-delay:.2s}.w4{animation-delay:.28s}.w5{animation-delay:.36s}
 .dg{color:var(--danger)}
 .hero .lead{margin:var(--s4) 0 0;max-width:38rem;font-size:1.2rem;line-height:1.6;color:var(--muted)}
+.actions{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:var(--s1) var(--s4);margin:var(--s4) 0 0}
+.actions .primary{display:inline-flex;align-items:center;min-height:44px;padding:0 22px;border-radius:var(--r);background:var(--accent);color:var(--accent-ink);font-size:1.02rem;font-weight:600;text-decoration:none;transition:background var(--t-fast) var(--ease)}
+.actions .primary:hover{background:var(--accent-strong);color:var(--accent-ink)}
+.actions .plain{color:var(--head);font-size:1.02rem;text-decoration:none;transition:color var(--t-fast) var(--ease)}
+.actions .plain:hover{color:var(--accent)}
 .install{width:100%;max-width:56rem;margin-top:var(--s4);text-align:left}
 .barwrap{position:relative}
 .bar{position:relative;display:flex;align-items:stretch;border:1px solid var(--line2);border-radius:var(--r);background:var(--surface);transition:border-color var(--t-fast) var(--ease),background var(--t-med) var(--ease)}

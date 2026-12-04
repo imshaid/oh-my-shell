@@ -1256,14 +1256,17 @@ fn the_current_page_has_one_marker_in_the_side_navigation() {
 
 // -- regressions of the cover polish ---------------------------------------------------------------
 
-/// The cover is one quiet centered column, as the first site was: headline, one sentence, the
-/// install box, three claims. No terminal and no buttons on it (the docs pages have the terminals),
-/// and the footer sits at the bottom of the window, so there is no empty strip under it.
+/// The cover is one quiet centered column, as the first site was: headline, one sentence, two
+/// buttons ("Read the docs" and "Quick start", which goes to the install steps), the install box,
+/// three claims. No terminal on it (the docs pages have the terminals), and the footer sits at the
+/// bottom of the window, so there is no empty strip under it.
 #[test]
 fn the_cover_is_one_quiet_centered_column_with_no_empty_strip_at_the_bottom() {
     let raw = read(&docs().join("index.html"));
     assert!(!raw.contains("<figure"), "the cover has a terminal");
-    assert!(!raw.contains("class=\"actions\""), "the cover has buttons");
+    assert!(raw.contains(
+        "<p class=\"actions\"><a class=\"primary\" href=\"quick-start.html\">Read the docs</a><a class=\"plain\" href=\"quick-start.html#install\">Quick start"
+    ));
     let css = compact_css();
     assert!(css.contains(
         ".hero{flex:1;width:100%;max-width:var(--page);margin:0auto;padding:var(--s5)var(--gutter);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}"
@@ -1376,7 +1379,13 @@ fn the_cover_spacing_comes_from_one_scale() {
     }
     let cover = &css
         [css.find("body.cover{").expect("no cover rules")..css.find("@keyframesblink").unwrap()];
-    for selector in [".install{", ".claims{", ".cover-foot{", ".hero{"] {
+    for selector in [
+        ".install{",
+        ".claims{",
+        ".cover-foot{",
+        ".hero{",
+        ".actions{",
+    ] {
         let rule = &cover[cover
             .find(selector)
             .unwrap_or_else(|| panic!("no {selector}"))..];
