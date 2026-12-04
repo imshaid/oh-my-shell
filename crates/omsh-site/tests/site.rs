@@ -1266,9 +1266,14 @@ fn the_cover_is_one_quiet_centered_column_with_no_empty_strip_at_the_bottom() {
     assert!(!raw.contains("class=\"actions\""), "the cover has buttons");
     let css = compact_css();
     assert!(css.contains(
-        ".hero{flex:1;width:100%;max-width:var(--page);margin:0auto;padding:var(--s5)var(--gutter);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}"
+        ".hero{--gap:var(--s5);flex:1;width:100%;max-width:var(--page);margin:0auto;padding:var(--gap)var(--gutter)var(--s5);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}"
     ));
     assert!(css.contains("body.cover{min-height:100vh;display:flex;flex-direction:column}"));
+    // A tall window: the spare height goes into the gaps above the last line (capped), and the
+    // space under the last line stays fixed, so the footer does not float away from it.
+    assert!(css.contains(
+        "@media(min-width:961px)and(min-height:760px){.hero{--gap:clamp(var(--s5),calc((100vh-618px)/3),200px)}"
+    ));
     assert!(
         !css.contains("grid-template-areas"),
         "the cover grid is back"
@@ -1382,7 +1387,7 @@ fn the_cover_spacing_comes_from_one_scale() {
             .unwrap_or_else(|| panic!("no {selector}"))..];
         let rule = &rule[..rule.find('}').unwrap()];
         assert!(
-            rule.contains("var(--s"),
+            rule.contains("var(--s") || rule.contains("var(--gap)"),
             "{selector} does not use the scale: {rule}"
         );
     }
