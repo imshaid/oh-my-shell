@@ -223,31 +223,25 @@ body.doc .foot{max-width:none;margin-left:var(--side-w);display:grid;grid-templa
 .keys dd{margin:0;color:var(--muted)}
 .toast{position:fixed;left:50%;bottom:22px;z-index:90;transform:translateX(-50%);padding:9px 16px;border-radius:var(--r);background:var(--head);color:var(--bg);font-size:15px}
 
-/* ---- Cover: one grid, one spacing scale (8, 16, 24, 32, 48, 64), nothing that moves on hover ---- */
+/* ---- Cover: one centered column, like the first site; the footer sits at the bottom of the window,
+   so there is no empty strip under it. Spacing from one scale (8, 16, 24, 32, 48, 64); nothing moves on hover ---- */
 body.cover{min-height:100vh;display:flex;flex-direction:column}
 .cover .top{position:relative;height:auto;padding:var(--s3) var(--gutter) 0;max-width:var(--page);width:100%;margin:0 auto;background:none;border-bottom:0}
 .cover .top-actions{margin-left:auto}
-.hero{flex:none;width:100%;max-width:var(--page);margin:0 auto;padding:var(--s5) var(--gutter) 0;display:grid;align-content:start;grid-template-columns:minmax(0,5fr) minmax(0,7fr);column-gap:var(--s5);grid-template-areas:"pitch term" "install install" "claims claims" "young young"}
-.pitch{grid-area:pitch;align-self:center}
-.hero>.term{grid-area:term;align-self:center;margin:0}
-.hero h1{margin:0;font-size:clamp(2.5rem,3.9vw,3.6rem);line-height:1.04;font-weight:600;letter-spacing:-.03em;text-wrap:balance}
+.hero{flex:1;width:100%;max-width:var(--page);margin:0 auto;padding:var(--s5) var(--gutter);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}
+.hero h1{margin:0;max-width:15em;font-size:clamp(2.5rem,5.2vw,4.2rem);line-height:1.04;font-weight:600;letter-spacing:-.03em;text-wrap:balance}
 .mask{display:inline-block;overflow:hidden;vertical-align:top;padding-bottom:.14em;margin-bottom:-.14em}
 .wi{display:inline-block;animation:rise .6s var(--ease) both}
 .w1{animation-delay:.04s}.w2{animation-delay:.12s}.w3{animation-delay:.2s}.w4{animation-delay:.28s}.w5{animation-delay:.36s}
 .dg{color:var(--danger)}
-.hero .lead{margin:var(--s3) 0 0;max-width:30rem;font-size:1.2rem;line-height:1.55;color:var(--muted)}
-.actions{display:flex;flex-wrap:wrap;align-items:center;gap:var(--s1) var(--s4);margin:var(--s4) 0 0}
-.actions .primary{display:inline-flex;align-items:center;min-height:44px;padding:0 22px;border-radius:var(--r);background:var(--accent);color:var(--accent-ink);font-size:1.02rem;font-weight:600;text-decoration:none;transition:background var(--t-fast) var(--ease)}
-.actions .primary:hover{background:var(--accent-strong);color:var(--accent-ink)}
-.actions .plain{color:var(--head);font-size:1.02rem;text-decoration:none;transition:color var(--t-fast) var(--ease)}
-.actions .plain:hover{color:var(--accent)}
-.install{grid-area:install;margin-top:var(--s5)}
+.hero .lead{margin:var(--s3) 0 0;max-width:38rem;font-size:1.2rem;line-height:1.6;color:var(--muted)}
+.install{width:100%;max-width:56rem;margin-top:var(--s5);text-align:left}
+.barwrap{position:relative}
 .bar{position:relative;display:flex;align-items:stretch;border:1px solid var(--line2);border-radius:var(--r);background:var(--surface);transition:border-color var(--t-fast) var(--ease),background var(--t-med) var(--ease)}
-.bar:hover{border-color:var(--muted)}
 .bar:has(.cbtn.ok){border-color:var(--ok);background:color-mix(in srgb,var(--ok) 7%,var(--surface))}
 .bar:has(.cbtn.fail){border-color:var(--danger)}
-.spot{display:none;position:absolute;inset:-1px;border-radius:var(--r);pointer-events:none;padding:1px;opacity:0;background:radial-gradient(200px circle at var(--mx,50%) var(--my,50%),var(--accent),transparent 70%);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);mask-composite:exclude;transition:opacity var(--t-med) var(--ease)}
-@media (hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference){:root:not([data-motion=off]) .spot{display:block}:root:not([data-motion=off]) .bar:hover .spot{opacity:.7}}
+.spot{display:none;position:absolute;inset:-1px;border-radius:calc(var(--r) + 1px);pointer-events:none;padding:1px;opacity:0;background:radial-gradient(240px circle at var(--mx,50%) var(--my,50%),var(--accent),transparent 65%);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);mask-composite:exclude;transition:opacity var(--t-med) var(--ease)}
+@media (hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference){:root:not([data-motion=off]) .spot{display:block}:root:not([data-motion=off]) .barwrap:hover .spot{opacity:1}}
 .line{position:relative;flex:1;border-radius:var(--r) 0 0 var(--r);min-width:0;padding:var(--s2) var(--s3);font-family:var(--mono);font-size:13px;line-height:1.5;display:flex;align-items:center;overflow-x:auto;scrollbar-width:none}
 .line::-webkit-scrollbar{display:none}
 .line .p{color:var(--accent);user-select:none;margin-right:10px}
@@ -256,7 +250,7 @@ body.cover{min-height:100vh;display:flex;flex-direction:column}
 .cbtn{position:relative;flex:none;width:112px;border-radius:0 var(--r) var(--r) 0;display:inline-flex;align-items:center;justify-content:center;gap:7px;border:0;border-left:1px solid var(--line2);background:none;color:var(--muted);font-family:var(--serif);font-size:15px;line-height:1;cursor:pointer;transition:color var(--t-fast) var(--ease),background var(--t-fast) var(--ease)}
 .cbtn[hidden]{display:none}
 .cbtn:hover,.cbtn:focus-visible{color:var(--head);background:var(--raised)}
-.cbtn:focus-visible{outline-offset:-3px}
+.cbtn:focus-visible{outline:0}
 .cbtn svg{display:block;flex:none}
 .cbtn .s-idle{display:inline-flex;align-items:center;gap:7px}
 .cbtn .s-ok,.cbtn .s-fail{display:none}
@@ -265,13 +259,14 @@ body.cover{min-height:100vh;display:flex;flex-direction:column}
 .cbtn.ok{color:var(--ok)}
 .cbtn.fail{color:var(--danger)}
 .chk{stroke-dasharray:20;stroke-dashoffset:20;animation:draw .3s .04s var(--ease) forwards}
-.req{margin:var(--s2) 0 0;font-size:14.5px;color:var(--muted)}
-.claims{grid-area:claims;list-style:none;margin:var(--s5) 0 0;padding:var(--s3) 0 0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));column-gap:var(--s5);border-top:1px solid var(--border)}
+.req{margin:var(--s2) 0 0;font-size:14.5px;color:var(--muted);text-align:center}
+.claims{width:100%;max-width:56rem;list-style:none;margin:var(--s6) 0 0;padding:var(--s3) 0 0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));column-gap:var(--s5);border-top:1px solid var(--border);text-align:left}
 .claims li{margin:0}
-.claims h2{margin:0 0 var(--s1);font-size:1.05rem;line-height:1.5;letter-spacing:0}
-.claims p{margin:0;line-height:1.55;color:var(--muted)}
-.young{grid-area:young;margin:var(--s3) 0 0;font-size:14.5px;color:var(--muted)}
-.cover-foot{max-width:var(--page);width:100%;margin:var(--s5) auto 0;padding:0 var(--gutter) var(--s4);border-top:0}
+.claims h2{margin:0 0 var(--s1);font-size:1rem;line-height:1.5;letter-spacing:0}
+.claims p{margin:0;font-size:.9rem;line-height:1.6;color:var(--muted)}
+.claims code{white-space:nowrap;font-size:.82rem}
+.young{width:100%;max-width:56rem;margin:var(--s3) 0 0;font-size:14.5px;color:var(--muted);text-align:left}
+.cover-foot{max-width:var(--page);width:100%;margin:0 auto;padding:0 var(--gutter) var(--s4);border-top:0}
 .cover-foot .promise{max-width:none;margin:0;padding-top:var(--s3);border-top:1px solid var(--border)}
 
 @keyframes blink{50%{opacity:0}}
@@ -284,12 +279,6 @@ body.cover{min-height:100vh;display:flex;flex-direction:column}
 ::view-transition-old(root),::view-transition-new(root){animation:none;mix-blend-mode:normal}
 ::view-transition-group(nav-mark){animation-duration:var(--t-med);animation-timing-function:var(--ease)}
 
-@media (max-width:1100px){
-  .hero{grid-template-columns:minmax(0,1fr);grid-template-areas:"pitch" "install" "term" "claims" "young";row-gap:0}
-  .hero>.term{margin-top:var(--s6)}
-  .pitch{align-self:start}
-  .install{margin-top:var(--s5)}
-}
 @media (max-width:820px){
   .claims{grid-template-columns:minmax(0,1fr);row-gap:var(--s3)}
 }
@@ -301,7 +290,6 @@ body.cover{min-height:100vh;display:flex;flex-direction:column}
 }
 @media (max-width:960px){
   .cover .top,.hero,.cover-foot{padding-left:var(--s3);padding-right:var(--s3)}
-  .hero{padding-top:var(--s5)}
 }
 @media (max-width:560px){
   body{font-size:17px}

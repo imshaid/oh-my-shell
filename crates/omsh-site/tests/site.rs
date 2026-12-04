@@ -1256,28 +1256,23 @@ fn the_current_page_has_one_marker_in_the_side_navigation() {
 
 // -- regressions of the cover polish ---------------------------------------------------------------
 
-/// The cover shows what the shell does: a real terminal, replaying the recording of the safety
-/// panel for `rm -rf build`, in the same grid as the headline. It is quiet: the title only, no
-/// size, no caption, and the script gives it no controls and plays it again and again.
+/// The cover is one quiet centered column, as the first site was: headline, one sentence, the
+/// install box, three claims. No terminal and no buttons on it (the docs pages have the terminals),
+/// and the footer sits at the bottom of the window, so there is no empty strip under it.
 #[test]
-fn the_cover_shows_the_run_it_panel_in_a_quiet_looping_terminal_beside_the_headline() {
+fn the_cover_is_one_quiet_centered_column_with_no_empty_strip_at_the_bottom() {
     let raw = read(&docs().join("index.html"));
-    assert_eq!(raw.matches("<figure class=\"term loop\"").count(), 1);
-    assert!(raw.contains("<div class=\"tbar\"><span class=\"ttitle\">Run it?</span></div>"));
-    assert!(!raw.contains("figcaption") && !raw.contains("tsize"));
-    assert!(raw.contains("data-cmds=\"rm -rf build\""));
-    assert!(raw.contains("<div class=\"pitch\">"));
+    assert!(!raw.contains("<figure"), "the cover has a terminal");
+    assert!(!raw.contains("class=\"actions\""), "the cover has buttons");
     let css = compact_css();
     assert!(css.contains(
-        "grid-template-areas:\"pitchterm\"\"installinstall\"\"claimsclaims\"\"youngyoung\""
+        ".hero{flex:1;width:100%;max-width:var(--page);margin:0auto;padding:var(--s5)var(--gutter);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}"
     ));
-    // The docs pages keep their controls: the script adds them unless the figure is a loop.
-    let js = without_comments(&scripts().remove(0).1);
-    assert!(js.contains("if (!this.loop) bar.appendChild(ctl);"));
-    assert!(js.contains("if (this.loop) this.again("));
-    for name in page_names().into_iter().filter(|n| n != "index.html") {
-        assert!(!read(&docs().join(&name)).contains("term loop"), "{name}");
-    }
+    assert!(css.contains("body.cover{min-height:100vh;display:flex;flex-direction:column}"));
+    assert!(
+        !css.contains("grid-template-areas"),
+        "the cover grid is back"
+    );
 }
 
 /// The three claims sit side by side, one column each, and stack on a narrow window.
@@ -1290,24 +1285,36 @@ fn the_three_claims_are_three_columns_that_stack_on_a_narrow_window() {
     assert!(css.contains("@media(max-width:820px){.claims{grid-template-columns:minmax(0,1fr)"));
 }
 
-/// The install bar has a light that follows the pointer, as the first site had: a one pixel ring
-/// at the border, only with a mouse (not on touch), only when motion is allowed (not under
-/// `prefers-reduced-motion` and not when the visitor turned animations off).
+/// The install box has the light that follows the pointer, as on the first site: a one pixel ring
+/// just outside the border (240 px light, fully lit while the pointer is over the box), only with a
+/// mouse (not on touch), only when motion is allowed (not under `prefers-reduced-motion` and not
+/// when the visitor turned animations off). The box has no hover or focus border of its own.
 #[test]
 fn the_install_bar_light_follows_a_mouse_only_when_motion_is_allowed() {
     let raw = read(&docs().join("index.html"));
-    assert!(raw.contains("<div class=\"spot\" id=\"spot\"></div>"));
+    assert!(raw.contains(
+        "<div class=\"barwrap\" id=\"barwrap\">\n<div class=\"spot\" id=\"spot\"></div>"
+    ));
     let css = compact_css();
     assert!(
         css.contains(".spot{display:none;"),
         "it is off unless a media query turns it on"
     );
     assert!(css.contains(
-        "@media(hover:hover)and(pointer:fine)and(prefers-reduced-motion:no-preference){:root:not([data-motion=off]).spot{display:block}"
+        "@media(hover:hover)and(pointer:fine)and(prefers-reduced-motion:no-preference){:root:not([data-motion=off]).spot{display:block}:root:not([data-motion=off]).barwrap:hover.spot{opacity:1}}"
     ));
     assert!(css.contains(
-        "radial-gradient(200pxcircleatvar(--mx,50%)var(--my,50%),var(--accent),transparent70%)"
+        "radial-gradient(240pxcircleatvar(--mx,50%)var(--my,50%),var(--accent),transparent65%)"
     ));
+    for border in [
+        ".bar:hover",
+        ".bar:focus",
+        ".bar:focus-within",
+        ".bar:focus-visible",
+    ] {
+        assert!(!css.contains(border), "the install box has a {border} rule");
+    }
+    assert!(css.contains(".cbtn:focus-visible{outline:0}"));
     let js = without_comments(&scripts().remove(0).1);
     assert!(js.contains("(hover: hover) and (pointer: fine)"));
     assert!(js.contains("if (!motionOn()) return;"));
@@ -1369,14 +1376,7 @@ fn the_cover_spacing_comes_from_one_scale() {
     }
     let cover = &css
         [css.find("body.cover{").expect("no cover rules")..css.find("@keyframesblink").unwrap()];
-    for selector in [
-        ".install{",
-        ".claims{",
-        ".young{",
-        ".cover-foot{",
-        ".hero{",
-        ".actions{",
-    ] {
+    for selector in [".install{", ".claims{", ".young{", ".cover-foot{", ".hero{"] {
         let rule = &cover[cover
             .find(selector)
             .unwrap_or_else(|| panic!("no {selector}"))..];
@@ -1398,14 +1398,13 @@ fn the_cover_spacing_comes_from_one_scale() {
     }
 }
 
-/// The install bar answers the pointer and a copy with colors only, like the copy button of a
-/// code block: a stronger border on hover, a green border and "Copied" after a copy. The sweep
-/// stays gone (the pointer light has its own test).
+/// The install bar answers a copy with colors only, like the copy button of a code block: a green
+/// border and "Copied". It has no hover border (the pointer light has its own test); the code blocks
+/// keep theirs. The sweep stays gone.
 #[test]
 fn the_install_bar_and_the_code_blocks_give_the_same_quiet_feedback() {
     let css = compact_css();
     for rule in [
-        ".bar:hover{border-color:var(--muted)}",
         ".bar:has(.cbtn.ok){border-color:var(--ok)",
         ".codebox:hover{border-color:var(--muted)}",
         ".codebox:has(.copy-code.ok){border-color:var(--ok)}",

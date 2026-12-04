@@ -11,25 +11,21 @@
 </header>
 
 <main id="main" class="hero">
-<div class="pitch">
 <h1><span class="mask"><span class="wi w1">Asks</span></span> <span class="mask"><span class="wi w2">before</span></span> <span class="mask"><span class="wi w3">the</span></span> <span class="mask"><span class="wi dg w4">dangerous</span></span> <span class="mask"><span class="wi w5">ones.</span></span></h1>
 
 <p class="lead">A Linux shell written in Rust. It reads each line before it runs. For the dangerous ones, it shows what would be touched and waits for you.</p>
 
-<p class="actions"><a class="primary" href="{{start}}">Read the docs</a><a class="plain" href="{{start}}">Quick start <span aria-hidden="true">→</span></a></p>
-</div>
-
-@term runit loop
-
 <div class="install">
-<div class="bar" id="bar">
+<div class="barwrap" id="barwrap">
 <div class="spot" id="spot"></div>
+<div class="bar" id="bar">
 <div class="line"><span class="p">$</span><span class="cmd" id="cmd">{{install}}<span class="cur"></span></span></div>
 <button type="button" class="cbtn" id="copy" hidden aria-label="Copy the install command">
 <span class="s-idle"><svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="5.5" y="5.5" width="8" height="8" rx="1.5"/><path d="M10.5 3.5V3a1.5 1.5 0 0 0-1.5-1.5H3A1.5 1.5 0 0 0 1.5 3v6A1.5 1.5 0 0 0 3 10.5h.5"/></svg>Copy</span>
 <span class="s-ok"><svg class="chk" width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 8.5l3.2 3.2L13 4.8"/></svg>Copied</span>
 <span class="s-fail">Ctrl+C</span>
 </button>
+</div>
 </div>
 <p class="req">Linux, x86_64 or aarch64, glibc 2.35 or newer</p>
 </div>

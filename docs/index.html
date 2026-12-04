@@ -26,41 +26,21 @@
 </header>
 
 <main id="main" class="hero">
-<div class="pitch">
 <h1><span class="mask"><span class="wi w1">Asks</span></span> <span class="mask"><span class="wi w2">before</span></span> <span class="mask"><span class="wi w3">the</span></span> <span class="mask"><span class="wi dg w4">dangerous</span></span> <span class="mask"><span class="wi w5">ones.</span></span></h1>
 
 <p class="lead">A Linux shell written in Rust. It reads each line before it runs. For the dangerous ones, it shows what would be touched and waits for you.</p>
 
-<p class="actions"><a class="primary" href="quick-start.html">Read the docs</a><a class="plain" href="quick-start.html">Quick start <span aria-hidden="true">→</span></a></p>
-</div>
-
-<figure class="term loop" data-cols="100" data-rows="14" data-cmds="rm -rf build">
-<div class="tbar"><span class="ttitle">Run it?</span></div>
-<pre class="tbody" tabindex="0" aria-label="Terminal: Run it?"><span class="r"><span class="f4">~/demo</span> (main*)</span>
-<span class="r t"><span class="p">❯ </span><span class="y"><span class="f2">rm</span> <span class="f6">-rf</span> <span class="ul">build</span></span></span>
-<span class="r"><span class="f1">╭─</span> Run it? <span class="f1">────────────────────────────────────────────────────────────────────────────────────────</span></span>
-<span class="r">│ this command is <span class="f1">dangerous</span>:</span>
-<span class="r"><span class="f1">│</span> rm -rf build</span>
-<span class="r"><span class="f1">│</span> - Deletes files without asking, and folders with everything in them. This cannot be undone,</span>
-<span class="r"><span class="f1">│</span>   unless you choose Move to trash.</span>
-<span class="r"><span class="f1">│</span>     on: <span class="f6">build</span></span>
-<span class="r"><span class="f1">│</span>     touches 9 files and 1 folder (1.4 MiB of file data)</span>
-<span class="r"><span class="f1">│</span>     none outside the current folder; none owned by someone else</span>
-<span class="r"><span class="f1">│</span>     for example: build, build/obj1.o, build/obj2.o, build/obj3.o, build/obj4.o</span>
-<span class="r"><span class="f1">│</span></span>
-<span class="r"><span class="f1">│</span> [Move <span class="ul">t</span>o trash]  [Run an<span class="ul">y</span>way]  <span class="fk bk"> Ca</span><span class="fk bk ul">n</span><span class="fk bk">cel</span></span>
-<span class="r"><span class="f1">╰─</span> <span class="f6">←→↑↓</span> move<span class="fa"> · </span><span class="f6">Enter</span> choose<span class="fa"> · </span><span class="f6">Esc</span> cancel <span class="f1">──────────────────────────────────────────────────────────</span></span></pre>
-</figure>
-
 <div class="install">
-<div class="bar" id="bar">
+<div class="barwrap" id="barwrap">
 <div class="spot" id="spot"></div>
+<div class="bar" id="bar">
 <div class="line"><span class="p">$</span><span class="cmd" id="cmd">curl -fsSL https://github.com/imshaid/oh-my-shell/releases/latest/download/install.sh | sh<span class="cur"></span></span></div>
 <button type="button" class="cbtn" id="copy" hidden aria-label="Copy the install command">
 <span class="s-idle"><svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="5.5" y="5.5" width="8" height="8" rx="1.5"/><path d="M10.5 3.5V3a1.5 1.5 0 0 0-1.5-1.5H3A1.5 1.5 0 0 0 1.5 3v6A1.5 1.5 0 0 0 3 10.5h.5"/></svg>Copy</span>
 <span class="s-ok"><svg class="chk" width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 8.5l3.2 3.2L13 4.8"/></svg>Copied</span>
 <span class="s-fail">Ctrl+C</span>
 </button>
+</div>
 </div>
 <p class="req">Linux, x86_64 or aarch64, glibc 2.35 or newer</p>
 </div>

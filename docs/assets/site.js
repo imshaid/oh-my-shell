@@ -368,13 +368,13 @@
   }
 
   /* ---- the light that follows the pointer on the install box (mouse only, motion allowed) ---- */
-  var bar = $('#bar');
+  var wrap = $('#barwrap');
   var spot = $('#spot');
   var fine = window.matchMedia ? window.matchMedia('(hover: hover) and (pointer: fine)') : { matches: false };
-  if (bar && spot && fine.matches) {
-    bar.addEventListener('pointermove', function (e) {
+  if (wrap && spot && fine.matches) {
+    wrap.addEventListener('pointermove', function (e) {
       if (!motionOn()) return;
-      var r = bar.getBoundingClientRect();
+      var r = wrap.getBoundingClientRect();
       spot.style.setProperty('--mx', (e.clientX - r.left) + 'px');
       spot.style.setProperty('--my', (e.clientY - r.top) + 'px');
     });
