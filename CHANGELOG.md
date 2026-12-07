@@ -13,6 +13,15 @@ All notable changes to Oh My Shell. The newest version is first. Settings and co
   Explanations and `? history` do not get the line.
 - New settings: `ai.context.tools` (on; also in the settings view) turns the line off, and `ai.tools` adds
   programs of your own.
+- When both `mpv` and `yt-dlp` are installed, a plan is asked to stream what it plays (`mpv` with a
+  `ytdl://ytsearch1:` search) instead of saving it, and never to give a downloader a whole search page, playlist or
+  channel unless you ask for all of it. This is a request to the model, not a guarantee.
+
+### Safety
+
+- A new rule, `download-many`, rates `yt-dlp` or `youtube-dl` saving many items at once as **caution**: a search
+  for several results, a YouTube search page, playlist or channel, or a batch file. Such a step was shown as safe
+  before. At the default setting it adds a note and does not ask.
 
 ## 1.1.3 (2026-12-07)
 

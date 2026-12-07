@@ -172,9 +172,9 @@ is read. Lines that match `history.ignore`, or that `omsh-secrets` finds a secre
 [`omsh-safety`](../crates/omsh-safety/src/lib.rs) is an offline analyzer on the syntax tree.
 
 - **Rules** are data: a table in [`rules.rs`](../crates/omsh-safety/src/rules.rs) with an id, a matcher, a level, a plain
-  reason, and whether a trash alternative exists. Twenty-two rules, for example `rm-critical-path`, `rm-recursive-or-force`,
+  reason, and whether a trash alternative exists. Twenty-three rules, for example `rm-critical-path`, `rm-recursive-or-force`,
   `rm-glob`, `find-delete`, `dd-to-device`, `format-or-wipe`, `chmod-chown-system-recursive`, `fork-bomb`, `firewall-open`,
-  `download-to-shell`, `git-force-push`, `git-reset-hard`, `overwrite-file`. Each has tests for lines that match and lines
+  `download-to-shell`, `git-force-push`, `git-reset-hard`, `overwrite-file`, `download-many`. Each has tests for lines that match and lines
   that must not.
 - **Levels** are safe, caution, dangerous, critical. A `sudo` in front raises a command that is already flagged one step.
 - **Blast radius** ([`walk.rs`](../crates/omsh-safety/src/walk.rs), [`blast.rs`](../crates/omsh-safety/src/blast.rs)): expands

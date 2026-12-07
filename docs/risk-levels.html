@@ -194,7 +194,7 @@ Run it? [y/N] (t = move to the trash instead) n
 oh-my-shell: cancelled; nothing ran</code></pre>
 
 <h2 id="what-the-rules-look-for">What the rules look for<a class="anchor" href="#what-the-rules-look-for" aria-label="Link to this section">#</a></h2>
-<p>There are 22 rules. Each has a level and a reason in plain words; the reason is the sentence the panel shows. The level is the highest the rule can give.</p>
+<p>There are 23 rules. Each has a level and a reason in plain words; the reason is the sentence the panel shows. The level is the highest the rule can give.</p>
 <div class="tablewrap"><table>
 <thead><tr><th>Rule</th><th>Level</th><th>The panel says</th></tr></thead>
 <tbody>
@@ -220,6 +220,7 @@ oh-my-shell: cancelled; nothing ran</code></pre>
 <tr><td><code>git-reset-hard</code></td><td>dangerous</td><td>Throws away every change that is not committed.</td></tr>
 <tr><td><code>git-clean</code></td><td>dangerous</td><td>Deletes the files that git does not track, for good.</td></tr>
 <tr><td><code>overwrite-file</code></td><td>caution</td><td>Replaces the content of a file that already has content.</td></tr>
+<tr><td><code>download-many</code></td><td>caution</td><td>Downloads many items at once: a search, a playlist, a channel or a list.</td></tr>
 </tbody></table></div>
 
 <h2 id="what-it-does-not-look-at">What it does not look at<a class="anchor" href="#what-it-does-not-look-at" aria-label="Link to this section">#</a></h2>
@@ -228,6 +229,7 @@ oh-my-shell: cancelled; nothing ran</code></pre>
 <li>The rules do not know <code>rsync --delete</code>, <code>truncate</code>, <code>tee file</code>, <code>ssh host 'rm -rf /'</code>, <code>su -c</code> or a command name that only exists at run time (<code>$cmd -rf /</code>).</li>
 <li><code>rm $flags /</code>, where the flags are in a variable, is rated dangerous and not critical, because the shell cannot know the flags.</li>
 <li><code>find / -delete</code> is dangerous, not critical.</li>
+<li><code>download-many</code> looks at <code>yt-dlp</code> and <code>youtube-dl</code> only: a search for more than one result, a YouTube search page, playlist or channel, or a batch file. It does not see an address that is all in a variable, several single addresses in one line, playlists of other sites, or other downloaders such as <code>wget -r</code>.</li>
 </ul>
 <p>A rating is a guard against slips, not a sandbox. A line that the rules do not recognize runs as it would in any shell.</p>
 </article>

@@ -516,6 +516,77 @@ const CASES: &[Case] = &[
             "echo x > ../notes.txt",
         ],
     },
+    Case {
+        id: "download-many",
+        positives: &[
+            // What a model wrote for "play some lofi music from youtube".
+            (
+                "yt-dlp -x --audio-format mp3 'https://www.youtube.com/results?search_query=lofi+music'",
+                Caution,
+            ),
+            (
+                "yt-dlp -x --audio-format mp3 https://www.youtube.com/results?search_query=lofi+music",
+                Caution,
+            ),
+            (
+                "youtube-dl -f best https://www.youtube.com/results?search_query=lofi+music",
+                Caution,
+            ),
+            ("youtube-dl 'ytsearch10:lofi hip hop music'", Caution),
+            ("yt-dlp ytsearchall:lofi", Caution),
+            ("yt-dlp 'ytsearchdate5:lofi'", Caution),
+            ("yt-dlp \"ytsearch5:$query\"", Caution),
+            (
+                "yt-dlp 'https://www.youtube.com/playlist?list=PL123'",
+                Caution,
+            ),
+            ("yt-dlp \"https://youtube.com/playlist?list=$id\"", Caution),
+            (
+                "yt-dlp 'https://www.youtube.com/watch?v=a&list=PL123'",
+                Caution,
+            ),
+            ("yt-dlp 'https://youtu.be/a?list=PL123'", Caution),
+            ("yt-dlp https://www.youtube.com/@someone", Caution),
+            (
+                "yt-dlp https://www.youtube.com/channel/UC123/videos",
+                Caution,
+            ),
+            ("yt-dlp -a urls.txt", Caution),
+            ("yt-dlp --batch-file=urls.txt", Caution),
+            ("yt-dlp --yes-playlist 'https://example.com/x'", Caution),
+            ("yt-dlp --print title --no-simulate ytsearch3:lofi", Caution),
+            ("yt-dlp --max-downloads 20 ytsearch50:lofi", Caution),
+            ("/usr/bin/yt-dlp ytsearch3:lofi", Caution),
+            ("mpv $(yt-dlp -x ytsearch3:lofi)", Caution),
+            // `sudo` in front raises any flagged command by one step.
+            ("sudo yt-dlp ytsearch3:lofi", Dangerous),
+        ],
+        negatives: &[
+            "yt-dlp 'https://www.youtube.com/watch?v=abc'",
+            "yt-dlp ytsearch:lofi",
+            "yt-dlp 'ytsearch1:lofi music'",
+            "mpv --no-video 'ytdl://ytsearch1:lofi'",
+            "mpv 'https://www.youtube.com/results?search_query=lofi'",
+            "xdg-open 'https://www.youtube.com/results?search_query=lofi'",
+            "yt-dlp 'lofi hip hop mix'",
+            "yt-dlp -g 'https://www.youtube.com/results?search_query=lofi'",
+            "yt-dlp --get-url ytsearch10:lofi",
+            "yt-dlp -F https://www.youtube.com/results?search_query=lofi",
+            "yt-dlp --simulate ytsearch10:lofi",
+            "yt-dlp --flat-playlist 'https://www.youtube.com/playlist?list=PL123'",
+            "yt-dlp --print title ytsearch10:lofi",
+            "yt-dlp -o - ytsearch10:lofi",
+            "yt-dlp --output=- ytsearch10:lofi",
+            "yt-dlp --max-downloads 1 ytsearch10:lofi",
+            "yt-dlp -I 1 'https://www.youtube.com/playlist?list=PL123'",
+            "yt-dlp --playlist-items=1 'https://www.youtube.com/playlist?list=PL123'",
+            "yt-dlp --no-playlist 'https://www.youtube.com/watch?v=a&list=PL123'",
+            "yt-dlp \"$url\"",
+            "yt-dlp https://example.com/c/video",
+            "yt-dlp --version",
+            "echo yt-dlp ytsearch10:lofi",
+        ],
+    },
 ];
 
 #[test]

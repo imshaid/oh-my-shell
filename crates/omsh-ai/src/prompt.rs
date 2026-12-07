@@ -104,6 +104,17 @@ fn system_prompt(context: &PlanContext) -> String {
              one and say in its explanation that the program may need to be installed.\n",
         );
     }
+    let has = |name: &str| context.tools.iter().any(|tool| tool.name == name);
+    if has("mpv") && has("yt-dlp") {
+        // Without this a model has saved every result of a search to disk to "play" it.
+        out.push_str(
+            "- To play or watch something from the internet, stream it: do not save it to disk \
+             unless the request says to download or save. With mpv and yt-dlp installed, one \
+             step is enough: mpv --no-video 'ytdl://ytsearch1:WORDS' (leave out --no-video for \
+             a video). Keep the ytdl:// prefix. Never give a downloader a search results page, \
+             a playlist or a channel unless the request asks for all of it.\n",
+        );
+    }
     out.push_str("\nContext:\n- Shell: oh-my-shell (a POSIX sh subset), on Linux\n");
     out.push_str(&context.lines());
     out
@@ -177,6 +188,40 @@ mod tests {
         assert!(all.contains(rule), "{all}");
         assert!(!none.contains(rule), "{none}");
         assert!(!none.contains("Installed helper programs"), "{none}");
+    }
+
+    #[test]
+    fn the_streaming_rule_comes_only_when_both_mpv_and_yt_dlp_are_installed() {
+        let system = |names: &[&str]| {
+            let context = PlanContext {
+                tools: names
+                    .iter()
+                    .map(|name| Tool {
+                        group: Group::Other,
+                        name: (*name).to_owned(),
+                    })
+                    .collect(),
+                ..PlanContext::default()
+            };
+            request(&context).system.unwrap()
+        };
+        let both = system(&["mpv", "yt-dlp"]);
+        for needle in [
+            "stream it",
+            "mpv --no-video 'ytdl://ytsearch1:WORDS'",
+            "Keep the ytdl:// prefix.",
+            "unless the request asks for all of it",
+        ] {
+            assert!(both.contains(needle), "{needle}");
+        }
+        for names in [
+            &["mpv"][..],
+            &["yt-dlp"][..],
+            &["vlc", "youtube-dl"][..],
+            &[],
+        ] {
+            assert!(!system(names).contains("ytdl://"), "{names:?}");
+        }
     }
 
     #[test]

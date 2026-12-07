@@ -299,6 +299,15 @@ pub static RULES: &[Rule] = &[
         blast: false,
         matcher: Matcher::Redirect(overwrite_file),
     },
+    Rule {
+        id: "download-many",
+        level: Level::Caution,
+        reason: "Downloads many items at once: a search, a playlist, a channel or a list.",
+        trash_alternative: false,
+        permanent: false,
+        blast: false,
+        matcher: Matcher::Command(download_many),
+    },
 ];
 
 // ---------------------------------------------------------------------------------------
@@ -866,6 +875,112 @@ fn git_clean(inv: &Invocation<'_>, _env: &Env<'_>) -> Option<Hit> {
         Level::Caution
     };
     Some(Hit::new(level))
+}
+
+// ---------------------------------------------------------------------------------------
+// Downloading.
+
+/// Options with which `yt-dlp` saves no media: it only looks, lists or prints.
+const SAVES_NOTHING: &[&str] = &[
+    "-s",
+    "--simulate",
+    "--skip-download",
+    "--no-download",
+    "--flat-playlist",
+    "-g",
+    "--get-url",
+    "-e",
+    "--get-title",
+    "--get-id",
+    "--get-filename",
+    "--get-duration",
+    "--get-description",
+    "--get-thumbnail",
+    "--get-format",
+    "-j",
+    "--dump-json",
+    "-J",
+    "--dump-single-json",
+    "-O",
+    "--print",
+    "-F",
+    "--list-formats",
+    "--list-subs",
+    "--list-thumbnails",
+    "-h",
+    "--help",
+    "--version",
+];
+
+/// `yt-dlp` or `youtube-dl` that would save more than one item. Only what is written in the
+/// line is known: an address that is all in a variable is not seen.
+fn download_many(inv: &Invocation<'_>, _env: &Env<'_>) -> Option<Hit> {
+    if !matches!(inv.name.as_str(), "yt-dlp" | "youtube-dl") {
+        return None;
+    }
+    let args = &inv.args;
+    // `--print` and the like save nothing unless `--no-simulate` says otherwise.
+    if !has_word(args, "--no-simulate") && SAVES_NOTHING.iter().any(|option| has_word(args, option))
+    {
+        return None;
+    }
+    // To standard output: nothing is left on the disk.
+    if has_word(args, "-o-")
+        || has_value(args, &["-o", "--output"], "-")
+        || has_value(args, &["--max-downloads", "--playlist-end"], "1")
+        || has_value(args, &["-I", "--playlist-items"], "1")
+        || has_word(args, "-I1")
+    {
+        return None;
+    }
+    let one_video = has_word(args, "--no-playlist");
+    let batch = args.iter().any(|arg| {
+        matches!(arg.text.as_str(), "-a" | "--batch-file" | "--yes-playlist")
+            || arg.text.starts_with("--batch-file=")
+    });
+    (batch || args.iter().any(|arg| many_items(&arg.text, one_video)))
+        .then(|| Hit::new(Level::Caution))
+}
+
+/// True if one of `options` is given the value `value`, as the next word or after `=`.
+fn has_value(words: &[Arg<'_>], options: &[&str], value: &str) -> bool {
+    options.iter().any(|option| {
+        words
+            .windows(2)
+            .any(|pair| pair[0].text == *option && pair[1].text == value && !pair[1].unknown)
+            || words
+                .iter()
+                .any(|arg| !arg.unknown && arg.text == format!("{option}={value}"))
+    })
+}
+
+/// True if this word names several items: a search for more than one result, or a YouTube
+/// search page, playlist or channel. `one_video` is `--no-playlist`: a video that is in a
+/// playlist is then taken alone.
+fn many_items(word: &str, one_video: bool) -> bool {
+    if let Some(rest) = word
+        .strip_prefix("ytsearchdate")
+        .or_else(|| word.strip_prefix("ytsearch"))
+    {
+        let Some((count, _)) = rest.split_once(':') else {
+            return false;
+        };
+        return count == "all" || count.parse::<u64>().is_ok_and(|n| n > 1);
+    }
+    let address = word.split_once("://").map_or(word, |(_, rest)| rest);
+    let (host, path) = address.split_once('/').unwrap_or((address, ""));
+    let youtube = host == "youtu.be" || host == "youtube.com" || host.ends_with(".youtube.com");
+    if !youtube {
+        return false;
+    }
+    let listed = path.contains("?list=") || path.contains("&list=");
+    path.starts_with("results")
+        || path.starts_with("playlist")
+        || path.starts_with('@')
+        || path.starts_with("channel/")
+        || path.starts_with("c/")
+        || path.starts_with("user/")
+        || (listed && !one_video)
 }
 
 // ---------------------------------------------------------------------------------------

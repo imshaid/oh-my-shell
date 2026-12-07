@@ -273,8 +273,9 @@ before anything runs. Levels: **safe** runs; **caution** shows a one-line note a
 a panel and asks; **critical** asks you to type `yes` or the target. `[safety] confirm` sets the lowest level
 that asks (default `dangerous`); critical always asks. The rules cover `rm` of big or important paths,
 `dd` and formatting, `chmod`/`chown` of system folders, fork bombs, opening the firewall, creating
-accounts, `curl ... | sh`, `git push --force`, `git reset --hard`, `git clean`, and overwriting a file with `>`. A `sudo` in front raises a
-command that is already flagged by one step.
+accounts, `curl ... | sh`, `git push --force`, `git reset --hard`, `git clean`, overwriting a file with `>`, and `yt-dlp` or `youtube-dl` saving many items at once
+(a search for several results, or a YouTube search page, playlist or channel, or a batch file; caution). A `sudo` in
+front raises a command that is already flagged by one step.
 
 In a terminal with the line editor, a dangerous line opens a small panel under the prompt. It shows the
 level, the command and each reason (long text is wrapped, never cut), what the command would touch, and a row
@@ -345,7 +346,9 @@ before: its error text is never captured or sent. The hint is not shown after a 
 
 **Not analyzed:** functions when they are called later, files run with `.`/`source`, traps, `init.omsh`, `-c`,
 and scripts. The rules do not know `rsync --delete`, `truncate`, `tee file`, `ssh host 'rm -rf /'`, or a command
-name that only exists at run time. `rm $flags /` (flags in a variable) counts as dangerous, not critical.
+name that only exists at run time. `rm $flags /` (flags in a variable) counts as dangerous, not critical. The
+download rule does not see an address that is all in a variable, several single addresses in one line, other sites'
+playlists, or other downloaders such as `wget -r`.
 
 ## AI help
 
