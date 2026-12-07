@@ -92,6 +92,7 @@ HOME=$home sh "$installer" --archive "$rel/$name" --sums "$rel/sha256.sum" >"$t/
 check "foreign omsh: it is kept" sh -c "'$home/.local/bin/omsh' | grep -q foreign"
 check "foreign omsh: a warning says so" grep -q "left as it is" "$t/out3"
 check "foreign omsh: oh-my-shell itself is installed" test -x "$home/.local/bin/oh-my-shell"
+check "foreign omsh: the PATH note names oh-my-shell, not the other omsh" grep -q 'so typing oh-my-shell gives "command not found"' "$t/out3"
 
 # --- refusals leave nothing behind ----------------------------------------------------------
 home=$t/home3; mkdir -p "$home"
@@ -220,10 +221,58 @@ if printf '%s\n' "$zsh_out" | grep -q 'Add this line to ~/.zshrc:'; then ok "PAT
 other_out=$(path_note /usr/bin/tcsh) || bad "PATH note, other: a startup file was made"
 if printf '%s\n' "$other_out" | grep -q "startup file:"; then ok "PATH note, other shells: the generic line"; else bad "PATH note, other: $other_out"; fi
 if printf '%s\n' "$fish_out" | grep -q "does not edit any startup file"; then ok "PATH note: it says no startup file is edited"; else bad "PATH note: no promise"; fi
+for out in "$fish_out" "$bash_out" "$zsh_out" "$other_out"; do
+    printf '%s\n' "$out" | grep -q 'so typing omsh gives "command not found"' || bad "PATH note: it does not name the symptom: $out"
+    printf '%s\n' "$out" | grep -Eq '^  Until then, start it with: .*/\.local/bin/oh-my-shell$' || bad "PATH note: no way to start it now: $out"
+done
+for out in "$bash_out" "$zsh_out" "$other_out"; do
+    printf '%s\n' "$out" | grep -q 'open a new terminal' || bad "PATH note: nothing about a new terminal: $out"
+done
+if printf '%s\n' "$fish_out" | grep -q 'open a new terminal'; then bad "PATH note, fish: fish needs no new terminal"; else ok "PATH note: each shell is told what to do next"; fi
+# It is the last thing printed, after the advice to try it.
+if printf '%s\n' "$bash_out" | awk '/^Try it:/ { tried = NR } /^Note: / { note = NR } END { exit !(tried && note > tried) }' \
+    && [ "$(printf '%s\n' "$bash_out" | tail -n 1)" = "  (This script does not edit any startup file.)" ]; then
+    ok "PATH note: it is the last thing printed"
+else
+    bad "PATH note: it is not last: $bash_out"
+fi
+
+# The printed line does what it says: a new shell finds omsh once it is where the note puts it.
+found_by() { # found_by HOME SHELL-COMMAND... -> where that new shell finds omsh
+    fb_home=$1; shift
+    env -i HOME="$fb_home" XDG_CONFIG_HOME="$fb_home/.config" XDG_DATA_HOME="$fb_home/.local/share" PATH=/usr/bin:/bin "$@" </dev/null 2>/dev/null || true
+}
+printed_line() { printf '%s\n' "$1" | sed -n 's/^    \(.*\)$/\1/p'; }
+if command -v bash >/dev/null 2>&1; then
+    h=$t/home-path-bash
+    check "bash: before the line, a new shell does not find omsh" test "$(found_by "$h" bash -ic 'command -v omsh')" != "$h/.local/bin/omsh"
+    printed_line "$bash_out" > "$h/.bashrc"
+    check "bash: with the printed line in ~/.bashrc, a new shell finds omsh" test "$(found_by "$h" bash -ic 'command -v omsh')" = "$h/.local/bin/omsh"
+    check "bash: the printed line also works in the shell that is open" test "$(found_by "$h" bash --norc -c "$(printed_line "$bash_out"); command -v omsh")" = "$h/.local/bin/omsh"
+fi
+if command -v zsh >/dev/null 2>&1; then
+    h=$t/home-path-zsh
+    printed_line "$zsh_out" > "$h/.zshrc"
+    check "zsh: with the printed line in ~/.zshrc, a new shell finds omsh" test "$(found_by "$h" zsh -ic 'command -v omsh')" = "$h/.local/bin/omsh"
+else
+    echo "skip: no zsh; its printed line was not run"
+fi
+if command -v fish >/dev/null 2>&1; then
+    h=$t/home-path-fish
+    check "fish: before the command, fish does not find omsh" test "$(found_by "$h" fish -c 'command -v omsh')" != "$h/.local/bin/omsh"
+    found_by "$h" fish -c "$(printed_line "$fish_out")" >/dev/null
+    check "fish: after the printed command, a new fish finds omsh" test "$(found_by "$h" fish -c 'command -v omsh')" = "$h/.local/bin/omsh"
+else
+    echo "skip: no fish; its printed command was not run"
+fi
+
 # On PATH already: no note.
 home=$t/home-onpath; mkdir -p "$home"
 env HOME="$home" PATH="$home/.local/bin:$PATH" sh "$installer" --archive "$rel/$name" --sums "$rel/sha256.sum" >"$t/out-onpath" 2>&1
 check "a bin directory that is in PATH gets no note" sh -c "! grep -q 'is not in your PATH' '$t/out-onpath'"
+home=$t/home-onpath-slash; mkdir -p "$home"
+env HOME="$home" PATH="$home/.local/bin/:$PATH" sh "$installer" --archive "$rel/$name" --sums "$rel/sha256.sum" >"$t/out-slash" 2>&1 || bad "install with a slash in PATH ran"
+check "a PATH entry that ends in / counts: no note" sh -c "! grep -q 'is not in your PATH' '$t/out-slash'"
 check "the plain form has a measured start time" grep -Eq 'Verified: oh-my-shell .* (starts in [0-9]+\.[0-9] ms|runs)' "$t/out-onpath"
 check "the plain form has no escape code" sh -c "! grep -q \"\$(printf '\\033')\" '$t/out-onpath'"
 
@@ -245,6 +294,16 @@ if command -v script >/dev/null 2>&1; then
     check "terminal: only the 16 colors (no RGB, no 256-color code)" sh -c "! grep -q -E '${esc}\\[[0-9;]*[34]8;[25];' '$t/tty-plain'"
     check "terminal: no background color" sh -c "! grep -q -E '${esc}\\[(4[0-7]|10[0-7])m' '$t/tty-plain'"
     check "terminal: a hidden cursor is always given back" sh -c "hides=\$(grep -c '${esc}\\[?25l' '$t/tty-plain'); shows=\$(grep -c '${esc}\\[?25h' '$t/tty-plain'); [ \"\$hides\" -le \"\$shows\" ]"
+
+    # Not in PATH: the box does not say "try it now", and the note comes after the box.
+    flat "$t/tty-plain" > "$t/flat-plain"
+    check "terminal, not in PATH: the box sends the reader to the PATH line first" sh -c "grep -q 'first add the PATH line shown below' '$t/flat-plain' && ! grep -q 'try it now' '$t/flat-plain'"
+    check "terminal, not in PATH: the note comes after the box" awk '/Next/ { box = NR } /is not in your PATH/ { note = NR } END { exit !(box && note > box) }' "$t/flat-plain"
+    on_tty color "LANG=C.UTF-8 SHELL=/bin/bash"
+    check "terminal: the line to copy is cyan" grep -qF "    ${esc}[36mexport PATH=" "$t/tty-color"
+    on_tty onpath "LANG=C.UTF-8 PATH='$t/home-tty-onpath/.local/bin:$PATH'"
+    flat "$t/tty-onpath" > "$t/flat-onpath"
+    check "terminal, in PATH: the box says try it now and there is no note" sh -c "grep -q 'try it now (your login shell is unchanged)' '$t/flat-onpath' && ! grep -q 'PATH' '$t/flat-onpath'"
 
     on_tty nocolor "LANG=C.UTF-8 NO_COLOR=1"
     check "NO_COLOR: no color code, the marks stay" sh -c "! grep -q -E '${esc}\\[3[0-7]m' '$t/tty-nocolor' && grep -q '✓' '$t/tty-nocolor'"

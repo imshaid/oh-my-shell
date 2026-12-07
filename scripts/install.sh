@@ -417,9 +417,10 @@ measure_start() { # measure_start PROGRAM
     printf '%d.%d' $((ms_ns / 1000000)) $(((ms_ns % 1000000) / 100000))
 }
 
-# The line to add for the user's shell when the bin directory is not in PATH. It is only shown:
-# no startup file is ever edited.
-path_fix() { # path_fix DIR
+# The note for a bin directory that is not in PATH: what goes wrong, the line that fixes it for the
+# user's shell, and how to start the program until then. It is only shown: no startup file is ever
+# edited. COMMAND is the name the person would type, SHELL_PATH the program itself.
+path_note() { # path_note DIR COMMAND SHELL_PATH
     # Written with ~ or $HOME when the directory is under the home folder.
     pf_home=${HOME:-}
     pf_tilde=$1
@@ -430,30 +431,33 @@ path_fix() { # path_fix DIR
             "$pf_home"/*) pf_tilde='~/'"${1#"$pf_home"/}"; pf_var="\$HOME/${1#"$pf_home"/}" ;;
         esac
     fi
+    say ""
+    say "Note: $pf_tilde is not in your PATH yet, so typing $2 gives \"command not found\"."
     case "${SHELL:-}" in
         */fish)
-            say "  Add it for fish:"
-            say "    fish_add_path $pf_tilde"
-            ;;
-        */zsh)
-            say "  Add this line to ~/.zshrc:"
-            say "    export PATH=\"$pf_var:\$PATH\""
-            ;;
-        */bash)
-            say "  Add this line to ~/.bashrc:"
-            say "    export PATH=\"$pf_var:\$PATH\""
+            say "  Run this once in fish (it works at once and in new terminals):"
+            path_line "fish_add_path $pf_tilde"
             ;;
         *)
-            say "  Add this line to your shell's startup file:"
-            say "    export PATH=\"$pf_var:\$PATH\""
+            case "${SHELL:-}" in
+                */zsh) say "  Add this line to ~/.zshrc:" ;;
+                */bash) say "  Add this line to ~/.bashrc:" ;;
+                *) say "  Add this line to your shell's startup file:" ;;
+            esac
+            path_line "export PATH=\"$pf_var:\$PATH\""
+            say "  Then open a new terminal, or run the same line here to use it now."
             ;;
     esac
+    say "  Until then, start it with: $3"
     say "  (This script does not edit any startup file.)"
 }
 
+# The line to copy, on its own line; cyan like the commands of the closing box.
+path_line() { printf '    %s%s%s\n' "$ui_cyan" "$1" "$ui_off"; }
+
 # The closing box: only text of ours, so it has a right edge. One line at a time on a terminal
 # that allows motion, about 30 ms each.
-ui_box() {
+ui_box() { # ui_box ON_PATH
     box_edge_top='╭─'; box_edge_end='─╮'; box_side='│'; box_bottom_l='╰─'; box_bottom_r='─╯'; box_fill='─'
     if [ "$ui_unicode" -ne 1 ]; then
         box_edge_top='+-'; box_edge_end='-+'; box_side='|'; box_bottom_l='+-'; box_bottom_r='-+'; box_fill='-'
@@ -463,7 +467,11 @@ ui_box() {
     box_pause
     printf '  %s%s Next %s%s%s\n' "$ui_dim" "$box_edge_top" "$(box_fill_n 52)" "$box_edge_end" "$ui_off"
     box_pause
-    box_row "omsh" "try it now (your login shell is unchanged)"
+    if [ "$1" -eq 1 ]; then
+        box_row "omsh" "try it now (your login shell is unchanged)"
+    else
+        box_row "omsh" "first add the PATH line shown below"
+    fi
     box_row "omsh tour" "a one-minute walk through what it does"
     box_row "omsh ai setup" "optional: connect an AI model"
     box_row "omsh update" "install a newer release, checked first"
@@ -670,27 +678,23 @@ main() {
         say "  echo $shell_path | sudo tee -a /etc/shells"
     fi
 
-    on_path=1
+    on_path=0
     case ":${PATH:-}:" in
-        *":$bin_dir:"*) ;;
-        *)
-            on_path=0
-            say ""
-            say "Note: $bin_dir is not in your PATH."
-            path_fix "$bin_dir"
-            ;;
+        *":$bin_dir:"* | *":$bin_dir/:"*) on_path=1 ;;
     esac
     if [ "$ui_fancy" -eq 1 ]; then
-        ui_box
-        if [ "$on_path" -eq 0 ]; then
-            say ""
-            say "  Until it is in your PATH, start it with: $shell_path"
-        fi
+        ui_box "$on_path"
     else
         say ""
         say "Try it:  $shell_path"
         say "To use it, set the command of your terminal's profile to $shell_path first."
         say "Do not run chsh until you have used it for a while; this script never does."
+    fi
+    # Last, so that it is what stays on the screen. The name is the one this script made.
+    if [ "$on_path" -eq 0 ]; then
+        typed=oh-my-shell
+        if [ "$(readlink "$link" 2>/dev/null || true)" = oh-my-shell ]; then typed=omsh; fi
+        path_note "$bin_dir" "$typed" "$shell_path"
     fi
 }
 
