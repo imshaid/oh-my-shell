@@ -16,7 +16,7 @@
 <a class="skip" href="#main">Skip to the content</a>
 <header class="top">
 <button type="button" class="btn icon" id="nav-toggle" aria-controls="sidebar" aria-expanded="false" aria-label="Open the menu" hidden><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M2 4h12M2 8h12M2 12h12"/></svg></button>
-<a class="brand" href="index.html"><span class="mark">❯</span><span class="name">Oh My Shell</span><span class="ver">1.1.3</span></a>
+<a class="brand" href="index.html"><span class="mark">❯</span><span class="name">Oh My Shell</span><span class="ver">1.2.0</span></a>
 <div class="top-actions">
 <a class="navlink" href="https://github.com/imshaid/oh-my-shell/releases" target="_blank" rel="noopener noreferrer">Releases</a>
 <a class="navlink" href="https://github.com/imshaid/oh-my-shell" target="_blank" rel="noopener noreferrer">GitHub</a>
@@ -74,6 +74,18 @@
 <h1>What&#39;s new</h1>
 <p class="lede">Every release of Oh My Shell, newest first, from the changelog in the repository.</p>
 <p>This page is made from <code>CHANGELOG.md</code> in the repository when the site is built, so it always lists the same releases. The newest version is first.</p>
+<h2 id="version-1-2-0-2026-12-07">Version 1.2.0 (2026-12-07)<a class="anchor" href="#version-1-2-0-2026-12-07" aria-label="Link to this section">#</a></h2>
+<p>A <code>?</code> plan now knows which helper programs your machine has, so &quot;play this&quot; or &quot;open that&quot; uses one of them. A download of many items at once is no longer shown as safe. Two new settings.</p>
+<p><strong>The AI plan</strong></p>
+<ul>
+<li><strong>A plan knows which helper programs you have.</strong> With a <code>?</code> request (and its chat turns) the model now gets one line that names the openers, browsers, players, downloaders, viewers, clipboard tools and a few small tools that are on your <code>PATH</code>, from a built-in list. Only names that are found are sent. Nothing is started to find them. Explanations and <code>? history</code> do not get the line.</li>
+<li>New settings: <code>ai.context.tools</code> (on; also in the settings view) turns the line off, and <code>ai.tools</code> adds programs of your own.</li>
+<li>When both <code>mpv</code> and <code>yt-dlp</code> are installed, a plan is asked to stream what it plays (<code>mpv</code> with a <code>ytdl://ytsearch1:</code> search) instead of saving it, and never to give a downloader a whole search page, playlist or channel unless you ask for all of it. This is a request to the model, not a guarantee.</li>
+</ul>
+<p><strong>Safety</strong></p>
+<ul>
+<li>A new rule, <code>download-many</code>, rates <code>yt-dlp</code> or <code>youtube-dl</code> saving many items at once as <strong>caution</strong>: a search for several results, a YouTube search page, playlist or channel, or a batch file. Such a step was shown as safe before. At the default setting it adds a note and does not ask.</li>
+</ul>
 <h2 id="version-1-1-3-2026-12-07">Version 1.1.3 (2026-12-07)<a class="anchor" href="#version-1-1-3-2026-12-07" aria-label="Link to this section">#</a></h2>
 <p>A fix for the install: <code>omsh: command not found</code> right after installing. No new settings, and the shell itself behaves as in 1.1.2.</p>
 <p><strong>Installing</strong></p>
@@ -172,6 +184,7 @@
 </nav>
 </main>
 <aside class="rail" aria-label="On this page"><p class="rail-title">On this page</p><ul>
+<li class="l2"><a href="#version-1-2-0-2026-12-07">Version 1.2.0 (2026-12-07)</a></li>
 <li class="l2"><a href="#version-1-1-3-2026-12-07">Version 1.1.3 (2026-12-07)</a></li>
 <li class="l2"><a href="#version-1-1-2-2026-11-23">Version 1.1.2 (2026-11-23)</a></li>
 <li class="l2"><a href="#version-1-1-1-2026-11-23">Version 1.1.1 (2026-11-23)</a></li>

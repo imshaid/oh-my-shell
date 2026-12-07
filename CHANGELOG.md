@@ -3,7 +3,10 @@
 All notable changes to Oh My Shell. The newest version is first. Settings and commands are described in
 [docs/commands.md](docs/commands.md); how to use them in [docs/user-guide.md](docs/user-guide.md).
 
-## Unreleased
+## 1.2.0 (2026-12-07)
+
+A `?` plan now knows which helper programs your machine has, so "play this" or "open that" uses one of them. A
+download of many items at once is no longer shown as safe. Two new settings.
 
 ### The AI plan
 
