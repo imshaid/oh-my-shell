@@ -16,7 +16,7 @@
 <a class="skip" href="#main">Skip to the content</a>
 <header class="top">
 <button type="button" class="btn icon" id="nav-toggle" aria-controls="sidebar" aria-expanded="false" aria-label="Open the menu" hidden><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M2 4h12M2 8h12M2 12h12"/></svg></button>
-<a class="brand" href="index.html"><span class="mark">❯</span><span class="name">Oh My Shell</span><span class="ver">1.1.2</span></a>
+<a class="brand" href="index.html"><span class="mark">❯</span><span class="name">Oh My Shell</span><span class="ver">1.1.3</span></a>
 <div class="top-actions">
 <a class="navlink" href="https://github.com/imshaid/oh-my-shell/releases" target="_blank" rel="noopener noreferrer">Releases</a>
 <a class="navlink" href="https://github.com/imshaid/oh-my-shell" target="_blank" rel="noopener noreferrer">GitHub</a>
@@ -74,6 +74,20 @@
 <h1>What&#39;s new</h1>
 <p class="lede">Every release of Oh My Shell, newest first, from the changelog in the repository.</p>
 <p>This page is made from <code>CHANGELOG.md</code> in the repository when the site is built, so it always lists the same releases. The newest version is first.</p>
+<h2 id="version-1-1-3-2026-12-07">Version 1.1.3 (2026-12-07)<a class="anchor" href="#version-1-1-3-2026-12-07" aria-label="Link to this section">#</a></h2>
+<p>A fix for the install: <code>omsh: command not found</code> right after installing. No new settings, and the shell itself behaves as in 1.1.2.</p>
+<p><strong>Installing</strong></p>
+<ul>
+<li><strong>The PATH note cannot be missed.</strong> When the folder the installer used (usually <code>~/.local/bin</code>) is not in your <code>PATH</code>, the note is now the last thing printed. It says that typing <code>omsh</code> would give &quot;command not found&quot;, gives the line for your shell, says to open a new terminal or run the line in the open one (<code>fish_add_path</code> needs neither), and shows the full path to start the program with until then. The closing box says to add the line first instead of &quot;try it now&quot;. The installer still edits no startup file.</li>
+<li>A <code>PATH</code> entry that ends in <code>/</code> now counts, so no note is printed for it.</li>
+<li>When another program already owns the name <code>omsh</code>, the note names <code>oh-my-shell</code> instead.</li>
+</ul>
+<p><strong>Documentation</strong></p>
+<ul>
+<li>The quick start has a section for &quot;command not found&quot;, and the Install, Start modes and FAQ pages cover it.</li>
+<li>The documentation site is new: pages for every part of the shell, search, and terminal recordings.</li>
+<li>The settings view and a new <code>config.toml</code> said that the key reminder is under the first prompt. It is above it.</li>
+</ul>
 <h2 id="version-1-1-2-2026-11-23">Version 1.1.2 (2026-11-23)<a class="anchor" href="#version-1-1-2-2026-11-23" aria-label="Link to this section">#</a></h2>
 <p><strong>The AI plan</strong></p>
 <ul>
@@ -158,6 +172,7 @@
 </nav>
 </main>
 <aside class="rail" aria-label="On this page"><p class="rail-title">On this page</p><ul>
+<li class="l2"><a href="#version-1-1-3-2026-12-07">Version 1.1.3 (2026-12-07)</a></li>
 <li class="l2"><a href="#version-1-1-2-2026-11-23">Version 1.1.2 (2026-11-23)</a></li>
 <li class="l2"><a href="#version-1-1-1-2026-11-23">Version 1.1.1 (2026-11-23)</a></li>
 <li class="l2"><a href="#version-1-1-0-2026-11-18">Version 1.1.0 (2026-11-18)</a></li>

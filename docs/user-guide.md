@@ -5,7 +5,7 @@ helps while you type, remembers your commands, checks dangerous commands before 
 optionally ask an AI for help. This guide explains how to install it and use it. The
 [command reference](commands.md) lists every builtin, option, key and setting.
 
-**Status:** version 1.1.2.
+**Status:** version 1.1.3.
 
 Contents: [Install](#install) · [First start](#first-start) · [How the shell is started](#how-the-shell-is-started) ·
 [The language](#the-language) · [Job control](#job-control) · [Typing](#typing-editor-prompt-and-views) ·

@@ -3,6 +3,27 @@
 All notable changes to Oh My Shell. The newest version is first. Settings and commands are described in
 [docs/commands.md](docs/commands.md); how to use them in [docs/user-guide.md](docs/user-guide.md).
 
+## 1.1.3 (2026-12-07)
+
+A fix for the install: `omsh: command not found` right after installing. No new settings, and the shell itself
+behaves as in 1.1.2.
+
+### Installing
+
+- **The PATH note cannot be missed.** When the folder the installer used (usually `~/.local/bin`) is not in your
+  `PATH`, the note is now the last thing printed. It says that typing `omsh` would give "command not found", gives
+  the line for your shell, says to open a new terminal or run the line in the open one (`fish_add_path` needs
+  neither), and shows the full path to start the program with until then. The closing box says to add the line
+  first instead of "try it now". The installer still edits no startup file.
+- A `PATH` entry that ends in `/` now counts, so no note is printed for it.
+- When another program already owns the name `omsh`, the note names `oh-my-shell` instead.
+
+### Documentation
+
+- The quick start has a section for "command not found", and the Install, Start modes and FAQ pages cover it.
+- The documentation site is new: pages for every part of the shell, search, and terminal recordings.
+- The settings view and a new `config.toml` said that the key reminder is under the first prompt. It is above it.
+
 ## 1.1.2 (2026-11-23)
 
 ### The AI plan

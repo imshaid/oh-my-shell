@@ -53,7 +53,7 @@ install -m 755 oh-my-shell-x86_64-unknown-linux-gnu/oh-my-shell ~/.local/bin/</c
 <p>The package is called <code>omsh-cli</code> and the program it builds is <code>oh-my-shell</code>.</p>
 
 <h2>Where it was tried</h2>
-<p>The published {{version}} release was installed in fresh containers of these images on 3 December 2026, on x86_64, as root, after installing <code>curl</code> and <code>ca-certificates</code>. Each run used the install script from the release and, on Debian and Ubuntu, the <code>.deb</code> too. After each install the program printed its version, ran <code>-c 'echo hi'</code>, and <code>omsh status</code> answered. An interactive session was not started in these containers.</p>
+<p>The published 1.1.2 release was installed in fresh containers of these images on 3 December 2026, on x86_64, as root, after installing <code>curl</code> and <code>ca-certificates</code>. Each run used the install script from the release and, on Debian and Ubuntu, the <code>.deb</code> too. After each install the program printed its version, ran <code>-c 'echo hi'</code>, and <code>omsh status</code> answered. An interactive session was not started in these containers.</p>
 <div class="tablewrap"><table>
 <thead><tr><th>System</th><th>glibc</th><th>Install script</th><th>.deb</th></tr></thead>
 <tbody>

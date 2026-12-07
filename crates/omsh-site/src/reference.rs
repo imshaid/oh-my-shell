@@ -220,7 +220,9 @@ mod tests {
     #[test]
     fn the_real_changelog_converts_and_has_every_version() {
         let html = generate("changelog").unwrap();
-        for version in ["1.1.2", "1.1.1", "1.1.0", "1.0.0", "0.1.1", "0.1.0"] {
+        for version in [
+            "1.1.3", "1.1.2", "1.1.1", "1.1.0", "1.0.0", "0.1.1", "0.1.0",
+        ] {
             assert!(
                 html.contains(&format!("<h2>Version {version} (")),
                 "{version}"
