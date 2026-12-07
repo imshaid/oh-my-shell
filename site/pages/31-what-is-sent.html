@@ -19,8 +19,24 @@ group: AI
 <tr><td><code>ai.context.cwd</code></td><td>true</td><td>The current folder.</td></tr>
 <tr><td><code>ai.context.git</code></td><td>true</td><td>Whether it is a git repository, and the branch.</td></tr>
 <tr><td><code>ai.context.recent_commands</code></td><td>true</td><td>Your last commands.</td></tr>
+<tr><td><code>ai.context.tools</code></td><td>true</td><td>The installed helper programs. Plans only.</td></tr>
 </tbody></table></div>
-<p>All four can be changed in the <a href="views.html">settings view</a>.</p>
+<p>All five can be changed in the <a href="views.html">settings view</a>.</p>
+
+<h2>Helper programs, with a plan only</h2>
+<p>So that "play this" or "open that" uses a program you have, a <code>? request</code> and its follow-up messages also name the helper programs that are on your <code>PATH</code>. The shell looks for the names below and for your own <code>ai.tools</code>, and sends only the ones it finds. It starts nothing to find them. Explanations and <code>? history</code> do not get this line.</p>
+<div class="tablewrap"><table>
+<thead><tr><th>For</th><th>Names looked for</th></tr></thead>
+<tbody>
+<tr><td>Open a file or address</td><td><code>xdg-open</code>, <code>gio</code>, <code>wslview</code>, <code>open</code></td></tr>
+<tr><td>Browser</td><td><code>firefox</code>, <code>firefox-esr</code>, <code>librewolf</code>, <code>google-chrome-stable</code>, <code>google-chrome</code>, <code>chromium</code>, <code>chromium-browser</code>, <code>brave-browser</code>, <code>brave</code>, <code>vivaldi</code>, <code>vivaldi-stable</code>, <code>microsoft-edge</code>, <code>microsoft-edge-stable</code>, <code>opera</code></td></tr>
+<tr><td>Media</td><td><code>mpv</code>, <code>vlc</code>, <code>cvlc</code>, <code>ffplay</code>, <code>ffmpeg</code>, <code>celluloid</code>, <code>totem</code>, <code>mplayer</code></td></tr>
+<tr><td>Download</td><td><code>yt-dlp</code>, <code>youtube-dl</code>, <code>aria2c</code>, <code>curl</code>, <code>wget</code></td></tr>
+<tr><td>Viewer</td><td><code>feh</code>, <code>imv</code>, <code>eog</code>, <code>loupe</code>, <code>zathura</code>, <code>evince</code>, <code>okular</code></td></tr>
+<tr><td>Clipboard</td><td><code>wl-copy</code>, <code>wl-paste</code>, <code>xclip</code>, <code>xsel</code></td></tr>
+<tr><td>Other</td><td><code>notify-send</code>, <code>jq</code>, <code>rg</code>, <code>fd</code>, <code>fdfind</code></td></tr>
+</tbody></table></div>
+<p><code>open</code> is left out when it is a link to <code>openvt</code>. Add programs of your own with <code>tools = ["my-player"]</code> in the <code>[ai]</code> section; turn the whole line off with <code>ai.context.tools</code>. This tells the provider a little about what is installed on your machine.</p>
 
 <h2>Look before you confirm</h2>
 <p>In the plan panel, <kbd>v</kbd> shows the last request exactly as it was sent: the instructions to the model, the context lines, and your request. Control characters are removed from what is shown. Earlier plans and refused retries appear only as character counts. At the foot it says that secrets were replaced by <code>[MASKED]</code> and that no file contents or command output were sent.</p>
@@ -31,7 +47,7 @@ group: AI
 <div class="tablewrap"><table>
 <thead><tr><th>Request</th><th>What is sent</th></tr></thead>
 <tbody>
-<tr><td><code>? request</code></td><td>Your request (masked), and in a conversation your follow-up messages.</td></tr>
+<tr><td><code>? request</code></td><td>Your request (masked), the context lines, the installed helper programs, and in a conversation your follow-up messages.</td></tr>
 <tr><td><code>?? command</code></td><td>The command text (masked).</td></tr>
 <tr><td><code>??</code> or <kbd>Alt+?</kbd></td><td>The failed command and its exit status, and the context lines. No error text: the shell does not capture it. To include it, write <code>command 2>&amp;1 | ? why did this fail</code>.</td></tr>
 <tr><td><code>command | ? question</code></td><td>Your question and the command's standard output, masked: the first 2,000 and the last 6,000 characters of it, with a marker where the middle is left out. A binary output is not sent, and the shell says so. The line before the answer says how many characters were sent.</td></tr>

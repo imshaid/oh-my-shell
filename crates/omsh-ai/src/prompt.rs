@@ -97,6 +97,13 @@ fn system_prompt(context: &PlanContext) -> String {
         "- Write the summary, titles and explanations in English, whatever language the request \
          is in. Commands stay in shell syntax.\n",
     );
+    if !context.tools.is_empty() {
+        out.push_str(
+            "- When a step needs a program to open, play, download or copy something, use one \
+             from 'Installed helper programs'. If none fits, write a step that uses the closest \
+             one and say in its explanation that the program may need to be installed.\n",
+        );
+    }
     out.push_str("\nContext:\n- Shell: oh-my-shell (a POSIX sh subset), on Linux\n");
     out.push_str(&context.lines());
     out
@@ -107,6 +114,7 @@ mod tests {
     use super::*;
     use crate::context::{Gathered, GitState, RecentCommand};
     use crate::provider::Role;
+    use crate::tools::{Group, Tool};
     use omsh_config::AiContext;
 
     fn request(context: &PlanContext) -> ChatRequest {
@@ -150,6 +158,10 @@ mod tests {
                 command: "false".into(),
                 status: 1,
             }],
+            tools: vec![Tool {
+                group: Group::Media,
+                name: "mpv".into(),
+            }],
         };
         let all = request(&PlanContext::build(gathered, &AiContext::default()))
             .system
@@ -159,6 +171,12 @@ mod tests {
         assert!(all.contains("- Git: inside a repository, on branch main\n"));
         assert!(all.contains("  - false  (exit 1)\n"));
         assert!(all.contains("oh-my-shell"));
+        assert!(all.contains("media: mpv\n"));
+        // The rule about helper programs comes with the line, and only with it.
+        let rule = "use one from 'Installed helper programs'";
+        assert!(all.contains(rule), "{all}");
+        assert!(!none.contains(rule), "{none}");
+        assert!(!none.contains("Installed helper programs"), "{none}");
     }
 
     #[test]

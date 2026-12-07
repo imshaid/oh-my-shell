@@ -202,6 +202,12 @@ pub const SETTINGS: &[Setting] = &[
         "Size of the model's context window in tokens, when you know it.",
     ),
     setting(
+        "ai.tools",
+        Kind::List,
+        false,
+        "Your own helper programs, looked for when a plan is asked.",
+    ),
+    setting(
         "ai.inline.fields",
         Kind::List,
         false,
@@ -236,6 +242,12 @@ pub const SETTINGS: &[Setting] = &[
         Kind::Bool,
         true,
         "Send your last commands with a request.",
+    ),
+    setting(
+        "ai.context.tools",
+        Kind::Bool,
+        true,
+        "Send the installed helper programs with a plan request.",
     ),
     setting(
         "notify.enabled",
@@ -431,12 +443,14 @@ pub fn display(config: &Config, key: &str) -> String {
             .ai
             .context_limit
             .map_or_else(|| "(not set)".to_owned(), |tokens| tokens.to_string()),
+        "ai.tools" => list(&config.ai.tools),
         "ai.inline.fields" => list(&config.ai.inline.fields),
         "ai.inline.thinking_warn" => config.ai.inline.thinking_warn.to_string(),
         "ai.context.os" => config.ai.context.os.to_string(),
         "ai.context.cwd" => config.ai.context.cwd.to_string(),
         "ai.context.git" => config.ai.context.git.to_string(),
         "ai.context.recent_commands" => config.ai.context.recent_commands.to_string(),
+        "ai.context.tools" => config.ai.context.tools.to_string(),
         "notify.enabled" => config.notify.enabled.to_string(),
         "notify.min_seconds" => config.notify.min_seconds.to_string(),
         "notify.ignore" => list(&config.notify.ignore),
@@ -487,6 +501,7 @@ mod tests {
                 "ai.context.git",
                 "ai.context.os",
                 "ai.context.recent_commands",
+                "ai.context.tools",
                 "ai.enabled",
                 "editor.hints",
                 "editor.mode",
@@ -500,6 +515,7 @@ mod tests {
                 "update.check",
             ]
         );
+        assert_eq!(editable.len(), 16);
         // Only booleans and fixed choices.
         assert!(
             SETTINGS

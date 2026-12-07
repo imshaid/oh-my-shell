@@ -198,6 +198,9 @@ pub struct Ai {
     /// provider says.
     pub context_limit: Option<u32>,
     pub context: AiContext,
+    /// Helper programs of the person's own, looked for next to the built-in ones when a plan
+    /// is asked for (§13.5). Plain command names.
+    pub tools: Vec<String>,
     pub inline: AiInline,
 }
 
@@ -210,6 +213,7 @@ impl Default for Ai {
             base_url: None,
             context_limit: None,
             context: AiContext::default(),
+            tools: Vec::new(),
             inline: AiInline::default(),
         }
     }
@@ -308,6 +312,8 @@ pub struct AiContext {
     pub cwd: bool,
     pub git: bool,
     pub recent_commands: bool,
+    /// Which helper programs are installed. Sent with plans only.
+    pub tools: bool,
 }
 
 impl Default for AiContext {
@@ -317,6 +323,7 @@ impl Default for AiContext {
             cwd: true,
             git: true,
             recent_commands: true,
+            tools: true,
         }
     }
 }
@@ -429,10 +436,14 @@ pub const SECTIONS: &[(&str, &[&str])] = &[
             "base_url",
             "context_limit",
             "context",
+            "tools",
             "inline",
         ],
     ),
-    ("ai.context", &["os", "cwd", "git", "recent_commands"]),
+    (
+        "ai.context",
+        &["os", "cwd", "git", "recent_commands", "tools"],
+    ),
     ("ai.inline", &["fields", "thinking_warn"]),
     ("notify", &["enabled", "min_seconds", "ignore"]),
     ("update", &["check", "channel"]),

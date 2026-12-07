@@ -245,6 +245,8 @@ pub fn command(setup: PlanSetup, text: &str, mut env: ExplainEnv<'_>) -> LineRes
         context,
         calls,
         menu,
+        // Helper programs are told to plans only.
+        tools: _,
     } = setup;
     let ctx = PlanContext::build(gather(env.shell, &context, env.recent), &context);
     // What the safety analyzer says, locally. If the text is not a command it simply says
@@ -353,6 +355,8 @@ pub fn last(
         context,
         calls,
         menu,
+        // Helper programs are told to plans only.
+        tools: _,
     } = setup;
     let ctx = PlanContext::build(gather(env.shell, &context, env.recent), &context);
     if hides_secret_in(&[&command], &ctx, None) {
@@ -486,6 +490,8 @@ pub fn pipe(
         context,
         calls,
         menu,
+        // Helper programs are told to plans only.
+        tools: _,
     } = setup;
 
     let Ok((reader, writer)) = std::io::pipe() else {

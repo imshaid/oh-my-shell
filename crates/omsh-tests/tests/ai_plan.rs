@@ -10,6 +10,7 @@
 
 use std::fs;
 use std::io;
+use std::os::unix::fs::PermissionsExt as _;
 use std::path::PathBuf;
 use std::time::Duration;
 
@@ -261,7 +262,7 @@ fn switched_off_context_items_are_not_sent() {
             configure_with(
                 ctx,
                 &server,
-                "[ai.context]\nos = false\ncwd = false\ngit = false\nrecent_commands = false\n",
+                "[ai.context]\nos = false\ncwd = false\ngit = false\nrecent_commands = false\ntools = false\n",
             )?;
             make_repo(ctx, "feature-x")?;
             let mut term = mode.launch(launch(ctx)).start()?;
@@ -279,11 +280,48 @@ fn switched_off_context_items_are_not_sent() {
                 "Recent commands",
                 "Working directory",
                 "OS:",
+                "Installed helper programs",
                 "repo",
             ] {
                 assert!(!body.contains(absent), "{absent} was sent: {body}");
             }
             assert!(body.contains("list the files"), "{body}");
+            Ok(())
+        });
+    }
+}
+
+#[test]
+fn a_plan_is_told_the_installed_helper_programs_unless_switched_off() {
+    for (more, told) in [
+        ("tools = [\"my-player\"]\n", true),
+        (
+            "tools = [\"my-player\"]\n[ai.context]\ntools = false\n",
+            false,
+        ),
+    ] {
+        pty_test(BIN, move |ctx| {
+            let answer = plan(&[("List", "ls", "low")]);
+            let server = Server::start_answering(Duration::ZERO, false, &[&answer])?;
+            configure_with(ctx, &server, more)?;
+            let bin = ctx.home().join("bin");
+            fs::create_dir_all(&bin)?;
+            for name in ["mpv", "my-player"] {
+                fs::write(bin.join(name), "#!/bin/sh\n")?;
+                fs::set_permissions(bin.join(name), fs::Permissions::from_mode(0o755))?;
+            }
+            let path = format!("{}:/usr/bin:/bin", bin.display());
+            let mut term = launch(ctx).env("PATH", &path).start()?;
+
+            term.command("? play something")?;
+            wait_plan(&mut term, Mode::Panel);
+            plan_key(&mut term, Mode::Panel, ESCAPE)?;
+            term.expect("cancelled", SHORT);
+            let body = &chat_requests(&server)[0];
+            assert_eq!(body.contains("Installed helper programs"), told, "{body}");
+            // What the machine really has comes too, so only these two are looked for.
+            assert_eq!(body.contains("mpv"), told, "{body}");
+            assert_eq!(body.contains("my-player"), told, "{body}");
             Ok(())
         });
     }

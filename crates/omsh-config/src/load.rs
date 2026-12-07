@@ -764,6 +764,9 @@ fn read_ai(r: &mut Reader<'_>, table: &DeTable<'_>, ai: &mut Ai) {
     if let Some(tokens) = r.integer(table, "ai", "context_limit", 1..=100_000_000) {
         ai.context_limit = Some(tokens);
     }
+    if let Some(items) = r.strings(table, "ai", "tools") {
+        read_tools(r, &items, &mut ai.tools);
+    }
     if let Some(inline) = r.section(table, "ai", "inline") {
         r.unknown(inline, "ai.inline");
         if let Some(names) = r.strings(inline, "ai.inline", "fields") {
@@ -798,10 +801,45 @@ fn read_ai(r: &mut Reader<'_>, table: &DeTable<'_>, ai: &mut Ai) {
             ("cwd", &mut ai.context.cwd),
             ("git", &mut ai.context.git),
             ("recent_commands", &mut ai.context.recent_commands),
+            ("tools", &mut ai.context.tools),
         ] {
             if let Some(flag) = r.boolean(context, "ai.context", key) {
                 *target = flag;
             }
+        }
+    }
+}
+
+/// The most names `ai.tools` keeps, and the longest name it takes.
+const MAX_TOOLS: usize = 32;
+const MAX_TOOL_NAME: usize = 64;
+
+/// `[ai] tools`: plain command names. A bad entry is reported where it is and left out; the
+/// others are kept.
+fn read_tools(r: &mut Reader<'_>, items: &[(&str, Range<usize>)], tools: &mut Vec<String>) {
+    for (name, span) in items {
+        // Printable ASCII only: no spaces, no control or invisible characters.
+        let plain = (1..=MAX_TOOL_NAME).contains(&name.len())
+            && name.chars().all(|c| c.is_ascii_graphic() && c != '/');
+        if !plain {
+            r.error(
+                span,
+                format!(
+                    "ai.tools has \"{}\", which is not a command name (1 to {MAX_TOOL_NAME} \
+                     characters, no spaces and no /); it is left out",
+                    name.escape_debug()
+                ),
+            );
+        } else if tools.iter().any(|seen| seen == name) {
+            continue;
+        } else if tools.len() == MAX_TOOLS {
+            r.error(
+                span,
+                format!("ai.tools takes at most {MAX_TOOLS} names; the rest are left out"),
+            );
+            break;
+        } else {
+            tools.push((*name).to_owned());
         }
     }
 }

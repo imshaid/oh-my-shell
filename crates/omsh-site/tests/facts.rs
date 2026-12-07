@@ -225,6 +225,16 @@ fn the_context_switches_are_listed_with_their_defaults() {
 }
 
 #[test]
+fn every_helper_program_that_is_looked_for_is_on_the_page() {
+    let page = text_of("what-is-sent.html");
+    for (group, names) in omsh_ai::HELPERS {
+        // Each name is in `<code>`, and the page reader makes a space of every tag.
+        let listed = names.join(" , ");
+        assert!(page.contains(&listed), "{}: {listed}", group.label());
+    }
+}
+
+#[test]
 fn the_sizes_on_the_pages_are_the_sizes_in_the_code() {
     let explain = source("crates/omsh-ai/src/explain.rs");
     assert!(explain.contains("OUTPUT_HEAD_CHARS: usize = 2_000"));

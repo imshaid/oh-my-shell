@@ -104,7 +104,7 @@ enabled = false</code></pre>
 <p><code>omsh ai forget</code> removes the stored key of the chosen provider from the system keyring and from the credentials file. The provider and model stay in <code>config.toml</code>; <code>omsh ai status</code> then says the key is not stored. A provider that has no key (Ollama) says so and has nothing to remove. If you used several providers, each has its own key: switch to each in turn with <code>omsh ai setup</code> and forget it, or remove the entries by hand.</p>
 
 <h2 id="share-less-instead-of-nothing">Share less instead of nothing<a class="anchor" href="#share-less-instead-of-nothing" aria-label="Link to this section">#</a></h2>
-<p>Each kind of context that goes with a request has its own switch: <code>ai.context.os</code>, <code>ai.context.cwd</code>, <code>ai.context.git</code> and <code>ai.context.recent_commands</code>. See <a href="what-is-sent.html">What is sent</a>.</p>
+<p>Each kind of context that goes with a request has its own switch: <code>ai.context.os</code>, <code>ai.context.cwd</code>, <code>ai.context.git</code>, <code>ai.context.recent_commands</code> and <code>ai.context.tools</code>. See <a href="what-is-sent.html">What is sent</a>.</p>
 
 <h2 id="remove-everything">Remove everything<a class="anchor" href="#remove-everything" aria-label="Link to this section">#</a></h2>
 <p><code>omsh uninstall</code> asks about your configuration, history, trash and keys one at a time. See <a href="update-and-uninstall.html">Update and uninstall</a>.</p>

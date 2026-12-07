@@ -111,17 +111,23 @@ pub const TEMPLATE: &str = r##"# Oh My Shell configuration
 # Gemini, Anthropic and a loaded Ollama model for it after you have sent a request, and shows
 # "limit unknown" for the others.
 # context_limit = 128000
+# Helper programs of your own that a plan may use, next to the built-in list (see
+# [ai.context] tools). Plain command names, at most 32.
+#tools = []
 
 # What may be sent along with a request. Each item can be turned off. `os` is the name of the
 # system, `cwd` the working directory, `git` whether it is inside a git repository and the
 # branch, `recent_commands` the last 3 commands of this shell with their exit status (never
-# their output). Secrets are replaced by [MASKED] first. Press `v` in the plan panel to see
-# exactly what was sent.
+# their output), `tools` which well-known helper programs (openers, browsers, players,
+# downloaders, ...) and which of your `[ai] tools` are installed (sent with plans only).
+# Secrets are replaced by [MASKED] first. Press `v` in the plan panel to see exactly what was
+# sent.
 #[ai.context]
 #os = true
 #cwd = true
 #git = true
 #recent_commands = true
+#tools = true
 
 # The line under each AI answer on a terminal. `fields` is a list of: "model", "effort",
 # "time", "in", "out", "thinking", "cached", "total", "ctx", "speed". A number the server did

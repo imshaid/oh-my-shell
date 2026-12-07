@@ -98,6 +98,7 @@ fn the_context_and_the_language_are_in_the_prompt() {
         cwd: Some("/home/me".into()),
         git: Some(GitState::NotARepository),
         recent: Vec::new(),
+        tools: Vec::new(),
     };
     let ctx = PlanContext::build(gathered, &AiContext::default());
     let with = explain_command("ls", &ctx);

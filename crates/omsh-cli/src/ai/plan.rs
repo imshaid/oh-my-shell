@@ -104,6 +104,8 @@ pub struct PlanSetup {
     pub connect: Connect,
     pub settings: Settings,
     pub context: AiContext,
+    /// `[ai] tools`: the person's own helper programs, looked for next to the built-in ones.
+    pub tools: Vec<String>,
     /// The calls of this session, for the info line and the details (UI upgrade, phase 4).
     pub calls: Arc<Calls>,
     /// The panels with buttons, when this shell draws them (for the info line of an answer).
@@ -173,6 +175,8 @@ pub(crate) fn gather(shell: &Shell, allowed: &AiContext, recent: &Recent) -> Gat
             Vec::new()
         },
         cwd: allowed.cwd.then_some(dir),
+        // Only the plan flow collects these: explaining does not need them.
+        tools: Vec::new(),
     }
 }
 
@@ -1078,6 +1082,7 @@ pub fn run(setup: PlanSetup, request: &str, mut env: PlanEnv<'_>) -> LineResult 
         mut connect,
         settings,
         context: allowed,
+        tools: extras,
         calls,
         ..
     } = setup;
@@ -1095,7 +1100,11 @@ pub fn run(setup: PlanSetup, request: &str, mut env: PlanEnv<'_>) -> LineResult 
     };
 
     // -- ask
-    let context = PlanContext::build(gather(env.shell, &allowed, env.recent), &allowed);
+    let mut gathered = gather(env.shell, &allowed, env.recent);
+    if allowed.tools {
+        gathered.tools = tools::installed(env.shell, &extras);
+    }
+    let context = PlanContext::build(gathered, &allowed);
     let plan_asked = PlanRequest {
         request,
         context: &context,
@@ -2047,6 +2056,7 @@ fn stopped(
 
 mod desktop;
 mod paths;
+mod tools;
 mod view;
 
 #[cfg(test)]

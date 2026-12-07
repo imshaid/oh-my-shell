@@ -231,6 +231,7 @@ impl AiSession {
             connect: Box::new(move || make(&own, key.as_ref())),
             settings,
             context: inner.ai.context.clone(),
+            tools: inner.ai.tools.clone(),
             calls: Arc::clone(&self.calls),
             menu: inner.menu.clone(),
         })

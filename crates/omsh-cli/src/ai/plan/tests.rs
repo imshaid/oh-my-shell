@@ -185,6 +185,8 @@ struct Setup {
     /// Programs of the made-up machine that are **not** in `PATH` (links to `/bin/true`); `{opt}`
     /// in an entry's text is their folder.
     outside: Vec<&'static str>,
+    /// `[ai] tools`.
+    tools: Vec<&'static str>,
 }
 
 /// A suggester that offers the same names for every name.
@@ -268,6 +270,7 @@ fn go(fake: FakeProvider, request: &str, setup: Setup) -> Ran {
             base_url: None,
         },
         context: setup.context.unwrap_or_default(),
+        tools: setup.tools.iter().map(|name| (*name).to_owned()).collect(),
         calls: Arc::new(crate::ai::usage::Calls::standard()),
         menu: None,
     };
@@ -916,6 +919,7 @@ fn the_context_toggles_decide_what_is_sent() {
                 cwd: false,
                 git: false,
                 recent_commands: false,
+                tools: false,
             }),
             ..Setup::default()
         },
@@ -934,6 +938,7 @@ fn the_context_toggles_decide_what_is_sent() {
                 cwd: true,
                 git: false,
                 recent_commands: false,
+                tools: false,
             }),
             ..Setup::default()
         },
@@ -1484,6 +1489,7 @@ fn the_switches_keep_git_and_recent_commands_out() {
             context: Some(AiContext {
                 git: false,
                 recent_commands: false,
+                tools: false,
                 ..AiContext::default()
             }),
             ..Setup::default()
@@ -3131,4 +3137,61 @@ fn the_panel_with_buttons_colors_the_path_label_like_the_command_label() {
     assert_eq!(spans[0].style.tone, Tone::Warn);
     assert_eq!(spans[1].text(), " ../a; did you mean ../b?");
     assert_eq!(spans[1].style.tone, Tone::Plain);
+}
+
+// -- the installed helper programs ----------------------------------------------------------
+
+const HELPER_LINE: &str = "Installed helper programs";
+
+/// A made-up machine whose whole `PATH` is these programs.
+fn with_helpers(context: Option<AiContext>) -> Setup {
+    Setup {
+        keys: vec![ch('c'), ch('v'), Ok(Key::Escape)],
+        lines: vec![Ok("use another one".to_owned())],
+        programs: vec!["mpv", "firefox", "my-player", "not-listed"],
+        tools: vec!["my-player", "absent-player"],
+        context,
+        ..Setup::default()
+    }
+}
+
+#[test]
+fn a_plan_and_its_chat_turns_are_told_the_helper_programs_that_are_installed() {
+    let plan = json(&[("List", "ls", "low")]);
+    let ran = go(says(&plan).says(&[&plan]), "play x", with_helpers(None));
+    assert_eq!(ran.requests.len(), 2, "{}", ran.err);
+    for request in &ran.requests {
+        let system = request.system.as_deref().unwrap();
+        assert!(
+            system.contains(
+                "- Installed helper programs (only these are known to exist): browser: firefox; \
+                 media: mpv; other: my-player\n"
+            ),
+            "{system}"
+        );
+        assert!(!system.contains("not-listed"), "{system}");
+        assert!(!system.contains("absent-player"), "{system}");
+    }
+    // `[v]` shows what was sent.
+    assert!(ran.err.contains("media: mpv"), "{}", ran.err);
+}
+
+#[test]
+fn with_the_switch_off_no_helper_program_is_named() {
+    let plan = json(&[("List", "ls", "low")]);
+    let context = AiContext {
+        tools: false,
+        ..AiContext::default()
+    };
+    let ran = go(
+        says(&plan).says(&[&plan]),
+        "play x",
+        with_helpers(Some(context)),
+    );
+    assert_eq!(ran.requests.len(), 2, "{}", ran.err);
+    for request in &ran.requests {
+        let system = request.system.as_deref().unwrap();
+        assert!(!system.contains(HELPER_LINE), "{system}");
+        assert!(!system.contains("my-player"), "{system}");
+    }
 }

@@ -123,6 +123,8 @@ fn changelog(text: &str) -> Result<String, String> {
     let mut item: Option<Vec<&str>> = None;
     let mut in_list = false;
     let mut started = false;
+    // What is not released yet stays in the file and off the site.
+    let mut unreleased = false;
 
     let flush_paragraph = |paragraph: &mut Vec<&str>, out: &mut String| -> Result<(), String> {
         if !paragraph.is_empty() {
@@ -139,6 +141,12 @@ fn changelog(text: &str) -> Result<String, String> {
     };
 
     for line in text.lines() {
+        if line.starts_with("## ") {
+            unreleased = line.trim_end() == "## Unreleased";
+        }
+        if unreleased {
+            continue;
+        }
         if let Some(heading) = line.strip_prefix("## ") {
             flush_paragraph(&mut paragraph, &mut out)?;
             flush_item(&mut item, &mut out)?;
@@ -207,6 +215,12 @@ mod tests {
             html,
             "<h2>Version 1.0.0 (2026-01-01)</h2>\n<p>Text with <code>code</code>.</p>\n<p><strong>Part</strong></p>\n<ul>\n<li><strong>Bold</strong> one goes on.</li>\n<li>Two &lt;b&gt;</li>\n</ul>\n<h2>Version 0.1.0 (2025-01-01)</h2>\n<p>Old.</p>\n"
         );
+    }
+
+    #[test]
+    fn what_is_not_released_is_left_out() {
+        let html = changelog("## Unreleased\n\n- soon\n\n## 1.0.0\n\nOut.\n").unwrap();
+        assert_eq!(html, "<h2>Version 1.0.0</h2>\n<p>Out.</p>\n");
     }
 
     #[test]

@@ -521,11 +521,13 @@ The keys, with the default in brackets:
 - `ai.model` (unset): the model name. Example: `model = "llama3.2"`.
 - `ai.base_url` (unset): the address of an OpenAI-compatible server or of an Ollama on another computer. Example: `base_url = "http://localhost:11434"`.
 - `ai.context_limit` (unset): the size of the model's context window in tokens, 1 to 100000000, when you know it. It wins over what a provider says. Without it the shell asks Gemini, Anthropic and a loaded Ollama model after you have sent a request, and shows "limit unknown" for OpenAI and compatible servers. Example: `context_limit = 128000`.
-- `ai.context` (a table): what may be sent along with a request, the four keys below.
+- `ai.tools` (`[]`): programs of your own that a plan may use, looked for next to the built-in list when you ask for a plan. Plain command names, at most 32; a name with a space or a `/` is reported and left out. Example: `tools = ["my-player"]`.
+- `ai.context` (a table): what may be sent along with a request, the five keys below.
 - `ai.context.os` (`true`): the name of the system. Example: `os = false`.
 - `ai.context.cwd` (`true`): the working directory. Example: `cwd = false`.
 - `ai.context.git` (`true`): whether the folder is in a git repository, and the branch. Example: `git = false`.
 - `ai.context.recent_commands` (`true`): the last 3 commands with their exit status, never their output. Example: `recent_commands = false`.
+- `ai.context.tools` (`true`): which helper programs are installed, from the built-in list and `ai.tools`. Sent with a plan and its chat turns only. Example: `tools = false`.
 - `ai.inline` (a table): the line under each AI answer on a terminal, the two keys below.
 - `ai.inline.fields` (`["time", "in", "out"]`): what the line shows, in this order: `"model"`, `"effort"`, `"time"`, `"in"`, `"out"`, `"thinking"`, `"cached"`, `"total"`, `"ctx"`, `"speed"`. A number the server did not report is shown as a dash, never as 0. Example: `fields = ["model", "time", "in", "out", "ctx"]`.
 - `ai.inline.thinking_warn` (`4`): a warning when the thinking tokens are at least this many times the answer's tokens; `0` turns it off. Example: `thinking_warn = 0`.

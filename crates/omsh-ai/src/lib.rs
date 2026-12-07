@@ -33,6 +33,7 @@ mod provider;
 mod retry;
 mod retry_after;
 mod secret;
+mod tools;
 
 pub mod download;
 pub mod fake;
@@ -69,3 +70,4 @@ pub use provider::{
 };
 pub use retry::{Policy, retry};
 pub use secret::Secret;
+pub use tools::{Group, HELPERS, Tool};

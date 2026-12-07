@@ -3,6 +3,17 @@
 All notable changes to Oh My Shell. The newest version is first. Settings and commands are described in
 [docs/commands.md](docs/commands.md); how to use them in [docs/user-guide.md](docs/user-guide.md).
 
+## Unreleased
+
+### The AI plan
+
+- **A plan knows which helper programs you have.** With a `?` request (and its chat turns) the model now gets one
+  line that names the openers, browsers, players, downloaders, viewers, clipboard tools and a few small tools that
+  are on your `PATH`, from a built-in list. Only names that are found are sent. Nothing is started to find them.
+  Explanations and `? history` do not get the line.
+- New settings: `ai.context.tools` (on; also in the settings view) turns the line off, and `ai.tools` adds
+  programs of your own.
+
 ## 1.1.3 (2026-12-07)
 
 A fix for the install: `omsh: command not found` right after installing. No new settings, and the shell itself

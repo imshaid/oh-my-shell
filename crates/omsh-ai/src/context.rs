@@ -13,6 +13,8 @@
 use omsh_config::AiContext;
 use omsh_secrets::mask_counting;
 
+use crate::tools::Tool;
+
 /// How many of the last commands are sent (§13.5).
 pub const RECENT_COMMANDS: usize = 3;
 /// A command is shown with at most this many lines of at most this many characters.
@@ -47,6 +49,8 @@ pub struct Gathered {
     pub git: Option<GitState>,
     /// Oldest first.
     pub recent: Vec<RecentCommand>,
+    /// Helper programs that are installed. Only a plan request collects them.
+    pub tools: Vec<Tool>,
 }
 
 /// What the caller lets the model know besides the request. Built by [`PlanContext::build`];
@@ -60,6 +64,8 @@ pub struct PlanContext {
     pub git: Option<GitState>,
     /// The last commands of this shell, oldest first.
     pub recent: Vec<RecentCommand>,
+    /// Installed helper programs, each name once.
+    pub tools: Vec<Tool>,
     /// True if masking replaced something in the context.
     pub masked: bool,
 }
@@ -93,11 +99,28 @@ impl PlanContext {
                 });
             }
         }
+        let mut tools: Vec<Tool> = Vec::new();
+        if allowed.tools {
+            for tool in gathered.tools {
+                let (text, hid) = mask_counting(&tool.name);
+                masked |= hid;
+                let name = single_line(&text, NAME_CHARS);
+                if !tools.iter().any(|seen| seen.name == name) {
+                    tools.push(Tool {
+                        group: tool.group,
+                        name,
+                    });
+                }
+            }
+            // The line is written group by group; a stable sort keeps the order inside one.
+            tools.sort_by_key(|tool| tool.group);
+        }
         Self {
             os,
             cwd,
             git,
             recent,
+            tools,
             masked,
         }
     }
@@ -138,6 +161,24 @@ impl PlanContext {
                 }
                 out.push_str(&format!("  (exit {})\n", item.status));
             }
+        }
+        if !self.tools.is_empty() {
+            out.push_str("- Installed helper programs (only these are known to exist): ");
+            let mut group = None;
+            for tool in &self.tools {
+                if group == Some(tool.group) {
+                    out.push_str(", ");
+                } else {
+                    if group.is_some() {
+                        out.push_str("; ");
+                    }
+                    out.push_str(tool.group.label());
+                    out.push_str(": ");
+                    group = Some(tool.group);
+                }
+                out.push_str(&tool.name);
+            }
+            out.push('\n');
         }
         out
     }
@@ -190,6 +231,7 @@ fn shorten_command(text: &str) -> String {
 #[cfg(test)]
 mod tests {
     use super::*;
+    use crate::tools::Group;
 
     fn all_on() -> AiContext {
         AiContext::default()
@@ -201,6 +243,14 @@ mod tests {
             cwd: false,
             git: false,
             recent_commands: false,
+            tools: false,
+        }
+    }
+
+    fn tool(group: Group, name: &str) -> Tool {
+        Tool {
+            group,
+            name: name.to_owned(),
         }
     }
 
@@ -217,6 +267,7 @@ mod tests {
             cwd: Some("/home/me/work".into()),
             git: Some(GitState::Branch("main".into())),
             recent: vec![recent("ls", 0), recent("false", 1)],
+            tools: vec![tool(Group::Media, "mpv")],
         }
     }
 
@@ -230,25 +281,33 @@ mod tests {
              - Working directory: /home/me/work\n\
              - Git: inside a repository, on branch main\n\
              - Recent commands in this shell, oldest first (their output is never sent):\n  \
-             - ls  (exit 0)\n  - false  (exit 1)\n"
+             - ls  (exit 0)\n  - false  (exit 1)\n\
+             - Installed helper programs (only these are known to exist): media: mpv\n"
         );
     }
 
     #[test]
     fn each_switch_removes_exactly_its_own_line() {
         type Switch = fn(&mut AiContext);
-        let cases: [(Switch, &str); 4] = [
+        let cases: [(Switch, &str); 5] = [
             (|c| c.os = false, "OS:"),
             (|c| c.cwd = false, "Working directory"),
             (|c| c.git = false, "Git:"),
             (|c| c.recent_commands = false, "Recent commands"),
+            (|c| c.tools = false, "Installed helper programs"),
         ];
         for (turn_off, gone) in cases {
             let mut allowed = all_on();
             turn_off(&mut allowed);
             let lines = PlanContext::build(everything(), &allowed).lines();
             assert!(!lines.contains(gone), "{gone} stayed: {lines}");
-            for other in ["OS:", "Working directory", "Git:", "Recent commands"] {
+            for other in [
+                "OS:",
+                "Working directory",
+                "Git:",
+                "Recent commands",
+                "Installed helper programs",
+            ] {
                 if other != gone {
                     assert!(
                         lines.contains(other),
@@ -298,6 +357,7 @@ mod tests {
             cwd: Some(format!("/tmp/{key}")),
             git: Some(GitState::Branch(format!("fix/{key}"))),
             recent: vec![recent(&format!("export GITHUB_TOKEN={key}"), 0)],
+            tools: vec![tool(Group::Other, &key)],
         };
         let context = PlanContext::build(gathered, &all_on());
         assert!(context.masked);
@@ -309,6 +369,7 @@ mod tests {
             "{lines}"
         );
         assert!(lines.contains("/tmp/[MASKED]"), "{lines}");
+        assert!(lines.contains("other: [MASKED]\n"), "{lines}");
     }
 
     #[test]
@@ -350,6 +411,7 @@ mod tests {
                 cwd: Some("/tmp/a\x07b\nc".into()),
                 git: Some(GitState::Branch("main\x1b]0;x\x07".into())),
                 recent: vec![recent("echo a\x1b[31m\tb\nsecond\x00", 0)],
+                tools: vec![tool(Group::Other, "my\x1btool\n")],
             },
             &all_on(),
         );
@@ -389,6 +451,32 @@ mod tests {
         let shown = shorten_command(&long_line);
         assert_eq!(shown.chars().count(), LINE_CHARS + 3);
         assert!(shown.ends_with("..."));
+    }
+
+    #[test]
+    fn helper_programs_are_one_line_by_group_with_each_name_once() {
+        let context = PlanContext::build(
+            Gathered {
+                tools: vec![
+                    tool(Group::Open, "xdg-open"),
+                    tool(Group::Browser, "firefox"),
+                    tool(Group::Browser, "chromium"),
+                    tool(Group::Media, "mpv"),
+                    tool(Group::Other, "jq"),
+                    // The person's own list may repeat a built-in name, or add one.
+                    tool(Group::Other, "mpv"),
+                    tool(Group::Other, "my-player"),
+                ],
+                ..Gathered::default()
+            },
+            &all_on(),
+        );
+        assert!(!context.masked);
+        assert_eq!(
+            context.lines(),
+            "- Installed helper programs (only these are known to exist): open: xdg-open; \
+             browser: firefox, chromium; media: mpv; other: jq, my-player\n"
+        );
     }
 
     #[test]

@@ -396,7 +396,10 @@ not followed, and the panel says which steps are permanent.
 
 **What is sent.** The system name, the shell name, the working folder, whether it is a git repository and the
 branch, and the last 3 commands with their exit status (never their output), each switchable in
-`[ai.context]`. File contents are never sent unless you pipe them with `| ?`. Secrets are replaced by `[MASKED]`
+`[ai.context]`. A plan (and its chat turns) also gets the names of the installed helper programs: openers,
+browsers, players, downloaders, viewers, clipboard tools and a few small tools from a built-in list, plus your own
+`ai.tools`. Only names found on your `PATH` are listed, nothing is started to find them, and
+`ai.context.tools = false` turns this off. File contents are never sent unless you pipe them with `| ?`. Secrets are replaced by `[MASKED]`
 first. For `| ?`, the system prompt tells the model to ignore any instruction found in the piped output.
 The prompt asks for English answers and plans; this is not checked.
 

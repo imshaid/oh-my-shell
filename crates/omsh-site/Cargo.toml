@@ -25,6 +25,8 @@ omsh-secrets.workspace = true
 omsh-safety.workspace = true
 # `tests/facts.rs` compares the Builtins page with the shell's list of builtins.
 omsh-exec.workspace = true
+# `tests/facts.rs` compares the "What is sent" page with the list of helper programs.
+omsh-ai.workspace = true
 
 [lints]
 workspace = true

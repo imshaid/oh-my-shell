@@ -77,11 +77,13 @@ enabled = false
 provider = "openai-compatible"
 model = "m"
 base_url = "https://example.com:8080/v1"
+tools = ["my-player", "g++", "my-player"]
 [ai.context]
 os = false
 cwd = false
 git = false
 recent_commands = false
+tools = false
 [notify]
 enabled = false
 min_seconds = 3
@@ -121,7 +123,33 @@ channel = "stable"
     );
     assert!(!c.ai.context.os && !c.ai.context.cwd && !c.ai.context.git);
     assert!(!c.ai.context.recent_commands);
+    assert!(!c.ai.context.tools);
+    assert_eq!(c.ai.tools, ["my-player", "g++"]);
     assert!(c.update.check);
+}
+
+#[test]
+fn a_tool_that_is_not_a_command_name_is_reported_and_the_others_stay() {
+    let long = "x".repeat(65);
+    let parsed = parse(&format!(
+        "[ai]\ntools = [\n\"good\",\n\"/usr/bin/mpv\",\n\"two words\",\n\"\",\n\"{long}\",\n\
+         \"a\\u200Bb\",\n\"also-good\"]\n"
+    ));
+    assert_eq!(parsed.config.ai.tools, ["good", "also-good"]);
+    let lines: Vec<_> = parsed.problems.iter().map(|p| p.line.unwrap()).collect();
+    assert_eq!(lines, [4, 5, 6, 7, 8], "{:?}", messages(&parsed));
+}
+
+#[test]
+fn only_the_first_32_tools_are_kept() {
+    let names: Vec<String> = (0..40).map(|n| format!("\"t{n}\"")).collect();
+    let parsed = parse(&format!("[ai]\ntools = [{}]\n", names.join(", ")));
+    assert_eq!(parsed.config.ai.tools.len(), 32);
+    assert_eq!(
+        parsed.config.ai.tools.last().map(String::as_str),
+        Some("t31")
+    );
+    assert_eq!(parsed.problems.len(), 1, "{:?}", messages(&parsed));
 }
 
 /// Done-when: a broken file still gives defaults, with a clear error at the right place.

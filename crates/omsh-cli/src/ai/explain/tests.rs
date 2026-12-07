@@ -132,6 +132,8 @@ struct Setup {
     /// The AI is not set up.
     unavailable: bool,
     status_before: u8,
+    /// The whole `PATH` of the shell, when set.
+    path: Option<String>,
 }
 
 impl Default for Setup {
@@ -142,6 +144,7 @@ impl Default for Setup {
             ignore: vec![" *".to_owned()],
             unavailable: false,
             status_before: 0,
+            path: None,
         }
     }
 }
@@ -157,6 +160,9 @@ fn go(fake: FakeProvider, flow: Flow<'_>, setup: Setup) -> Ran {
     let mut shell = Shell::new();
     shell.set_last_status(ExitStatus(setup.status_before));
     let mut files = Io::process();
+    if let Some(path) = &setup.path {
+        shell.run_source(&format!("PATH='{path}'"), true, &mut files);
+    }
     // The question before a risky command is read by the shell from its own standard input
     // (`run_line` opens its own terminal on `files`), so the answers are put there. This also
     // keeps the tests from ever reading the real standard input.
@@ -193,6 +199,7 @@ fn go(fake: FakeProvider, flow: Flow<'_>, setup: Setup) -> Ran {
                 base_url: None,
             },
             context: omsh_config::AiContext::default(),
+            tools: Vec::new(),
             calls: Arc::new(crate::ai::usage::Calls::standard()),
             menu: None,
         }
@@ -305,6 +312,26 @@ fn a_failed_request_shows_no_tokens() {
 }
 
 // -- ?? <command or topic> -------------------------------------------------------------------
+
+#[test]
+fn explaining_is_not_told_the_installed_helper_programs() {
+    let dir = Dir::new();
+    let player = dir.file("mpv");
+    std::fs::write(&player, "#!/bin/sh\n").unwrap();
+    std::fs::set_permissions(&player, std::os::unix::fs::PermissionsExt::from_mode(0o755)).unwrap();
+    let path = player.strip_suffix("/mpv").unwrap().to_owned();
+    let ran = go(
+        says(&["It plays."]),
+        Flow::Command("mpv x"),
+        Setup {
+            path: Some(path),
+            ..Setup::default()
+        },
+    );
+    assert_eq!(ran.status(), 0);
+    let system = ran.system();
+    assert!(!system.contains("Installed helper programs"), "{system}");
+}
 
 #[test]
 fn an_explanation_is_streamed_to_standard_output_and_nothing_runs() {
