@@ -126,7 +126,7 @@ rm hello.sh">
 <p>Because <code>-c</code>, scripts and pipes run in <code>/bin/sh</code>, the builtins that need the interactive shell (<code>history</code>, <code>j</code>, <code>undo</code> and <code>omsh</code>) do not exist there. <code>oh-my-shell script.sh</code> always hands the file to <code>/bin/sh</code> whatever its first line says, so a script that needs bash is run as <code>bash script.sh</code>.</p>
 
 <h2 id="use-it-as-your-login-shell">Use it as your login shell<a class="anchor" href="#use-it-as-your-login-shell" aria-label="Link to this section">#</a></h2>
-<p>Try it first. Start it from your terminal's profile (GNOME Terminal, Kitty, VS Code and others can run any program as the shell), or just type <code>omsh</code>, and use it for a while. Then, if you want it as your login shell:</p>
+<p>Try it first. Start it from your terminal's profile (GNOME Terminal, Kitty, VS Code and others can run any program as the shell), or just type <code>omsh</code>, and use it for a while. In a terminal's profile, and for <code>chsh</code>, write the full path, such as <code>/home/user/.local/bin/oh-my-shell</code> with your own user name: the terminal starts the program itself, without reading <code>~/.bashrc</code> first, so a bare name may not be found there. Then, if you want it as your login shell:</p>
 <ol>
 <li>It must be listed in <code>/etc/shells</code>. The installer prints the line to run, or add <code>--add-to-shells</code> when you install. The <code>.deb</code> does it for you.</li>
 <li>Run <code>chsh -s /path/to/oh-my-shell</code> yourself. The installer never does.</li>

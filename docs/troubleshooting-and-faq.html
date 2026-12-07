@@ -75,6 +75,8 @@
 <p class="lede">Answers to the problems people meet first: a broken config, no colors, a plain editor, AI not set up, TLS errors and more.</p>
 <p>Each answer is short. If yours is not here, check <a href="known-limitations.html">Known limitations</a>, then <code>omsh status</code> for a one-page view of the installation.</p>
 <h2 id="questions">Questions<a class="anchor" href="#questions" aria-label="Link to this section">#</a></h2>
+<h3 id="omsh-command-not-found-right-after-installing"><code>omsh: command not found</code> right after installing.<a class="anchor" href="#omsh-command-not-found-right-after-installing" aria-label="Link to this section">#</a></h3>
+<p>The folder the installer used, usually <code>~/.local/bin</code>, is not on your <code>PATH</code>. <a href="quick-start.html#if-omsh-says-command-not-found">The quick start</a> gives the line to add for bash, zsh and fish. Until then, <code>~/.local/bin/oh-my-shell</code> starts it.</p>
 <h3 id="my-init-omsh-or-config-toml-is-broken-and-the-shell-misbehaves">My <code>init.omsh</code> or <code>config.toml</code> is broken and the shell misbehaves.<a class="anchor" href="#my-init-omsh-or-config-toml-is-broken-and-the-shell-misbehaves" aria-label="Link to this section">#</a></h3>
 <p>Start with <code>oh-my-shell --no-config</code>: it reads neither file and writes nothing. A mistake in <code>config.toml</code> is only reported, and the default is used.</p>
 <h3 id="there-are-no-colors">There are no colors.<a class="anchor" href="#there-are-no-colors" aria-label="Link to this section">#</a></h3>
@@ -111,6 +113,7 @@
 </main>
 <aside class="rail" aria-label="On this page"><p class="rail-title">On this page</p><ul>
 <li class="l2"><a href="#questions">Questions</a></li>
+<li class="l3"><a href="#omsh-command-not-found-right-after-installing">omsh: command not found right after installing.</a></li>
 <li class="l3"><a href="#my-init-omsh-or-config-toml-is-broken-and-the-shell-misbehaves">My init.omsh or config.toml is broken and the shell misbehaves.</a></li>
 <li class="l3"><a href="#there-are-no-colors">There are no colors.</a></li>
 <li class="l3"><a href="#the-editor-looks-plain-with-no-hints-or-completion">The editor looks plain, with no hints or completion.</a></li>

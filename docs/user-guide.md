@@ -33,9 +33,20 @@ warning). It never runs `chsh`, never edits your shell's startup files, and touc
 `--add-to-shells`. Options: `--version X.Y.Z`, `--system`, `--bin-dir DIR`,
 `--add-to-shells` ([list](commands.md#installsh-options)).
 
-**The `PATH` note.** If `~/.local/bin` is not in your `PATH`, the installer prints the line to add for your shell
-(`fish_add_path ~/.local/bin` for fish; an `export PATH=...` line and the name of the startup file for bash and zsh;
-the generic `export` line for any other shell). It only prints it: it never edits a startup file for you.
+**The `PATH` note, or `omsh: command not found`.** If `~/.local/bin` is not in your `PATH`, typing `omsh` gives
+"command not found". The installer then prints a note with the line to add for your shell (`fish_add_path ~/.local/bin`
+for fish; an `export PATH=...` line and the name of the startup file for bash and zsh; the generic `export` line for
+any other shell) and the full path to start the program with. It only prints: it never edits a startup file for you.
+For bash, this makes it work in new terminals and in the open one:
+
+```sh
+echo 'export PATH="$HOME/.local/bin:$PATH"' >> ~/.bashrc
+export PATH="$HOME/.local/bin:$PATH"
+```
+
+For zsh, write `~/.zshrc` instead; for fish, run `fish_add_path ~/.local/bin` once. Until then,
+`~/.local/bin/oh-my-shell` starts it. On Debian and Ubuntu the default `~/.profile` also adds the folder at your next
+login, now that it exists.
 
 **What the installer shows.** On a terminal it shows a header, a spinner for each step that settles into `✓`, a
 real download line (percent and speed, only when the server says how big the file is), and, at the end, the time

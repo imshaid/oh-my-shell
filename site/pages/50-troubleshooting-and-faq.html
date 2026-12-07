@@ -4,6 +4,8 @@ group: Help
 ---
 <p>Each answer is short. If yours is not here, check <a href="known-limitations.html">Known limitations</a>, then <code>omsh status</code> for a one-page view of the installation.</p>
 <h2>Questions</h2>
+<h3><code>omsh: command not found</code> right after installing.</h3>
+<p>The folder the installer used, usually <code>~/.local/bin</code>, is not on your <code>PATH</code>. <a href="quick-start.html#if-omsh-says-command-not-found">The quick start</a> gives the line to add for bash, zsh and fish. Until then, <code>~/.local/bin/oh-my-shell</code> starts it.</p>
 <h3>My <code>init.omsh</code> or <code>config.toml</code> is broken and the shell misbehaves.</h3>
 <p>Start with <code>oh-my-shell --no-config</code>: it reads neither file and writes nothing. A mistake in <code>config.toml</code> is only reported, and the default is used.</p>
 <h3>There are no colors.</h3>

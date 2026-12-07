@@ -141,6 +141,44 @@ fn the_setup_page_names_every_provider_its_address_and_every_ai_command() {
 }
 
 #[test]
+fn the_path_advice_on_the_pages_is_what_the_installer_prints() {
+    let installer = source("scripts/install.sh");
+    for needle in [
+        "is not in your PATH",
+        "command not found",
+        "fish_add_path $pf_tilde",
+        r#"export PATH=\"$pf_var:\$PATH\""#,
+        "open a new terminal",
+        "Until then, start it with:",
+        "does not edit any startup file",
+    ] {
+        assert!(installer.contains(needle), "{needle:?} left the installer");
+    }
+    let quick = text_of("quick-start.html");
+    for needle in [
+        "If omsh says command not found",
+        r#"export PATH="$HOME/.local/bin:$PATH""#,
+        "fish_add_path ~/.local/bin",
+        "~/.local/bin/oh-my-shell",
+        "open now",
+        "never edits your shell's startup files",
+    ] {
+        assert!(
+            quick.contains(needle),
+            "{needle:?} is not on the quick start"
+        );
+    }
+    // The other pages send the reader to that section.
+    for page in ["install.html", "troubleshooting-and-faq.html"] {
+        let html = fs::read_to_string(repo_root().join("docs").join(page)).unwrap();
+        assert!(
+            html.contains("quick-start.html#if-omsh-says-command-not-found"),
+            "{page} does not link to the fix"
+        );
+    }
+}
+
+#[test]
 fn the_wizard_still_asks_what_the_setup_page_says_it_asks() {
     let wizard = source("crates/omsh-cli/src/ai/setup.rs");
     for needle in [

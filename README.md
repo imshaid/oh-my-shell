@@ -25,6 +25,8 @@ curl -fsSL https://github.com/imshaid/oh-my-shell/releases/latest/download/insta
 This puts `oh-my-shell` in `~/.local/bin`, and the short name `omsh` next to it if that name is free (a different file
 already called `omsh` is left alone, with a warning). It does not run `chsh`, does not edit your shell's startup files, and
 touches `/etc/shells` only with `--add-to-shells`.
+If `omsh` then says "command not found", `~/.local/bin` is not in your `PATH`: the installer prints the line to add,
+and the [user guide](docs/user-guide.md#install) explains it.
 
 **A `.deb`** for Debian and Ubuntu is on the [releases page](https://github.com/imshaid/oh-my-shell/releases):
 `sudo apt install ./oh-my-shell_<version>-1_amd64.deb` (or `_arm64.deb`).

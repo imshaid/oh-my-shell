@@ -11,7 +11,15 @@ group: Get started
 @term install-run 1-10 | The installer in a Debian 12 container. The speeds and times are from that one run; yours will differ.
 
 <h2>Start it</h2>
-<p>Type <code>omsh</code> (or <code>oh-my-shell</code>) in any terminal. Your login shell is unchanged: leaving Oh My Shell takes you back to the shell you came from. <a href="start-modes.html">Start modes</a> explains how to use it from a terminal's profile and as a login shell.</p>
+<p>Type <code>omsh</code> (or <code>oh-my-shell</code>) in any terminal. Your login shell is unchanged: leaving Oh My Shell takes you back to the shell you came from. If your shell says <code>command not found</code>, see <a href="#if-omsh-says-command-not-found">the next section</a>. <a href="start-modes.html">Start modes</a> explains how to use it from a terminal's profile and as a login shell.</p>
+
+<h2>If <code>omsh</code> says command not found</h2>
+<p>The installer put the program in <code>~/.local/bin</code>, and that folder is not on your <code>PATH</code>, the list of folders your shell searches for a command. This is common on a new account, where the folder did not exist before the install. The installer says so in a note, but it never edits your shell's startup files, so the fix is yours to make. For bash:</p>
+<pre class="code"><code>echo 'export PATH="$HOME/.local/bin:$PATH"' &gt;&gt; ~/.bashrc
+export PATH="$HOME/.local/bin:$PATH"</code></pre>
+<p>The first line is for every new terminal, the second for the one that is open now. For zsh, write <code>~/.zshrc</code> in place of <code>~/.bashrc</code>. For fish, run this once instead; it works at once and in new terminals:</p>
+<pre class="code"><code>fish_add_path ~/.local/bin</code></pre>
+<p>Check with <code>command -v omsh</code>, which now prints the path of the program. Without changing anything, the full path always works: <code>~/.local/bin/oh-my-shell</code>. On Debian and Ubuntu, the default <code>~/.profile</code> also adds the folder at your next login, now that it exists.</p>
 
 <h2>The first start</h2>
 <p>The first start writes <code>~/.config/oh-my-shell/config.toml</code>, a file in which every setting is a commented line, and then asks up to three questions, once, on a terminal. Each question starts on the answer that changes nothing, and <kbd>Esc</kbd> is that answer.</p>

@@ -34,7 +34,7 @@ group: Get started
 sh install.sh</code></pre>
 
 <h3>The PATH note</h3>
-<p>If <code>~/.local/bin</code> is not in your <code>PATH</code>, the installer prints the line to add for your shell: <code>fish_add_path ~/.local/bin</code> for fish, an <code>export PATH=…</code> line and the name of the startup file for bash and zsh, and the generic <code>export</code> line for any other shell. It only prints it. It never edits a startup file for you.</p>
+<p>If <code>~/.local/bin</code> is not in your <code>PATH</code>, typing <code>omsh</code> gives <code>command not found</code>. The installer then prints a note with the line to add for your shell: <code>fish_add_path ~/.local/bin</code> for fish, an <code>export PATH=…</code> line and the name of the startup file for bash and zsh, and the generic <code>export</code> line for any other shell. It also shows the full path to start the program with. It only prints. It never edits a startup file for you. <a href="quick-start.html#if-omsh-says-command-not-found">The quick start</a> walks through the fix. A folder of your own given with <code>--bin-dir</code> has to be on <code>PATH</code> in the same way.</p>
 
 <h2>A .deb package</h2>
 <p>For Debian and Ubuntu, download <code>oh-my-shell_&lt;version&gt;-1_amd64.deb</code> (or <code>_arm64.deb</code>) from the <a href="{{repo}}/releases">releases page</a> and install it:</p>
