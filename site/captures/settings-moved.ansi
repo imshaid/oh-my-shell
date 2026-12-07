@@ -1,6 +1,6 @@
 %title Settings view
 %cols 100
-.|[34mSettings[39m                                                                                    34 of 34
+.|[34mSettings[39m                                                                                    36 of 36
 .|[34m  [39mui.theme                        nord                     default view only
 .|[34m  [39mui.motion                       automatic                default
 .|[34m  [39mui.icons                        auto                     default
@@ -24,8 +24,8 @@
 .|[34m  [39mai.model                        (not set)                default view only
 .|[34m  [39mai.base_url                     (not set)                default view only
 .|[34m  [39mai.context_limit                (not set)                default view only
+.|[34m  [39mai.tools                        (none)                   default view only
 .|[34m  [39mai.inline.fields                time, in, out            default view only
-.|[34m  [39mai.inline.thinking_warn         4                        default view only
 .|Spaced: a rule between commands and the last status at the right. Plain: two lines. Enter changes i…
 .|Changes are saved to config.toml and apply when a new shell starts.
 .|[34m>

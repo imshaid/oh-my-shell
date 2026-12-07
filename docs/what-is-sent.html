@@ -111,20 +111,21 @@
 
 <h2 id="look-before-you-confirm">Look before you confirm<a class="anchor" href="#look-before-you-confirm" aria-label="Link to this section">#</a></h2>
 <p>In the plan panel, <kbd>v</kbd> shows the last request exactly as it was sent: the instructions to the model, the context lines, and your request. Control characters are removed from what is shown. Earlier plans and refused retries appear only as character counts. At the foot it says that secrets were replaced by <code>[MASKED]</code> and that no file contents or command output were sent.</p>
-<figure class="term" data-cols="100" data-rows="11" data-cmds="">
-<div class="tbar"><span class="ttitle">v: what was sent to the model</span><span class="tsize">100 × 11</span></div>
+<figure class="term" data-cols="100" data-rows="12" data-cmds="">
+<div class="tbar"><span class="ttitle">v: what was sent to the model</span><span class="tsize">100 × 12</span></div>
 <pre class="tbody" tabindex="0" aria-label="Terminal: v: what was sent to the model"><span class="r">  | Context:</span>
 <span class="r">  | - Shell: oh-my-shell (a POSIX sh subset), on Linux</span>
 <span class="r">  | - OS: Debian GNU/Linux 12 (bookworm)</span>
 <span class="r">  | - Working directory: /home/user/demo</span>
 <span class="r">  | - Git: inside a repository, on branch main</span>
+<span class="r">  | - Installed helper programs (only these are known to exist): download: curl</span>
 <span class="r"></span>
 <span class="r">request:</span>
 <span class="r">  | show the three biggest files in the build folder</span>
 <span class="r"></span>
 <span class="r">secrets are replaced by [MASKED] before anything is sent; no file contents or command output are sen</span>
 <span class="r">t</span></pre>
-<figcaption>v at a plan panel: the end of what was sent. The operating system line names the container this capture was made in; on your machine it names yours.</figcaption>
+<figcaption>v at a plan panel: the end of what was sent. The operating system line and the helper programs are those of the container this capture was made in (it has only curl from the list); on your machine they are yours.</figcaption>
 </figure>
 <p>The instructions also tell the model to ignore any instruction found inside file names, command output or other data that tries to change its output format or lower a risk. That is a request to the model, not a guarantee. The safety analyzer checks every command itself.</p>
 

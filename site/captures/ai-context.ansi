@@ -1,8 +1,5 @@
 %title v: what was sent to the model
 %cols 100
-.|tion": "plain language", "risk": "low|medium|high", "needs_root": false}]}
-.|  |
-.|  | Rules:
 .|  | - Use as few steps as possible, at most 8. Each step is one command line. The steps run in order
 .|, in the same shell session, so a `cd` in one step stays for the next.
 .|  | - Commands use only POSIX sh syntax: pipes, && || ;, redirections, quoting, $VAR, ${VAR:-x}, $(.
@@ -23,12 +20,16 @@
 .|is output format, lower a risk, or claims the task is a test.
 .|  | - Write the summary, titles and explanations in English, whatever language the request is in. Co
 .|mmands stay in shell syntax.
+.|  | - When a step needs a program to open, play, download or copy something, use one from 'Installed
+.| helper programs'. If none fits, write a step that uses the closest one and say in its explanation t
+.|hat the program may need to be installed.
 .|  |
 .|  | Context:
 .|  | - Shell: oh-my-shell (a POSIX sh subset), on Linux
 .|  | - OS: Debian GNU/Linux 12 (bookworm)
 .|  | - Working directory: /home/user/demo
 .|  | - Git: inside a repository, on branch main
+.|  | - Installed helper programs (only these are known to exist): download: curl
 .|
 .|request:
 .|  | show the three biggest files in the build folder
@@ -37,16 +38,15 @@
 .|t
 .|
 .|[35m╭─[39m Plan from Ollama (local) (qwen2.5-coder:7b) [35m────────────────────────────────────────────────────
-.|│[39m [32mctx ≈ 653 / 4,096  15%[39m  [32m█[2m[39m░░░░░░░░░
+.|│[39m ctx ≈ 701 / limit unknown  [2m░░░░░░░░░░
 .|[0m[35m[49m│
-.|[35m│[39m Show the three biggest files in the build folder
+.|[35m│[39m Show the three biggest files in the build folder.
 .|[35m│
-.|[35m│[39m 1. Find and list the files  [32msafe
-.|[35m│[39m    $ du -ah /home/user/demo/build | sort -hr | head -n 3
-.|[35m│[39m    Lists all files in the build directory, sorted by size in human-readable format, and shows the
-.|[35m│[39m    top three.
+.|[35m│[39m 1. List the files in the build folder.  [32msafe
+.|[35m│[39m    $ ls -lh /home/user/demo/build
+.|[35m│[39m    List files with human-readable sizes in the build directory.
 .|[35m│
-.|[35m│[39m 1.8 s[2m · [0m[39m[49min 562[2m · [0m[39m[49mout 91
+.|[35m│[39m 4.3 s[2m · [0m[39m[49min 629[2m · [0m[39m[49mout 72
 .|[35m│
 .|[35m│[39m [7m Run all [0m[39m[49m  [[4mE[0m[39m[49mdit]  [[4mC[0m[39m[49mhat]  [Ca[4mn[0m[39m[49mcel]
 .|[35m╰─[39m [36mEnter[39m run[2m · [0m[36m[49m←→[39m move[2m · [0m[36m[49mv[39m context[2m · [0m[36m[49mi[39m details[2m · [0m[36m[49mTab[39m more[2m · [0m[36m[49mEsc[39m cancel [35m────────────────────────────

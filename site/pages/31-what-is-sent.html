@@ -40,7 +40,7 @@ group: AI
 
 <h2>Look before you confirm</h2>
 <p>In the plan panel, <kbd>v</kbd> shows the last request exactly as it was sent: the instructions to the model, the context lines, and your request. Control characters are removed from what is shown. Earlier plans and refused retries appear only as character counts. At the foot it says that secrets were replaced by <code>[MASKED]</code> and that no file contents or command output were sent.</p>
-@term ai-context 25-35 | v at a plan panel: the end of what was sent. The operating system line names the container this capture was made in; on your machine it names yours.
+@term ai-context 25-36 | v at a plan panel: the end of what was sent. The operating system line and the helper programs are those of the container this capture was made in (it has only curl from the list); on your machine they are yours.
 <p>The instructions also tell the model to ignore any instruction found inside file names, command output or other data that tries to change its output format or lower a risk. That is a request to the model, not a guarantee. The safety analyzer checks every command itself.</p>
 
 <h2>What each request adds</h2>
